@@ -947,6 +947,51 @@ table.data-table {
   margin-bottom: 22px;
 }
 
+.question-set-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.question-set-picker select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.source-question {
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.question-figure {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.q-prompt svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.question-zoom {
+  margin-top: 12px;
+}
+
 .quiz-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;

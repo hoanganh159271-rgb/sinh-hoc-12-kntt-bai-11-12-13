@@ -5,6 +5,12 @@
   const QUIZ = window.BIO12_QUIZ || [];
   const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
   const QUIZ_MAP = Object.fromEntries(QUIZ.map((q) => [q.id, q]));
+  const QUESTION_SETS = {
+    all: "Tất cả câu hỏi",
+    base: "Bộ câu hỏi ban đầu",
+    "b13-i-ii": "Bổ sung · Mục I–II",
+    "b13-iii-iv": "Bổ sung · Mục III–IV"
+  };
 
   const STORAGE_KEY = "bio12_kntt_b11_13_v1";
   const DEFAULT_STATE = {
@@ -157,7 +163,8 @@
       const lessonId = LESSON_MAP[parts[1]] ? parts[1] : "b11";
       const part = ["mcq", "tf", "short"].includes(parts[2]) ? parts[2] : "mcq";
       const qIndex = Number.isInteger(Number(parts[3])) ? Math.max(0, Number(parts[3])) : 0;
-      return { view: "practice", lessonId, part, qIndex };
+      const questionSet = lessonId === "b13" && Object.hasOwn(QUESTION_SETS, parts[4]) ? parts[4] : "all";
+      return { view: "practice", lessonId, part, qIndex, questionSet };
     }
     if (view === "kiem-tra") {
       return { view: "exam" };
@@ -199,7 +206,7 @@
     if (route.view === "theory") {
       renderTheory(route.lessonId);
     } else if (route.view === "practice") {
-      renderPractice(route.lessonId, route.part, route.qIndex);
+      renderPractice(route.lessonId, route.part, route.qIndex, route.questionSet);
     } else if (route.view === "exam") {
       renderExam();
     } else {
@@ -421,6 +428,8 @@
     const lesson = LESSON_MAP[lessonId] || LESSONS[0];
     const doneCount = lesson.sections.filter((s) => state.mastered[s.id]).length;
     const totalCount = lesson.sections.length;
+    const questionCounts = { mcq: 0, tf: 0, short: 0 };
+    QUIZ.filter((q) => q.lesson === lesson.id).forEach((q) => questionCounts[q.type]++);
     mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
 
     mainEl.innerHTML = `
@@ -534,7 +543,7 @@
           <div class="lesson-next">
             <div>
               <h3>Sẵn sàng kiểm tra kiến thức ${lesson.code}?</h3>
-              <p class="workspace-sub">Gồm 20 câu trắc nghiệm nhiều lựa chọn, 2 câu Đúng/Sai (8 ý) và 6 câu trả lời ngắn có lời giải.</p>
+              <p class="workspace-sub">Gồm ${questionCounts.mcq} câu trắc nghiệm nhiều lựa chọn, ${questionCounts.tf} câu Đúng/Sai (${questionCounts.tf * 4} ý) và ${questionCounts.short} câu trả lời ngắn có lời giải.</p>
             </div>
             <a class="btn-primary" href="#on-tap/${lesson.id}">Ôn tập ${lesson.code} ngay</a>
           </div>
@@ -703,6 +712,8 @@
 
   /* ---------- Question Renderer (Shared by Practice, Exam, WrongBook) ---------- */
   function renderQuestionInteractiveHtml(q, savedRec, mode, numLabel) {
+    const prompt = q.prompt.replace(/<\/svg>/g,
+      '</svg><button type="button" class="btn-ghost question-zoom" data-question-zoom>Phóng to sơ đồ</button>');
     const letters = ["A", "B", "C", "D"];
     const checked = mode === "exam" ? false : Boolean(savedRec && savedRec.checked);
     const submission = savedRec ? savedRec.submission : (q.type === "tf" ? {} : null);
@@ -781,7 +792,9 @@
           <div class="feedback-head">${headText}${ansText ? " · " + ansText : ""}</div>
           ${q.explanation ? `<p>${q.explanation}</p>` : ""}
           <div class="feedback-source">
-            Nguồn đối chiếu: <a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>
+            Nguồn câu hỏi: ${q.sourceUrl
+              ? `<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>`
+              : escapeHtml(q.sourceLabel)}
           </div>
         </div>
       `;
@@ -792,21 +805,25 @@
         <span>${numLabel} · ${LESSON_MAP[q.lesson].code}</span>
         <span>Mức độ: ${q.level}</span>
       </div>
-      <div class="q-prompt">${q.prompt}</div>
+      ${q.set ? `<p class="source-question">${QUESTION_SETS[q.set]} · Câu gốc ${q.sourceNumber}</p>` : ""}
+      <div class="q-prompt">${prompt}</div>
       ${bodyHtml}
       ${feedbackHtml}
     `;
   }
 
   /* ---------- View 2: Ôn tập từng bài ---------- */
-  function renderPractice(lessonId, part, qIndex) {
+  function renderPractice(lessonId, part, qIndex, questionSet = "all") {
     const lesson = LESSON_MAP[lessonId] || LESSONS[0];
     const partNames = {
       mcq: "Phần I: Nhiều lựa chọn",
       tf: "Phần II: Đúng / Sai",
       short: "Phần III: Trả lời ngắn"
     };
-    const pool = QUIZ.filter((q) => q.lesson === lesson.id && q.type === part);
+    const pool = QUIZ.filter((q) => q.lesson === lesson.id && q.type === part
+      && (questionSet === "all" || (q.set || "base") === questionSet));
+    const practiceHash = (targetLesson, targetPart, targetIndex, targetSet = questionSet) =>
+      `#on-tap/${targetLesson}/${targetPart}/${targetIndex}/${targetLesson === "b13" ? targetSet : "all"}`;
     const idx = Math.min(Math.max(0, qIndex), Math.max(0, pool.length - 1));
     const q = pool[idx];
     const savedRec = q ? state.answers[q.id] : null;
@@ -835,11 +852,25 @@
         </div>
       </div>
 
+      ${lesson.id === "b13" ? `
+        <label class="question-set-picker">
+          <span>Bộ câu hỏi</span>
+          <select id="question-set">
+            ${Object.entries(QUESTION_SETS).map(([id, label]) => {
+              const count = QUIZ.filter((item) => item.lesson === lesson.id
+                && (id === "all" || (item.set || "base") === id)).length;
+              return `<option value="${id}" ${id === questionSet ? "selected" : ""}>${label} (${count} câu)</option>`;
+            }).join("")}
+          </select>
+        </label>
+      ` : ""}
+
       <div class="quiz-layout">
         <section class="question-card" id="practice-card">
-          ${renderQuestionInteractiveHtml(q, savedRec, "practice", `Câu ${idx + 1}/${pool.length}`)}
+          ${q ? renderQuestionInteractiveHtml(q, savedRec, "practice", `Câu ${idx + 1}/${pool.length}`)
+            : `<h2>Bộ này có câu nhiều lựa chọn và câu Đúng/Sai</h2><p>Chọn Phần I hoặc Phần II để luyện tập các câu đã bổ sung.</p>`}
           <div class="q-actions">
-            ${!savedRec || !savedRec.checked
+            ${!q ? "" : !savedRec || !savedRec.checked
               ? `<button type="button" class="btn-primary" id="btn-check">Kiểm tra đáp án</button>`
               : `<button type="button" class="btn-ghost" id="btn-retry">Làm lại câu này</button>`
             }
@@ -871,28 +902,33 @@
 
     mainEl.querySelectorAll("[data-p-lesson]").forEach((b) => {
       b.addEventListener("click", () => {
-        location.hash = `#on-tap/${b.dataset.pLesson}/${part}/0`;
+        location.hash = practiceHash(b.dataset.pLesson, part, 0);
       });
     });
 
     mainEl.querySelectorAll("[data-p-part]").forEach((b) => {
       b.addEventListener("click", () => {
-        location.hash = `#on-tap/${lesson.id}/${b.dataset.pPart}/0`;
+        location.hash = practiceHash(lesson.id, b.dataset.pPart, 0);
       });
+    });
+    document.getElementById("question-set")?.addEventListener("change", (e) => {
+      location.hash = practiceHash(lesson.id, part, 0, e.target.value);
     });
 
     mainEl.querySelectorAll("[data-jump]").forEach((b) => {
       b.addEventListener("click", () => {
-        location.hash = `#on-tap/${lesson.id}/${part}/${b.dataset.jump}`;
+        location.hash = practiceHash(lesson.id, part, b.dataset.jump);
       });
     });
 
     document.getElementById("btn-prev").addEventListener("click", () => {
-      if (idx > 0) location.hash = `#on-tap/${lesson.id}/${part}/${idx - 1}`;
+      if (idx > 0) location.hash = practiceHash(lesson.id, part, idx - 1);
     });
     document.getElementById("btn-next").addEventListener("click", () => {
-      if (idx < pool.length - 1) location.hash = `#on-tap/${lesson.id}/${part}/${idx + 1}`;
+      if (idx < pool.length - 1) location.hash = practiceHash(lesson.id, part, idx + 1);
     });
+
+    if (!q) return;
 
     const card = document.getElementById("practice-card");
     let draft = savedRec ? structuredClone(savedRec.submission) : (q.type === "tf" ? {} : null);
@@ -947,7 +983,7 @@
           return;
         }
         recordPracticeResult(q, draft);
-        renderPractice(lesson.id, part, idx);
+        renderPractice(lesson.id, part, idx, questionSet);
       });
     }
 
@@ -956,7 +992,7 @@
       retryBtn.addEventListener("click", () => {
         delete state.answers[q.id];
         saveState();
-        renderPractice(lesson.id, part, idx);
+        renderPractice(lesson.id, part, idx, questionSet);
       });
     }
   }
@@ -1073,7 +1109,7 @@
         </div>
         <section class="exam-setup">
           <h2>Chọn chế độ làm bài</h2>
-          <p>Hệ thống tự động rút cân bằng từ ngân hàng 84 câu hỏi cho cả 3 bài (mỗi bài 6 câu Phần I, ít nhất 1 câu Phần II, 2 câu Phần III) và chấm điểm thang 10.</p>
+          <p>Hệ thống tự động rút cân bằng từ ngân hàng ${QUIZ.length} câu hỏi cho cả 3 bài (mỗi bài 6 câu Phần I, ít nhất 1 câu Phần II, 2 câu Phần III) và chấm điểm thang 10.</p>
           <div class="q-actions">
             <button type="button" class="btn-primary" data-start-exam="30">Bắt đầu đề chuẩn 30 phút</button>
             <button type="button" class="btn-ghost" data-start-exam="45">Đề luyện kĩ 45 phút</button>
@@ -1326,7 +1362,8 @@
       </div>
       <div class="wrong-list">
         ${items.map((q) => {
-          const partPool = QUIZ.filter((x) => x.lesson === q.lesson && x.type === q.type);
+          const partPool = QUIZ.filter((x) => x.lesson === q.lesson && x.type === q.type
+            && (!q.set || x.set === q.set));
           const idx = partPool.findIndex((x) => x.id === q.id);
           const partName = q.type === "mcq" ? "Phần I" : q.type === "tf" ? "Phần II" : "Phần III";
           return `
@@ -1337,7 +1374,7 @@
               </div>
               <div class="q-prompt">${q.prompt}</div>
               <div class="q-actions">
-                <a class="btn-primary" href="#on-tap/${q.lesson}/${q.type}/${Math.max(0, idx)}">Làm lại câu này</a>
+                <a class="btn-primary" href="#on-tap/${q.lesson}/${q.type}/${Math.max(0, idx)}${q.set ? "/" + q.set : ""}">Làm lại câu này</a>
                 <a class="btn-ghost" href="#ly-thuyet/${q.lesson}">Ôn lại lý thuyết ${LESSON_MAP[q.lesson].code}</a>
               </div>
             </article>
@@ -1357,6 +1394,16 @@
   }
 
   /* ---------- Lightbox ---------- */
+  mainEl.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-question-zoom]");
+    if (!button) return;
+    const svg = button.previousElementSibling;
+    if (svg?.tagName.toLowerCase() !== "svg") return;
+    const image = svg.cloneNode(true);
+    image.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    openLightbox("data:image/svg+xml;charset=utf-8," + encodeURIComponent(image.outerHTML), "Sơ đồ minh họa câu hỏi bài 13");
+  });
+
   function openLightbox(src, alt) {
     lightboxTrigger = document.activeElement;
     lightboxImg.src = src;

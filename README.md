@@ -10,8 +10,9 @@ Trang web tổng hợp kiến thức trọng tâm, hình ảnh khoa học đối
    - **Bài 13: Di truyền học người và di truyền y học** (SGK tr. 68–74): Năm phương pháp nghiên cứu di truyền người, quy tắc đọc phả hệ 3 bước, chẩn đoán trước sinh (chọc ối, sinh thiết gai nhau), tư vấn di truyền và liệu pháp gene (`RPE65`, `SCID-ADA`, `CRISPR-Cas9`), kèm **Công cụ suy luận nhanh quy luật di truyền qua phả hệ**.
 
 2. **Ôn tập từng bài (`#on-tap/b11|b12|b13`)**
-   - Tổng cộng **84 câu hỏi** được tuyển chọn từ nguồn mở trên internet và đã kiểm tra lại lời giải, chia đều cho 3 bài (mỗi bài gồm **20 câu Phần I nhiều lựa chọn**, **2 câu Phần II Đúng/Sai = 8 ý**, **6 câu Phần III trả lời ngắn**).
-   - Mỗi câu đều có giải thích chi tiết và đường dẫn tới nguồn gốc để đối chiếu.
+   - Tổng cộng **110 câu hỏi**. Bài 11 và Bài 12 mỗi bài có 28 câu. Bài 13 có **54 câu** gồm 40 câu nhiều lựa chọn, 8 câu Đúng/Sai (32 ý) và 6 câu trả lời ngắn.
+   - Bài 13 đã bổ sung 26 câu từ hai tệp người học cung cấp, mỗi bộ có 10 câu nhiều lựa chọn và 3 câu Đúng/Sai. Chọn **Bộ câu hỏi** để mở bộ **Mục I–II** hoặc **Mục III–IV**. Các sơ đồ trong câu hỏi có nút phóng to.
+   - Mỗi câu có lời giải và tên nguồn hoặc đường dẫn để đối chiếu. Các ý được sửa đáp án hoặc hiệu đính thuật ngữ có giải thích ngay sau khi làm bài.
 
 3. **Kiểm tra tổng hợp 3 bài (`#kiem-tra`) & Sổ câu sai (`#cau-sai`)**
    - Sinh đề ngẫu nhiên cân bằng 3 bài chuẩn cấu trúc 10 điểm (18 câu Phần I = 4,50đ; 4 câu Phần II chấm lũy tiến tối đa 4,00đ; 6 câu Phần III = 1,50đ), có đồng hồ đếm ngược 30 phút / 45 phút / tự do.
@@ -20,6 +21,7 @@ Trang web tổng hợp kiến thức trọng tâm, hình ảnh khoa học đối
 ## Nguồn tài liệu và hình ảnh
 
 - **Lý thuyết và câu hỏi ôn tập:** Đối chiếu theo SGK Sinh học 12 Kết nối tri thức với cuộc sống và hệ thống bài tập công khai trên VietJack (`sinh-hoc-12-kn`, `khoahoc.vietjack.com`) cùng các câu hỏi từ đề thi THPT Quốc gia.
+- **Câu hỏi bổ sung Bài 13:** Trích từ `Luyen tap bai 13- Phan I, II.html` và `Bai 13- Phan III, IV.html`. Hai ý Đúng/Sai của bộ Mục III–IV được đổi sang Sai sau đối chiếu về giới hạn của chế độ ăn trong bệnh galactosemia và tình trạng phê duyệt liệu pháp gene. Phương án về chuyển đoạn Burkitt và bệnh võng mạc do RPE65 được làm rõ thuật ngữ trong lời giải. Nguồn kiểm tra gồm [GeneReviews về galactosemia](https://www.ncbi.nlm.nih.gov/books/NBK1518/) và [FDA về Luxturna](https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/luxturna).
 - **Hình ảnh khoa học (lưu cục bộ trong `assets/images/`):**
   - Wikimedia Commons (CC BY-SA 2.5 / 3.0 / 4.0 và GFDL 1.2): Ruồi giấm *Drosophila melanogaster*, sơ đồ gene liên kết vs phân li độc lập, trao đổi chéo kì đầu I, bản đồ liên kết ruồi giấm, 4 dạng đột biến cấu trúc NST, NST Philadelphia t(9;22), rối loạn phân li giảm phân I/II, đa bội thể và dưa hấu tam bội, di truyền lặn NST thường, nguy cơ Down theo tuổi mẹ, kĩ thuật chọc dò dịch ối, cơ chế CRISPR-Cas9.
   - NIH BioArt & NHGRI (Public Domain): Kí hiệu phả hệ chuẩn quốc tế, NST đồ nam giới bình thường, NST đồ trisomy 21 (Down), quy trình liệu pháp gene *ex vivo*.
