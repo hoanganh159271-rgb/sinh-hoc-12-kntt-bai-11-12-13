@@ -35,6 +35,10 @@
   }
 
   let state = loadState();
+  state.reader = {
+    size: [18, 20, 22, 24].includes(state.reader?.size) ? state.reader.size : 20,
+    wide: state.reader?.wide === true
+  };
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -55,6 +59,12 @@
   const lightboxEl = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   let examTimerHandle = null;
+  let readerBarObserver = null;
+  let lightboxTrigger = null;
+  const mastEl = document.querySelector(".mast");
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--mast-height", mastEl.offsetHeight + "px");
+  }).observe(mastEl);
 
   function updateWrongBadge() {
     const count = state.wrongIds.length;
@@ -178,7 +188,11 @@
 
   function render() {
     stopExamTimer();
+    readerBarObserver?.disconnect();
+    document.documentElement.style.setProperty("--reader-height", "0px");
     const route = parseRoute();
+    mainEl.classList.toggle("theory-view", route.view === "theory");
+    mainEl.classList.toggle("reader-wide", route.view === "theory" && state.reader.wide);
     setActiveNav(route.view);
     updateWrongBadge();
 
@@ -390,6 +404,7 @@
       <div class="visual-frame">
         <button type="button" class="visual-btn" data-zoom-src="${escapeHtml(img.src)}" data-zoom-alt="${escapeHtml(img.alt)}" aria-label="Phóng to hình: ${escapeHtml(img.alt)}">
           <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">
+          <span class="visual-hint">Phóng to hình</span>
         </button>
       </div>
     `;
@@ -406,47 +421,58 @@
     const lesson = LESSON_MAP[lessonId] || LESSONS[0];
     const doneCount = lesson.sections.filter((s) => state.mastered[s.id]).length;
     const totalCount = lesson.sections.length;
+    mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
 
     mainEl.innerHTML = `
       <div class="workspace-head">
         <div>
-          <h1>Sinh học 12 Kết nối tri thức: Bài 11, 12 và 13</h1>
-          <p class="workspace-sub">3 bài Chương Di truyền nhiễm sắc thể, 17 hình ảnh khoa học đối chiếu và 84 câu ôn tập có lời giải chi tiết.</p>
+          <p class="reader-eyebrow">Lý thuyết · ${lesson.code}</p>
+          <h1>${lesson.title}</h1>
         </div>
       </div>
 
       <div class="theory-controls">
-        <div class="segmented" role="tablist" aria-label="Chọn bài học">
-          ${LESSONS.map((l) => `
-            <button type="button" class="seg-btn" data-go-lesson="${l.id}" aria-pressed="${l.id === lesson.id}">${l.code}: ${l.title}</button>
-          `).join("")}
+        <label class="reader-lesson">
+          <span>Bài học</span>
+          <select id="reader-lesson">
+            ${LESSONS.map((l) => `<option value="${l.id}" ${l.id === lesson.id ? "selected" : ""}>${l.code} · ${l.title}</option>`).join("")}
+          </select>
+        </label>
+        <div class="reader-tools">
+          <div class="font-controls" role="group" aria-label="Cỡ chữ lý thuyết">
+            <button type="button" id="reader-smaller" aria-label="Giảm cỡ chữ">A−</button>
+            <output id="reader-size" aria-live="polite"></output>
+            <button type="button" id="reader-larger" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+          <button type="button" class="btn-ghost reader-width" id="reader-width" aria-controls="theory-toc" aria-pressed="${state.reader.wide}">Đọc rộng</button>
+          <a class="btn-primary" href="#on-tap/${lesson.id}">Luyện tập</a>
         </div>
-        <a class="btn-primary" href="#on-tap/${lesson.id}">Làm bài ôn tập ${lesson.code}</a>
       </div>
 
       <div class="theory-grid">
-        <aside class="toc-panel" aria-label="Mục lục bài học">
-          <p class="toc-title">${lesson.code}</p>
-          <p class="toc-meta">${lesson.pages} · Đã nắm <strong class="num">${doneCount}/${totalCount}</strong> mục</p>
+        <details class="toc-panel" id="theory-toc" ${window.matchMedia("(min-width: 1001px)").matches ? "open" : ""}>
+          <summary class="toc-title">Mục lục bài học</summary>
+          <div class="toc-body">
+          <p class="toc-meta">${lesson.pages}<br>Đã nắm <strong class="num" id="mastered-count">${doneCount}/${totalCount}</strong> mục</p>
           <ul class="toc-list">
             ${lesson.sections.map((s) => `
               <li>
                 <a class="toc-link ${state.mastered[s.id] ? "is-done" : ""}" href="#${s.id}" data-scroll-to="${s.id}">
                   <span>${s.title}</span>
-                  <span>${state.mastered[s.id] ? "✓" : ""}</span>
+                  <span class="toc-check" aria-label="${state.mastered[s.id] ? "Đã hiểu" : "Chưa đánh dấu"}">${state.mastered[s.id] ? "✓" : ""}</span>
                 </a>
               </li>
             `).join("")}
           </ul>
           <a class="btn-ghost" style="width:100%" href="#kiem-tra">Thi thử tổng hợp 3 bài</a>
-        </aside>
+          </div>
+        </details>
 
         <div class="lesson-stack">
           <section class="lesson-banner">
             <p class="lesson-banner-meta">${lesson.code} · ${lesson.pages}</p>
-            <h2>${lesson.title}</h2>
             <p>${lesson.summary}</p>
-            <h3>Mục tiêu làm bài kiểm tra</h3>
+            <h2>Nội dung cần nắm</h2>
             <ul class="obj-list">
               ${lesson.objectives.map((o) => `<li>${o}</li>`).join("")}
             </ul>
@@ -460,7 +486,7 @@
             if (sec.widgetId === "b13-pedigree-tree") widgetHtml = renderPedigreeLabHtml();
 
             return `
-              <section class="section-card" id="${sec.id}">
+              <section class="section-card" id="${sec.id}" tabindex="-1">
                 <div class="section-head">
                   <h2>${sec.title}</h2>
                   <label class="mastered-toggle ${isChecked ? "is-checked" : ""}">
@@ -516,19 +542,51 @@
       </div>
     `;
 
-    // Wire lesson switcher
-    mainEl.querySelectorAll("[data-go-lesson]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        location.hash = `#ly-thuyet/${btn.dataset.goLesson}`;
+    const readerBar = mainEl.querySelector(".theory-controls");
+    readerBarObserver?.disconnect();
+    readerBarObserver = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--reader-height", readerBar.offsetHeight + "px");
+    });
+    readerBarObserver.observe(readerBar);
+
+    document.getElementById("reader-lesson").addEventListener("change", (e) => {
+      location.hash = `#ly-thuyet/${e.target.value}`;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+
+    const updateReaderControls = () => {
+      mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
+      mainEl.classList.toggle("reader-wide", state.reader.wide);
+      document.getElementById("reader-size").textContent = state.reader.size;
+      document.getElementById("reader-smaller").disabled = state.reader.size === 18;
+      document.getElementById("reader-larger").disabled = state.reader.size === 24;
+      document.getElementById("reader-width").setAttribute("aria-pressed", String(state.reader.wide));
+    };
+    updateReaderControls();
+    for (const [id, delta] of [["reader-smaller", -2], ["reader-larger", 2]]) {
+      document.getElementById(id).addEventListener("click", () => {
+        state.reader.size = Math.min(24, Math.max(18, state.reader.size + delta));
+        saveState();
+        updateReaderControls();
       });
+    }
+    document.getElementById("reader-width").addEventListener("click", () => {
+      state.reader.wide = !state.reader.wide;
+      saveState();
+      updateReaderControls();
     });
 
     // Wire smooth section anchor without altering hash route
     mainEl.querySelectorAll("[data-scroll-to]").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
+        const toc = document.getElementById("theory-toc");
+        if (window.matchMedia("(max-width: 1000px)").matches) toc.open = false;
         const target = document.getElementById(a.dataset.scrollTo);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (target) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
 
@@ -537,7 +595,14 @@
       cb.addEventListener("change", () => {
         state.mastered[cb.dataset.masterId] = cb.checked;
         saveState();
-        renderTheory(lesson.id);
+        cb.closest(".mastered-toggle").classList.toggle("is-checked", cb.checked);
+        cb.nextElementSibling.textContent = cb.checked ? "Đã hiểu mục này" : "Đánh dấu đã hiểu";
+        const link = mainEl.querySelector(`[data-scroll-to="${cb.dataset.masterId}"]`);
+        link.classList.toggle("is-done", cb.checked);
+        link.querySelector(".toc-check").textContent = cb.checked ? "✓" : "";
+        link.querySelector(".toc-check").setAttribute("aria-label", cb.checked ? "Đã hiểu" : "Chưa đánh dấu");
+        const completed = lesson.sections.filter((s) => state.mastered[s.id]).length;
+        document.getElementById("mastered-count").textContent = `${completed}/${totalCount}`;
       });
     });
 
@@ -1293,15 +1358,19 @@
 
   /* ---------- Lightbox ---------- */
   function openLightbox(src, alt) {
+    lightboxTrigger = document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = alt || "";
     lightboxEl.hidden = false;
+    document.body.classList.add("image-open");
     lightboxEl.querySelector(".lightbox-close").focus();
   }
 
   function closeLightbox() {
     lightboxEl.hidden = true;
+    document.body.classList.remove("image-open");
     lightboxImg.src = "";
+    lightboxTrigger?.focus({ preventScroll: true });
   }
 
   lightboxEl.querySelectorAll("[data-close-lightbox]").forEach((el) => {
@@ -1310,6 +1379,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !lightboxEl.hidden) closeLightbox();
+    if (e.key === "Tab" && !lightboxEl.hidden) {
+      e.preventDefault();
+      lightboxEl.querySelector(".lightbox-close").focus();
+    }
   });
 
   window.addEventListener("hashchange", render);
