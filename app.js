@@ -1,0 +1,1317 @@
+(() => {
+  "use strict";
+
+  const LESSONS = window.BIO12_LESSONS || [];
+  const QUIZ = window.BIO12_QUIZ || [];
+  const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
+  const QUIZ_MAP = Object.fromEntries(QUIZ.map((q) => [q.id, q]));
+
+  const STORAGE_KEY = "bio12_kntt_b11_13_v1";
+  const DEFAULT_STATE = {
+    mastered: {},
+    answers: {},
+    wrongIds: [],
+    gameteLab: { phase: "cis", f: 17 },
+    ploidySpecies: 8,
+    pedigreeChecks: { p1: false, p2: false, p3: false, p4: false },
+    exam: null,
+    examHistory: []
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        gameteLab: { ...DEFAULT_STATE.gameteLab, ...(parsed.gameteLab || {}) },
+        pedigreeChecks: { ...DEFAULT_STATE.pedigreeChecks, ...(parsed.pedigreeChecks || {}) }
+      };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors in private browsing
+    }
+  }
+
+  const mainEl = document.getElementById("main");
+  const wrongCountEl = document.getElementById("wrong-count");
+  const navLinks = {
+    theory: document.getElementById("nav-theory"),
+    practice: document.getElementById("nav-practice"),
+    exam: document.getElementById("nav-exam"),
+    wrong: document.getElementById("nav-wrong")
+  };
+
+  const lightboxEl = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  let examTimerHandle = null;
+
+  function updateWrongBadge() {
+    const count = state.wrongIds.length;
+    wrongCountEl.textContent = count > 0 ? String(count) : "";
+  }
+
+  function normalizeShort(val) {
+    return String(val || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/\./g, ",");
+  }
+
+  function isShortCorrect(q, userVal) {
+    const norm = normalizeShort(userVal);
+    if (!norm) return false;
+    return q.acceptedAnswers.some((acc) => normalizeShort(acc) === norm);
+  }
+
+  function scoreTfStatements(q, userMap) {
+    let correctCount = 0;
+    q.statements.forEach((st) => {
+      if (userMap && userMap[st.label] === st.answer) correctCount += 1;
+    });
+    const rubric = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+    return { correctCount, points: rubric[correctCount] || 0 };
+  }
+
+  function gradeQuestion(q, submission) {
+    if (q.type === "mcq") {
+      return {
+        isFullyCorrect: submission === q.answer,
+        points: submission === q.answer ? 0.25 : 0
+      };
+    }
+    if (q.type === "tf") {
+      const { correctCount, points } = scoreTfStatements(q, submission);
+      return {
+        isFullyCorrect: correctCount === 4,
+        correctCount,
+        points
+      };
+    }
+    const ok = isShortCorrect(q, submission);
+    return {
+      isFullyCorrect: ok,
+      points: ok ? 0.25 : 0
+    };
+  }
+
+  function recordPracticeResult(q, submission) {
+    const res = gradeQuestion(q, submission);
+    state.answers[q.id] = {
+      submission,
+      checked: true,
+      isFullyCorrect: res.isFullyCorrect,
+      correctCount: res.correctCount,
+      points: res.points
+    };
+    const idx = state.wrongIds.indexOf(q.id);
+    if (res.isFullyCorrect) {
+      if (idx !== -1) state.wrongIds.splice(idx, 1);
+    } else if (idx === -1) {
+      state.wrongIds.push(q.id);
+    }
+    saveState();
+    updateWrongBadge();
+    return res;
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ---------- Routing ---------- */
+  function parseRoute() {
+    const h = (location.hash || "#ly-thuyet/b11").replace(/^#/, "");
+    const parts = h.split("/").filter(Boolean);
+    const view = parts[0] || "ly-thuyet";
+    if (view === "ly-thuyet") {
+      const lessonId = LESSON_MAP[parts[1]] ? parts[1] : "b11";
+      return { view: "theory", lessonId };
+    }
+    if (view === "on-tap") {
+      const lessonId = LESSON_MAP[parts[1]] ? parts[1] : "b11";
+      const part = ["mcq", "tf", "short"].includes(parts[2]) ? parts[2] : "mcq";
+      const qIndex = Number.isInteger(Number(parts[3])) ? Math.max(0, Number(parts[3])) : 0;
+      return { view: "practice", lessonId, part, qIndex };
+    }
+    if (view === "kiem-tra") {
+      return { view: "exam" };
+    }
+    if (view === "cau-sai") {
+      return { view: "wrong" };
+    }
+    return { view: "theory", lessonId: "b11" };
+  }
+
+  function setActiveNav(view) {
+    Object.entries(navLinks).forEach(([key, el]) => {
+      if (!el) return;
+      if (key === view) {
+        el.setAttribute("data-active", "true");
+      } else {
+        el.removeAttribute("data-active");
+      }
+    });
+  }
+
+  function stopExamTimer() {
+    if (examTimerHandle) {
+      clearInterval(examTimerHandle);
+      examTimerHandle = null;
+    }
+  }
+
+  function render() {
+    stopExamTimer();
+    const route = parseRoute();
+    setActiveNav(route.view);
+    updateWrongBadge();
+
+    if (route.view === "theory") {
+      renderTheory(route.lessonId);
+    } else if (route.view === "practice") {
+      renderPractice(route.lessonId, route.part, route.qIndex);
+    } else if (route.view === "exam") {
+      renderExam();
+    } else {
+      renderWrongBook();
+    }
+  }
+
+  /* ---------- View 1: Lý thuyết trực quan ---------- */
+  function renderGameteLabHtml() {
+    const { phase, f } = state.gameteLab;
+    const rec = f / 2;
+    const link = 50 - rec;
+    const rows = phase === "cis"
+      ? [
+          { label: "AB (liên kết)", pct: link, recomb: false },
+          { label: "ab (liên kết)", pct: link, recomb: false },
+          { label: "Ab (hoán vị)", pct: rec, recomb: true },
+          { label: "aB (hoán vị)", pct: rec, recomb: true }
+        ]
+      : [
+          { label: "Ab (liên kết)", pct: link, recomb: false },
+          { label: "aB (liên kết)", pct: link, recomb: false },
+          { label: "AB (hoán vị)", pct: rec, recomb: true },
+          { label: "ab (hoán vị)", pct: rec, recomb: true }
+        ];
+
+    return `
+      <div class="lab-panel" id="b11-gamete-lab">
+        <h3>Mô phỏng tỉ lệ giao tử và hoán vị gene</h3>
+        <p class="lab-desc">Chọn kiểu gene dị hợp đều hoặc dị hợp chéo và kéo thanh tần số hoán vị f (0% đến 50%) để thấy ngay tỉ lệ 4 loại giao tử và kết quả phép lai phân tích F<sub>a</sub>.</p>
+        <div class="lab-row">
+          <div class="segmented" role="group" aria-label="Kiểu gene cơ thể dị hợp">
+            <button type="button" class="seg-btn" data-phase="cis" aria-pressed="${phase === "cis"}">Dị hợp đều (<span class="geno"><span>AB</span><span>ab</span></span>)</button>
+            <button type="button" class="seg-btn" data-phase="trans" aria-pressed="${phase === "trans"}">Dị hợp chéo (<span class="geno"><span>Ab</span><span>aB</span></span>)</button>
+          </div>
+          <label>
+            Tần số hoán vị <strong>f = <span class="num" id="lab-f-val">${f}%</span></strong> (<span class="num" id="lab-cm-val">${f} cM</span>)
+            <br>
+            <input class="lab-range" id="lab-f-range" type="range" min="0" max="50" step="1" value="${f}">
+          </label>
+        </div>
+        <div class="gamete-bars" id="lab-bars">
+          ${rows.map((r) => `
+            <div class="gamete-bar-row">
+              <span>${r.label}</span>
+              <div class="bar-track"><div class="bar-fill ${r.recomb ? "is-recomb" : ""}" style="width: ${r.pct * 2}%"></div></div>
+              <strong class="num">${r.pct.toFixed(1).replace(".", ",")}%</strong>
+            </div>
+          `).join("")}
+        </div>
+        <p class="lab-summary" id="lab-summary">
+          Khoảng cách di truyền trên NST: <strong class="num">${f} cM</strong>. Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: kiểu hình giống bố mẹ chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, kiểu hình tái tổ hợp chiếm <strong class="num">${f}%</strong>.
+        </p>
+      </div>
+    `;
+  }
+
+  function renderPloidyLabHtml() {
+    const n2 = Number(state.ploidySpecies) || 8;
+    const n = n2 / 2;
+    const species = [
+      { n2: 8, name: "Ruồi giấm (2n = 8)" },
+      { n2: 14, name: "Đậu Hà Lan (2n = 14)" },
+      { n2: 20, name: "Ngô (2n = 20)" },
+      { n2: 24, name: "Lúa nước / Cà chua (2n = 24)" },
+      { n2: 46, name: "Người (2n = 46)" }
+    ];
+    const rows = [
+      ["Bình thường (2n)", n2, n2 * 2, "Chuẩn lưỡng bội của loài"],
+      ["Thể không (2n − 2)", n2 - 2, (n2 - 2) * 2, "Mất cả 2 chiếc ở 1 cặp NST"],
+      ["Thể một (2n − 1)", n2 - 1, (n2 - 1) * 2, "Ví dụ ở người: Turner (XO = 45)"],
+      ["Thể ba (2n + 1)", n2 + 1, (n2 + 1) * 2, "Ví dụ ở người: Down (47), Klinefelter (47)"],
+      ["Thể bốn (2n + 2)", n2 + 2, (n2 + 2) * 2, "Thêm 2 chiếc ở 1 cặp NST"],
+      ["Thể tam bội (3n)", n * 3, n * 6, "Đa bội lẻ, thường bất thụ (quả không hạt)"],
+      ["Thể tứ bội (4n)", n * 4, n * 8, "Đa bội chẵn, tạo giao tử 2n"]
+    ];
+
+    return `
+      <div class="lab-panel" id="b12-ploidy-lab">
+        <h3>Bảng tính nhanh số NST và số chromatid ở các thể đột biến</h3>
+        <p class="lab-desc">Chọn loài để đối chiếu ngay số lượng NST ở kì trung gian (trước nhân đôi) và số chromatid ở kì giữa nguyên phân cho từng thể đột biến.</p>
+        <div class="lab-row">
+          <label>
+            Chọn loài:
+            <select id="ploidy-species" class="species-select">
+              ${species.map((s) => `<option value="${s.n2}" ${s.n2 === n2 ? "selected" : ""}>${s.name}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dạng tế bào</th>
+                <th>Số NST (chưa nhân đôi)</th>
+                <th>Số chromatid (kì giữa nguyên phân)</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="ploidy-tbody">
+              ${rows.map((r) => `
+                <tr>
+                  <td><strong>${r[0]}</strong></td>
+                  <td class="num">${r[1]}</td>
+                  <td class="num">${r[2]}</td>
+                  <td>${r[3]}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function diagnosePedigree(c) {
+    if (c.p1 && c.p2) {
+      return {
+        rule: "Các dấu hiệu đang mâu thuẫn nhau (xét tính trạng do 1 gene quy định)",
+        detail: "Một tính trạng đơn gene không thể vừa do gene lặn (bố mẹ bình thường sinh con bệnh) vừa do gene trội (bố mẹ cùng bệnh sinh con bình thường). Hãy kiểm tra lại lựa chọn trên sơ đồ phả hệ."
+      };
+    }
+    if (c.p3 && (c.p1 || c.p2 || c.p4)) {
+      return {
+        rule: "Dấu hiệu di truyền thẳng trên Y đang mâu thuẫn với các dấu hiệu còn lại",
+        detail: "Bệnh do gene trên vùng không tương đồng của NST Y luôn truyền trực tiếp từ bố bệnh cho 100% con trai và không gặp ở nữ, không thể có cặp bố bình thường sinh con bệnh hoặc con gái mắc bệnh."
+      };
+    }
+    if (c.p3) {
+      return {
+        rule: "Gene nằm trên vùng không tương đồng của NST giới tính Y (di truyền thẳng)",
+        detail: "100% con trai của bố bị bệnh đều mắc bệnh; nữ giới không bao giờ mang gene và không mắc bệnh. Ví dụ: tật có túm lông ở vành tai."
+      };
+    }
+    if (c.p1 && c.p4) {
+      return {
+        rule: "Gene lặn nằm trên NST thường",
+        detail: "Bố mẹ bình thường sinh con bệnh → gene lặn. Có bố bình thường nhưng con gái bị bệnh → loại NST X vì con gái nhận 1 X bình thường từ bố. Ví dụ: bệnh bạch tạng, phêninkêtô niệu (PKU)."
+      };
+    }
+    if (c.p1) {
+      return {
+        rule: "Gene lặn (trên NST thường hoặc NST X)",
+        detail: "Bố mẹ bình thường (dị hợp) sinh con bị bệnh → bệnh do gene lặn. Nếu bệnh chỉ gặp nhiều ở nam giới và di truyền chéo (ông ngoại → mẹ lành mang gene → con trai) thì nằm trên NST X (mù màu, máu khó đông)."
+      };
+    }
+    if (c.p2 && c.p4) {
+      return {
+        rule: "Gene trội nằm trên NST thường",
+        detail: "Bố mẹ cùng bị bệnh nhưng sinh con bình thường → bệnh do gene trội. Có bố bị bệnh nhưng con gái bình thường → loại NST X (vì nếu nằm trên X, mọi con gái đều nhận X trội từ bố và mắc bệnh). Ví dụ: tật nhiều ngón."
+      };
+    }
+    if (c.p2) {
+      return {
+        rule: "Gene trội (trên NST thường hoặc NST X)",
+        detail: "Bố mẹ cùng mắc bệnh sinh con bình thường → allele bệnh trội hoàn toàn so với allele bình thường."
+      };
+    }
+    return {
+      rule: "Chọn các dấu hiệu quan sát được từ sơ đồ phả hệ phía trên",
+      detail: "Hãy đánh dấu các cặp bố mẹ con tiêu biểu trong phả hệ để suy ra ngay tính trội/lặn và vị trí gene trên NST thường hay NST giới tính."
+    };
+  }
+
+  function renderPedigreeLabHtml() {
+    const c = state.pedigreeChecks;
+    const res = diagnosePedigree(c);
+    return `
+      <div class="lab-panel" id="b13-pedigree-tree">
+        <h3>Công cụ suy luận nhanh quy luật di truyền qua phả hệ</h3>
+        <p class="lab-desc">Đánh dấu các đặc điểm thấy trên phả hệ để xác định nhanh tính trạng do gene trội hay lặn, trên NST thường hay giới tính.</p>
+        <div class="pedigree-checks">
+          <label class="pedigree-opt">
+            <input type="checkbox" data-ped="p1" ${c.p1 ? "checked" : ""}>
+            <span>Có cặp bố mẹ bình thường nhưng sinh con bị bệnh</span>
+          </label>
+          <label class="pedigree-opt">
+            <input type="checkbox" data-ped="p2" ${c.p2 ? "checked" : ""}>
+            <span>Có cặp bố mẹ cùng bị bệnh nhưng sinh con bình thường</span>
+          </label>
+          <label class="pedigree-opt">
+            <input type="checkbox" data-ped="p4" ${c.p4 ? "checked" : ""}>
+            <span>Xuất hiện cặp bố bình thường có con gái bệnh (nếu gene lặn) hoặc bố bệnh có con gái bình thường (nếu gene trội)</span>
+          </label>
+          <label class="pedigree-opt">
+            <input type="checkbox" data-ped="p3" ${c.p3 ? "checked" : ""}>
+            <span>Bệnh chỉ truyền trực tiếp từ bố cho toàn bộ con trai (di truyền thẳng)</span>
+          </label>
+        </div>
+        <div class="pedigree-result" id="pedigree-output">
+          <strong>Kết luận: ${res.rule}</strong>
+          <p class="lab-summary">${res.detail}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSectionMedia(sec) {
+    if (!sec.image) return "";
+    const extras = [sec.secondaryImage, sec.tertiaryImage, sec.quaternaryImage].filter(Boolean);
+    const frame = (img) => `
+      <div class="visual-frame">
+        <button type="button" class="visual-btn" data-zoom-src="${escapeHtml(img.src)}" data-zoom-alt="${escapeHtml(img.alt)}" aria-label="Phóng to hình: ${escapeHtml(img.alt)}">
+          <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">
+        </button>
+      </div>
+    `;
+    return `
+      <div class="media-col">
+        ${frame(sec.image)}
+        ${extras.length === 1 ? frame(extras[0]) : ""}
+        ${extras.length > 1 ? `<div class="media-grid-2">${extras.map(frame).join("")}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderTheory(lessonId) {
+    const lesson = LESSON_MAP[lessonId] || LESSONS[0];
+    const doneCount = lesson.sections.filter((s) => state.mastered[s.id]).length;
+    const totalCount = lesson.sections.length;
+
+    mainEl.innerHTML = `
+      <div class="workspace-head">
+        <div>
+          <h1>Sinh học 12 Kết nối tri thức: Bài 11, 12 và 13</h1>
+          <p class="workspace-sub">3 bài Chương Di truyền nhiễm sắc thể, 17 hình ảnh khoa học đối chiếu và 84 câu ôn tập có lời giải chi tiết.</p>
+        </div>
+      </div>
+
+      <div class="theory-controls">
+        <div class="segmented" role="tablist" aria-label="Chọn bài học">
+          ${LESSONS.map((l) => `
+            <button type="button" class="seg-btn" data-go-lesson="${l.id}" aria-pressed="${l.id === lesson.id}">${l.code}: ${l.title}</button>
+          `).join("")}
+        </div>
+        <a class="btn-primary" href="#on-tap/${lesson.id}">Làm bài ôn tập ${lesson.code}</a>
+      </div>
+
+      <div class="theory-grid">
+        <aside class="toc-panel" aria-label="Mục lục bài học">
+          <p class="toc-title">${lesson.code}</p>
+          <p class="toc-meta">${lesson.pages} · Đã nắm <strong class="num">${doneCount}/${totalCount}</strong> mục</p>
+          <ul class="toc-list">
+            ${lesson.sections.map((s) => `
+              <li>
+                <a class="toc-link ${state.mastered[s.id] ? "is-done" : ""}" href="#${s.id}" data-scroll-to="${s.id}">
+                  <span>${s.title}</span>
+                  <span>${state.mastered[s.id] ? "✓" : ""}</span>
+                </a>
+              </li>
+            `).join("")}
+          </ul>
+          <a class="btn-ghost" style="width:100%" href="#kiem-tra">Thi thử tổng hợp 3 bài</a>
+        </aside>
+
+        <div class="lesson-stack">
+          <section class="lesson-banner">
+            <p class="lesson-banner-meta">${lesson.code} · ${lesson.pages}</p>
+            <h2>${lesson.title}</h2>
+            <p>${lesson.summary}</p>
+            <h3>Mục tiêu làm bài kiểm tra</h3>
+            <ul class="obj-list">
+              ${lesson.objectives.map((o) => `<li>${o}</li>`).join("")}
+            </ul>
+          </section>
+
+          ${lesson.sections.map((sec) => {
+            const isChecked = !!state.mastered[sec.id];
+            let widgetHtml = "";
+            if (sec.widgetId === "b11-gamete-lab") widgetHtml = renderGameteLabHtml();
+            if (sec.widgetId === "b12-ploidy-lab") widgetHtml = renderPloidyLabHtml();
+            if (sec.widgetId === "b13-pedigree-tree") widgetHtml = renderPedigreeLabHtml();
+
+            return `
+              <section class="section-card" id="${sec.id}">
+                <div class="section-head">
+                  <h2>${sec.title}</h2>
+                  <label class="mastered-toggle ${isChecked ? "is-checked" : ""}">
+                    <input type="checkbox" data-master-id="${sec.id}" ${isChecked ? "checked" : ""}>
+                    <span>${isChecked ? "Đã hiểu mục này" : "Đánh dấu đã hiểu"}</span>
+                  </label>
+                </div>
+                <p class="section-lead">${sec.lead}</p>
+                <div class="section-split">
+                  <div class="prose-col">
+                    <ul class="point-list">
+                      ${sec.points.map((pt) => `<li>${pt}</li>`).join("")}
+                    </ul>
+                    ${sec.image && sec.image.legend ? `
+                      <div class="legend-box">
+                        <h3>Giải thích thuật ngữ trên hình</h3>
+                        <ul class="legend-list">
+                          ${sec.image.legend.map((lg) => `<li><strong>${lg.en}:</strong> ${lg.vi}</li>`).join("")}
+                        </ul>
+                      </div>
+                    ` : ""}
+                  </div>
+                  ${renderSectionMedia(sec)}
+                </div>
+                ${sec.table ? `
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead><tr>${sec.table.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+                      <tbody>
+                        ${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : ""}
+                ${sec.traps && sec.traps.length ? `
+                  <div class="trap-box">
+                    ${sec.traps.map((t) => `<p>${t}</p>`).join("")}
+                  </div>
+                ` : ""}
+                ${widgetHtml}
+              </section>
+            `;
+          }).join("")}
+
+          <div class="lesson-next">
+            <div>
+              <h3>Sẵn sàng kiểm tra kiến thức ${lesson.code}?</h3>
+              <p class="workspace-sub">Gồm 20 câu trắc nghiệm nhiều lựa chọn, 2 câu Đúng/Sai (8 ý) và 6 câu trả lời ngắn có lời giải.</p>
+            </div>
+            <a class="btn-primary" href="#on-tap/${lesson.id}">Ôn tập ${lesson.code} ngay</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Wire lesson switcher
+    mainEl.querySelectorAll("[data-go-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        location.hash = `#ly-thuyet/${btn.dataset.goLesson}`;
+      });
+    });
+
+    // Wire smooth section anchor without altering hash route
+    mainEl.querySelectorAll("[data-scroll-to]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById(a.dataset.scrollTo);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Wire mastery checkboxes
+    mainEl.querySelectorAll("[data-master-id]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.mastered[cb.dataset.masterId] = cb.checked;
+        saveState();
+        renderTheory(lesson.id);
+      });
+    });
+
+    // Wire lightbox zoom
+    mainEl.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt);
+      });
+    });
+
+    // Wire Bài 11 Gamete Lab
+    const fRange = document.getElementById("lab-f-range");
+    if (fRange) {
+      mainEl.querySelectorAll("[data-phase]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.gameteLab.phase = btn.dataset.phase;
+          saveState();
+          document.getElementById("b11-gamete-lab").outerHTML = renderGameteLabHtml();
+          wireGameteLabEvents();
+        });
+      });
+      wireGameteLabEvents();
+    }
+
+    // Wire Bài 12 Ploidy Lab
+    const wirePloidyLab = () => {
+      const ploidySel = document.getElementById("ploidy-species");
+      if (!ploidySel) return;
+      ploidySel.addEventListener("change", () => {
+        state.ploidySpecies = Number(ploidySel.value);
+        saveState();
+        const lab = document.getElementById("b12-ploidy-lab");
+        if (lab) {
+          lab.outerHTML = renderPloidyLabHtml();
+          wirePloidyLab();
+        }
+      });
+    };
+    wirePloidyLab();
+
+    // Wire Bài 13 Pedigree Lab
+    mainEl.querySelectorAll("[data-ped]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.pedigreeChecks[cb.dataset.ped] = cb.checked;
+        saveState();
+        const res = diagnosePedigree(state.pedigreeChecks);
+        const out = document.getElementById("pedigree-output");
+        if (out) {
+          out.innerHTML = `<strong>Kết luận: ${res.rule}</strong><p class="lab-summary">${res.detail}</p>`;
+        }
+      });
+    });
+  }
+
+  function wireGameteLabEvents() {
+    const fRange = document.getElementById("lab-f-range");
+    if (!fRange) return;
+    mainEl.querySelectorAll("[data-phase]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.gameteLab.phase = btn.dataset.phase;
+        saveState();
+        document.getElementById("b11-gamete-lab").outerHTML = renderGameteLabHtml();
+        wireGameteLabEvents();
+      });
+    });
+    fRange.addEventListener("input", () => {
+      state.gameteLab.f = Number(fRange.value);
+      saveState();
+      const { phase, f } = state.gameteLab;
+      const rec = f / 2;
+      const link = 50 - rec;
+      const rows = phase === "cis"
+        ? [
+            { label: "AB (liên kết)", pct: link, recomb: false },
+            { label: "ab (liên kết)", pct: link, recomb: false },
+            { label: "Ab (hoán vị)", pct: rec, recomb: true },
+            { label: "aB (hoán vị)", pct: rec, recomb: true }
+          ]
+        : [
+            { label: "Ab (liên kết)", pct: link, recomb: false },
+            { label: "aB (liên kết)", pct: link, recomb: false },
+            { label: "AB (hoán vị)", pct: rec, recomb: true },
+            { label: "ab (hoán vị)", pct: rec, recomb: true }
+          ];
+      document.getElementById("lab-f-val").textContent = `${f}%`;
+      const cmEl = document.getElementById("lab-cm-val");
+      if (cmEl) cmEl.textContent = `${f} cM`;
+      document.getElementById("lab-bars").innerHTML = rows.map((r) => `
+        <div class="gamete-bar-row">
+          <span>${r.label}</span>
+          <div class="bar-track"><div class="bar-fill ${r.recomb ? "is-recomb" : ""}" style="width: ${r.pct * 2}%"></div></div>
+          <strong class="num">${r.pct.toFixed(1).replace(".", ",")}%</strong>
+        </div>
+      `).join("");
+      document.getElementById("lab-summary").innerHTML = `Khoảng cách di truyền trên NST: <strong class="num">${f} cM</strong>. Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: kiểu hình giống bố mẹ chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, kiểu hình tái tổ hợp chiếm <strong class="num">${f}%</strong>.`;
+    });
+  }
+
+  /* ---------- Question Renderer (Shared by Practice, Exam, WrongBook) ---------- */
+  function renderQuestionInteractiveHtml(q, savedRec, mode, numLabel) {
+    const letters = ["A", "B", "C", "D"];
+    const checked = mode === "exam" ? false : Boolean(savedRec && savedRec.checked);
+    const submission = savedRec ? savedRec.submission : (q.type === "tf" ? {} : null);
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `
+        <fieldset class="choices" data-q-id="${q.id}">
+          ${q.options.map((opt, idx) => {
+            const isSel = submission === idx;
+            let cls = "choice";
+            if (checked) {
+              if (idx === q.answer) cls += " is-correct";
+              else if (isSel && idx !== q.answer) cls += " is-wrong";
+            }
+            return `
+              <label class="${cls}">
+                <input type="radio" name="q-${q.id}" value="${idx}" ${isSel ? "checked" : ""} ${checked ? "disabled" : ""}>
+                <span class="letter">${letters[idx]}</span>
+                <span class="answer-text">${opt}</span>
+              </label>
+            `;
+          }).join("")}
+        </fieldset>
+      `;
+    } else if (q.type === "tf") {
+      const subObj = submission || {};
+      bodyHtml = `
+        <div class="tf-table" data-q-id="${q.id}">
+          ${q.statements.map((st) => {
+            const val = subObj[st.label];
+            let cls = "tf-row";
+            if (checked) {
+              cls += val === st.answer ? " is-correct" : " is-wrong";
+            }
+            return `
+              <div class="${cls}" data-st="${st.label}">
+                <div><strong>${st.label})</strong> ${st.text}</div>
+                <div class="tf-toggle">
+                  <button type="button" class="tf-btn" data-tf-val="true" aria-pressed="${val === true}" ${checked ? "disabled" : ""}>Đúng</button>
+                  <button type="button" class="tf-btn" data-tf-val="false" aria-pressed="${val === false}" ${checked ? "disabled" : ""}>Sai</button>
+                </div>
+                ${checked ? `<div class="tf-explain">Đáp án: <strong>${st.answer ? "Đúng" : "Sai"}</strong>. ${st.explain}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="sa-box" data-q-id="${q.id}">
+          <input class="sa-input" type="text" inputmode="decimal" autocomplete="off"
+            placeholder="Nhập đáp án ngắn..." value="${escapeHtml(submission || "")}" ${checked ? "disabled" : ""}>
+          <span class="sa-hint">${q.unitHint || "Tối đa 4 ký tự theo chuẩn phiếu tô THPTQG"}</span>
+        </div>
+      `;
+    }
+
+    let feedbackHtml = "";
+    if (checked) {
+      const ok = savedRec.isFullyCorrect;
+      let headText = ok ? "Chính xác" : "Chưa chính xác";
+      if (q.type === "tf") {
+        const tfCount = typeof savedRec.correctCount === "number"
+          ? savedRec.correctCount
+          : scoreTfStatements(q, savedRec.submission).correctCount;
+        headText = `Đúng ${tfCount}/4 ý (+${savedRec.points.toFixed(2).replace(".", ",")} điểm theo thang THPTQG)`;
+      }
+      const ansText = q.type === "mcq"
+        ? `Đáp án đúng: ${letters[q.answer]}.`
+        : q.type === "short"
+          ? `Đáp án đúng: ${q.displayAnswer}.`
+          : "";
+      feedbackHtml = `
+        <div class="feedback ${ok ? "ok" : "miss"}">
+          <div class="feedback-head">${headText}${ansText ? " · " + ansText : ""}</div>
+          ${q.explanation ? `<p>${q.explanation}</p>` : ""}
+          <div class="feedback-source">
+            Nguồn đối chiếu: <a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="q-meta">
+        <span>${numLabel} · ${LESSON_MAP[q.lesson].code}</span>
+        <span>Mức độ: ${q.level}</span>
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      ${bodyHtml}
+      ${feedbackHtml}
+    `;
+  }
+
+  /* ---------- View 2: Ôn tập từng bài ---------- */
+  function renderPractice(lessonId, part, qIndex) {
+    const lesson = LESSON_MAP[lessonId] || LESSONS[0];
+    const partNames = {
+      mcq: "Phần I: Nhiều lựa chọn",
+      tf: "Phần II: Đúng / Sai",
+      short: "Phần III: Trả lời ngắn"
+    };
+    const pool = QUIZ.filter((q) => q.lesson === lesson.id && q.type === part);
+    const idx = Math.min(Math.max(0, qIndex), Math.max(0, pool.length - 1));
+    const q = pool[idx];
+    const savedRec = q ? state.answers[q.id] : null;
+    const doneInPool = pool.filter((item) => state.answers[item.id] && state.answers[item.id].checked).length;
+    const correctInPool = pool.filter((item) => state.answers[item.id] && state.answers[item.id].isFullyCorrect).length;
+
+    mainEl.innerHTML = `
+      <div class="workspace-head">
+        <div>
+          <h1>Ôn tập ${lesson.code}: ${lesson.title}</h1>
+          <p class="workspace-sub">Chọn phần câu hỏi bên dưới. Mọi câu làm sai tự động lưu vào Sổ câu sai để luyện lại.</p>
+        </div>
+        <a class="btn-ghost" href="#ly-thuyet/${lesson.id}">Xem lại lý thuyết ${lesson.code}</a>
+      </div>
+
+      <div class="quiz-toolbar">
+        <div class="segmented" role="group" aria-label="Chọn bài ôn tập">
+          ${LESSONS.map((l) => `
+            <button type="button" class="seg-btn" data-p-lesson="${l.id}" aria-pressed="${l.id === lesson.id}">${l.code}</button>
+          `).join("")}
+        </div>
+        <div class="segmented" role="group" aria-label="Chọn dạng câu hỏi">
+          ${Object.entries(partNames).map(([k, label]) => `
+            <button type="button" class="seg-btn" data-p-part="${k}" aria-pressed="${k === part}">${label}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <section class="question-card" id="practice-card">
+          ${renderQuestionInteractiveHtml(q, savedRec, "practice", `Câu ${idx + 1}/${pool.length}`)}
+          <div class="q-actions">
+            ${!savedRec || !savedRec.checked
+              ? `<button type="button" class="btn-primary" id="btn-check">Kiểm tra đáp án</button>`
+              : `<button type="button" class="btn-ghost" id="btn-retry">Làm lại câu này</button>`
+            }
+            <button type="button" class="btn-ghost" id="btn-prev" ${idx === 0 ? "disabled" : ""}>Câu trước</button>
+            <button type="button" class="btn-primary" id="btn-next" ${idx >= pool.length - 1 ? "disabled" : ""}>Câu tiếp</button>
+          </div>
+        </section>
+
+        <aside class="index-panel" aria-label="Danh sách câu hỏi">
+          <h2>${partNames[part]}</h2>
+          <p class="toc-meta">Đã làm <strong class="num">${doneInPool}/${pool.length}</strong> · Đúng <strong class="num">${correctInPool}</strong></p>
+          <div class="jump-grid">
+            ${pool.map((item, i) => {
+              const rec = state.answers[item.id];
+              let cls = "jump-btn";
+              if (i === idx) cls += " is-current";
+              if (rec && rec.checked) cls += rec.isFullyCorrect ? " is-correct" : " is-wrong";
+              return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+            }).join("")}
+          </div>
+          <div class="legend-row">
+            <span><i class="legend-dot ok"></i> Đúng</span>
+            <span><i class="legend-dot bad"></i> Chưa đúng</span>
+            <span><i class="legend-dot"></i> Chưa làm</span>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    mainEl.querySelectorAll("[data-p-lesson]").forEach((b) => {
+      b.addEventListener("click", () => {
+        location.hash = `#on-tap/${b.dataset.pLesson}/${part}/0`;
+      });
+    });
+
+    mainEl.querySelectorAll("[data-p-part]").forEach((b) => {
+      b.addEventListener("click", () => {
+        location.hash = `#on-tap/${lesson.id}/${b.dataset.pPart}/0`;
+      });
+    });
+
+    mainEl.querySelectorAll("[data-jump]").forEach((b) => {
+      b.addEventListener("click", () => {
+        location.hash = `#on-tap/${lesson.id}/${part}/${b.dataset.jump}`;
+      });
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (idx > 0) location.hash = `#on-tap/${lesson.id}/${part}/${idx - 1}`;
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (idx < pool.length - 1) location.hash = `#on-tap/${lesson.id}/${part}/${idx + 1}`;
+    });
+
+    const card = document.getElementById("practice-card");
+    let draft = savedRec ? structuredClone(savedRec.submission) : (q.type === "tf" ? {} : null);
+
+    if (q.type === "mcq") {
+      card.querySelectorAll('input[type="radio"]').forEach((inp) => {
+        inp.addEventListener("change", () => {
+          draft = Number(inp.value);
+        });
+      });
+    } else if (q.type === "tf") {
+      card.querySelectorAll(".tf-row").forEach((row) => {
+        const label = row.dataset.st;
+        row.querySelectorAll(".tf-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!draft) draft = {};
+            draft[label] = btn.dataset.tfVal === "true";
+            row.querySelectorAll(".tf-btn").forEach((b2) => {
+              b2.setAttribute("aria-pressed", String(b2 === btn));
+            });
+          });
+        });
+      });
+    } else {
+      const inp = card.querySelector(".sa-input");
+      if (inp) {
+        inp.addEventListener("input", () => {
+          draft = inp.value;
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && (!savedRec || !savedRec.checked)) {
+            e.preventDefault();
+            document.getElementById("btn-check")?.click();
+          }
+        });
+      }
+    }
+
+    const checkBtn = document.getElementById("btn-check");
+    if (checkBtn) {
+      checkBtn.addEventListener("click", () => {
+        if (q.type === "mcq" && draft === null) {
+          alert("Hãy chọn một phương án A, B, C hoặc D trước khi kiểm tra.");
+          return;
+        }
+        if (q.type === "tf" && (!draft || q.statements.some((s) => typeof draft[s.label] !== "boolean"))) {
+          alert("Hãy chọn Đúng hoặc Sai cho cả 4 ý a, b, c, d trước khi kiểm tra.");
+          return;
+        }
+        if (q.type === "short" && !String(draft || "").trim()) {
+          alert("Hãy nhập câu trả lời ngắn trước khi kiểm tra.");
+          return;
+        }
+        recordPracticeResult(q, draft);
+        renderPractice(lesson.id, part, idx);
+      });
+    }
+
+    const retryBtn = document.getElementById("btn-retry");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        delete state.answers[q.id];
+        saveState();
+        renderPractice(lesson.id, part, idx);
+      });
+    }
+  }
+
+  /* ---------- View 3: Kiểm tra tổng hợp 3 bài ---------- */
+  function sampleBalanced(arr, count) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  }
+
+  function buildExamPaper(minutes) {
+    const mcqs = [];
+    const shorts = [];
+    LESSONS.forEach((l) => {
+      mcqs.push(...sampleBalanced(QUIZ.filter((q) => q.lesson === l.id && q.type === "mcq"), 6));
+      shorts.push(...sampleBalanced(QUIZ.filter((q) => q.lesson === l.id && q.type === "short"), 2));
+    });
+    // 4 TF questions across 3 lessons (at least 1 from each lesson + 1 extra)
+    const tfs = [
+      ...sampleBalanced(QUIZ.filter((q) => q.lesson === "b11" && q.type === "tf"), 1),
+      ...sampleBalanced(QUIZ.filter((q) => q.lesson === "b12" && q.type === "tf"), 1),
+      ...sampleBalanced(QUIZ.filter((q) => q.lesson === "b13" && q.type === "tf"), 1),
+      ...sampleBalanced(QUIZ.filter((q) => q.type === "tf"), 4)
+    ];
+    const uniqueTfs = [];
+    tfs.forEach((q) => {
+      if (!uniqueTfs.some((x) => x.id === q.id) && uniqueTfs.length < 4) uniqueTfs.push(q);
+    });
+
+    const ids = [...mcqs, ...uniqueTfs, ...shorts].map((q) => q.id);
+    return {
+      ids,
+      currentIndex: 0,
+      drafts: {},
+      minutes,
+      secondsLeft: minutes > 0 ? minutes * 60 : null,
+      submitted: false,
+      result: null
+    };
+  }
+
+  function formatTimer(sec) {
+    if (sec === null || sec === undefined) return "Không giới hạn";
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function finalizeExam() {
+    stopExamTimer();
+    const exam = state.exam;
+    if (!exam || exam.submitted) return;
+
+    let totalScore = 0;
+    let p1Score = 0;
+    let p2Score = 0;
+    let p3Score = 0;
+    const perLesson = {
+      b11: { earned: 0, max: 0 },
+      b12: { earned: 0, max: 0 },
+      b13: { earned: 0, max: 0 }
+    };
+
+    const details = exam.ids.map((id) => {
+      const q = QUIZ_MAP[id];
+      const sub = exam.drafts[id];
+      const maxPt = q.type === "tf" ? 1.0 : 0.25;
+      const graded = sub !== undefined && sub !== null && (q.type !== "short" || String(sub).trim() !== "")
+        ? gradeQuestion(q, sub)
+        : { isFullyCorrect: false, correctCount: 0, points: 0 };
+
+      totalScore += graded.points;
+      if (q.type === "mcq") p1Score += graded.points;
+      else if (q.type === "tf") p2Score += graded.points;
+      else p3Score += graded.points;
+
+      perLesson[q.lesson].earned += graded.points;
+      perLesson[q.lesson].max += maxPt;
+
+      if (!graded.isFullyCorrect && !state.wrongIds.includes(id)) {
+        state.wrongIds.push(id);
+      }
+      return { id, ...graded, submission: sub };
+    });
+
+    exam.submitted = true;
+    exam.result = {
+      totalScore: Math.round(totalScore * 100) / 100,
+      p1Score: Math.round(p1Score * 100) / 100,
+      p2Score: Math.round(p2Score * 100) / 100,
+      p3Score: Math.round(p3Score * 100) / 100,
+      perLesson,
+      details
+    };
+    saveState();
+    updateWrongBadge();
+    renderExam();
+  }
+
+  function renderExam() {
+    const exam = state.exam;
+
+    if (!exam) {
+      mainEl.innerHTML = `
+        <div class="workspace-head">
+          <div>
+            <h1>Kiểm tra tổng hợp 3 bài (11, 12, 13)</h1>
+            <p class="workspace-sub">Đề thi theo chuẩn cấu trúc THPTQG 2025/2026: 18 câu Phần I (4,50đ) + 4 câu Phần II Đúng/Sai (4,00đ) + 6 câu Phần III Trả lời ngắn (1,50đ).</p>
+          </div>
+        </div>
+        <section class="exam-setup">
+          <h2>Chọn chế độ làm bài</h2>
+          <p>Hệ thống tự động rút cân bằng từ ngân hàng 84 câu hỏi cho cả 3 bài (mỗi bài 6 câu Phần I, ít nhất 1 câu Phần II, 2 câu Phần III) và chấm điểm thang 10.</p>
+          <div class="q-actions">
+            <button type="button" class="btn-primary" data-start-exam="30">Bắt đầu đề chuẩn 30 phút</button>
+            <button type="button" class="btn-ghost" data-start-exam="45">Đề luyện kĩ 45 phút</button>
+            <button type="button" class="btn-ghost" data-start-exam="0">Làm tự do không bấm giờ</button>
+          </div>
+        </section>
+      `;
+      mainEl.querySelectorAll("[data-start-exam]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.exam = buildExamPaper(Number(b.dataset.startExam));
+          saveState();
+          renderExam();
+        });
+      });
+      return;
+    }
+
+    if (exam.submitted && exam.result) {
+      const r = exam.result;
+      mainEl.innerHTML = `
+        <div class="workspace-head">
+          <div>
+            <h1>Kết quả bài kiểm tra 3 bài</h1>
+            <p class="workspace-sub">Xem điểm theo từng phần và điểm yếu theo từng bài học để ôn bù chính xác.</p>
+          </div>
+          <button type="button" class="btn-primary" id="btn-new-exam">Tạo đề mới</button>
+        </div>
+        <section class="result-card">
+          <h2>Tổng điểm: <span class="num">${r.totalScore.toFixed(2).replace(".", ",")} / 10,00</span></h2>
+          <div class="scoreboard">
+            <div class="score-cell"><span>Phần I (18 câu)</span><strong>${r.p1Score.toFixed(2).replace(".", ",")} / 4,50</strong></div>
+            <div class="score-cell"><span>Phần II (4 câu Đ/S)</span><strong>${r.p2Score.toFixed(2).replace(".", ",")} / 4,00</strong></div>
+            <div class="score-cell"><span>Phần III (6 câu ngắn)</span><strong>${r.p3Score.toFixed(2).replace(".", ",")} / 1,50</strong></div>
+            <div class="score-cell"><span>Số câu làm đúng</span><strong>${r.details.filter((d) => d.isFullyCorrect).length} / ${exam.ids.length}</strong></div>
+          </div>
+
+          <h3>Phân tích theo từng bài học</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Bài học</th><th>Điểm đạt được</th><th>Tỉ lệ</th><th>Hành động</th></tr></thead>
+              <tbody>
+                ${LESSONS.map((l) => {
+                  const pl = r.perLesson[l.id];
+                  const pct = pl.max > 0 ? Math.round((pl.earned / pl.max) * 100) : 0;
+                  return `
+                    <tr>
+                      <td><strong>${l.code}: ${l.title}</strong></td>
+                      <td class="num">${pl.earned.toFixed(2).replace(".", ",")} / ${pl.max.toFixed(2).replace(".", ",")}</td>
+                      <td class="num">${pct}%</td>
+                      <td><a href="#ly-thuyet/${l.id}">Xem lại ${l.code}</a></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top: 26px">Chi tiết từng câu trong đề</h3>
+          <div class="wrong-list">
+            ${r.details.map((d, i) => {
+              const q = QUIZ_MAP[d.id];
+              const rec = {
+                checked: true,
+                submission: d.submission,
+                isFullyCorrect: d.isFullyCorrect,
+                correctCount: d.correctCount,
+                points: d.points
+              };
+              return `<div class="question-card">${renderQuestionInteractiveHtml(q, rec, "review", `Câu ${i + 1}`)}</div>`;
+            }).join("")}
+          </div>
+        </section>
+      `;
+      document.getElementById("btn-new-exam").addEventListener("click", () => {
+        state.exam = null;
+        saveState();
+        renderExam();
+      });
+      return;
+    }
+
+    // Active Exam Runner
+    const idx = Math.min(Math.max(0, exam.currentIndex), exam.ids.length - 1);
+    const q = QUIZ_MAP[exam.ids[idx]];
+    const partLabel = q.type === "mcq" ? "Phần I: Nhiều lựa chọn" : q.type === "tf" ? "Phần II: Đúng / Sai" : "Phần III: Trả lời ngắn";
+    const draft = exam.drafts[q.id];
+
+    const isAnswered = (id) => {
+      const d = exam.drafts[id];
+      const item = QUIZ_MAP[id];
+      if (d === undefined || d === null) return false;
+      if (item.type === "tf") return item.statements.some((s) => typeof d[s.label] === "boolean");
+      if (item.type === "short") return String(d).trim().length > 0;
+      return true;
+    };
+
+    mainEl.innerHTML = `
+      <div class="exam-top">
+        <div>
+          <strong>Kiểm tra tổng hợp 3 bài · 28 câu</strong>
+          <div class="workspace-sub" style="font-size: var(--fs-sm)">Đã trả lời <span class="num">${exam.ids.filter(isAnswered).length}/${exam.ids.length}</span> câu</div>
+        </div>
+        <div class="timer-readout" id="exam-timer">${formatTimer(exam.secondsLeft)}</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button type="button" class="btn-ghost" id="btn-cancel-exam">Hủy đề</button>
+          <button type="button" class="btn-primary" id="btn-submit-exam">Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <section class="question-card" id="exam-card">
+          ${renderQuestionInteractiveHtml(q, { checked: false, submission: draft }, "exam", `${partLabel} · Câu ${idx + 1}/${exam.ids.length}`)}
+          <div class="q-actions">
+            <button type="button" class="btn-ghost" id="exam-prev" ${idx === 0 ? "disabled" : ""}>Câu trước</button>
+            <button type="button" class="btn-primary" id="exam-next" ${idx >= exam.ids.length - 1 ? "disabled" : ""}>Câu tiếp</button>
+          </div>
+        </section>
+
+        <aside class="index-panel" aria-label="Bản đồ câu hỏi đề thi">
+          <h2>Phiếu trả lời</h2>
+          <div class="jump-grid">
+            ${exam.ids.map((id, i) => `
+              <button type="button" class="jump-btn ${i === idx ? "is-current" : ""} ${isAnswered(id) ? "is-answered" : ""}" data-ex-jump="${i}">${i + 1}</button>
+            `).join("")}
+          </div>
+        </aside>
+      </div>
+    `;
+
+    // Wire inputs in exam card
+    const card = document.getElementById("exam-card");
+    const syncJumpBtn = () => {
+      const btn = mainEl.querySelector(`[data-ex-jump="${idx}"]`);
+      if (btn) btn.classList.toggle("is-answered", isAnswered(q.id));
+    };
+
+    if (q.type === "mcq") {
+      card.querySelectorAll('input[type="radio"]').forEach((inp) => {
+        inp.addEventListener("change", () => {
+          exam.drafts[q.id] = Number(inp.value);
+          saveState();
+          syncJumpBtn();
+        });
+      });
+    } else if (q.type === "tf") {
+      card.querySelectorAll(".tf-row").forEach((row) => {
+        const label = row.dataset.st;
+        row.querySelectorAll(".tf-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!exam.drafts[q.id]) exam.drafts[q.id] = {};
+            exam.drafts[q.id][label] = btn.dataset.tfVal === "true";
+            row.querySelectorAll(".tf-btn").forEach((b2) => {
+              b2.setAttribute("aria-pressed", String(b2 === btn));
+            });
+            saveState();
+            syncJumpBtn();
+          });
+        });
+      });
+    } else {
+      const inp = card.querySelector(".sa-input");
+      if (inp) {
+        inp.addEventListener("input", () => {
+          exam.drafts[q.id] = inp.value;
+          saveState();
+          syncJumpBtn();
+        });
+      }
+    }
+
+    mainEl.querySelectorAll("[data-ex-jump]").forEach((b) => {
+      b.addEventListener("click", () => {
+        exam.currentIndex = Number(b.dataset.exJump);
+        saveState();
+        renderExam();
+      });
+    });
+
+    document.getElementById("exam-prev").addEventListener("click", () => {
+      if (idx > 0) {
+        exam.currentIndex = idx - 1;
+        saveState();
+        renderExam();
+      }
+    });
+    document.getElementById("exam-next").addEventListener("click", () => {
+      if (idx < exam.ids.length - 1) {
+        exam.currentIndex = idx + 1;
+        saveState();
+        renderExam();
+      }
+    });
+
+    document.getElementById("btn-cancel-exam").addEventListener("click", () => {
+      if (confirm("Hủy bài kiểm tra hiện tại và tạo đề mới?")) {
+        state.exam = null;
+        saveState();
+        renderExam();
+      }
+    });
+
+    document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      const unans = exam.ids.length - exam.ids.filter(isAnswered).length;
+      if (unans > 0 && !confirm(`Còn ${unans} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
+      finalizeExam();
+    });
+
+    if (exam.secondsLeft !== null) {
+      examTimerHandle = setInterval(() => {
+        exam.secondsLeft = Math.max(0, exam.secondsLeft - 1);
+        const el = document.getElementById("exam-timer");
+        if (el) el.textContent = formatTimer(exam.secondsLeft);
+        if (exam.secondsLeft <= 0) {
+          finalizeExam();
+        } else if (exam.secondsLeft % 5 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+  }
+
+  /* ---------- View 4: Sổ câu sai ---------- */
+  function renderWrongBook() {
+    const items = state.wrongIds.map((id) => QUIZ_MAP[id]).filter(Boolean);
+
+    if (items.length === 0) {
+      mainEl.innerHTML = `
+        <div class="workspace-head">
+          <div>
+            <h1>Sổ câu sai</h1>
+            <p class="workspace-sub">Tổng hợp các câu bạn trả lời chưa đúng để ôn lại trước khi kiểm tra.</p>
+          </div>
+        </div>
+        <section class="empty-box">
+          <h2>Chưa có câu sai nào được lưu</h2>
+          <p class="workspace-sub" style="margin-inline:auto; margin-bottom:20px">Khi làm sai ở mục Ôn tập bài hoặc Kiểm tra 3 bài, câu hỏi sẽ xuất hiện tại đây cho đến khi bạn giải đúng lại.</p>
+          <a class="btn-primary" href="#on-tap/b11">Bắt đầu ôn tập Bài 11</a>
+        </section>
+      `;
+      return;
+    }
+
+    mainEl.innerHTML = `
+      <div class="workspace-head">
+        <div>
+          <h1>Sổ câu sai (<span class="num">${items.length}</span> câu)</h1>
+          <p class="workspace-sub">Nhấn vào từng câu để quay lại làm đúng và tự động xóa khỏi sổ.</p>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-clear-wrong">Xóa toàn bộ sổ câu sai</button>
+      </div>
+      <div class="wrong-list">
+        ${items.map((q) => {
+          const partPool = QUIZ.filter((x) => x.lesson === q.lesson && x.type === q.type);
+          const idx = partPool.findIndex((x) => x.id === q.id);
+          const partName = q.type === "mcq" ? "Phần I" : q.type === "tf" ? "Phần II" : "Phần III";
+          return `
+            <article class="wrong-card">
+              <div class="q-meta">
+                <span>${LESSON_MAP[q.lesson].code} · ${partName}</span>
+                <span>Mức độ: ${q.level}</span>
+              </div>
+              <div class="q-prompt">${q.prompt}</div>
+              <div class="q-actions">
+                <a class="btn-primary" href="#on-tap/${q.lesson}/${q.type}/${Math.max(0, idx)}">Làm lại câu này</a>
+                <a class="btn-ghost" href="#ly-thuyet/${q.lesson}">Ôn lại lý thuyết ${LESSON_MAP[q.lesson].code}</a>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("btn-clear-wrong").addEventListener("click", () => {
+      if (confirm("Xóa toàn bộ danh sách câu sai?")) {
+        state.wrongIds = [];
+        saveState();
+        updateWrongBadge();
+        renderWrongBook();
+      }
+    });
+  }
+
+  /* ---------- Lightbox ---------- */
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightboxEl.hidden = false;
+    lightboxEl.querySelector(".lightbox-close").focus();
+  }
+
+  function closeLightbox() {
+    lightboxEl.hidden = true;
+    lightboxImg.src = "";
+  }
+
+  lightboxEl.querySelectorAll("[data-close-lightbox]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightboxEl.hidden) closeLightbox();
+  });
+
+  window.addEventListener("hashchange", render);
+  render();
+})();
