@@ -836,6 +836,11 @@ table.data-table {
   margin-bottom: 18px;
 }
 
+.lab-row > label {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .lab-range {
   width: min(320px, 100%);
   height: 32px;
@@ -880,6 +885,9 @@ table.data-table {
 }
 
 .species-select {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 7px;
@@ -1322,7 +1330,7 @@ table.data-table {
 .lightbox-panel {
   position: relative;
   z-index: 1;
-  width: min(1400px, 96vw);
+  width: min(1400px, 100%);
   max-height: 90vh;
   background: #ffffff;
   border-radius: 12px;
