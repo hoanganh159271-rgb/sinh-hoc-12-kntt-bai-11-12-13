@@ -37,6 +37,10 @@
         b13:[
           ["https://medlineplus.gov/genetics/understanding/testing/differenttests/","Sàng lọc và chẩn đoán · MedlinePlus"],
           ["https://medlineplus.gov/genetics/condition/phenylketonuria/","PKU · MedlinePlus"],
+          ["https://medlineplus.gov/genetics/gene/pah/","Gene PAH · MedlinePlus"],
+          ["https://medlineplus.gov/genetics/condition/leber-hereditary-optic-neuropathy/","Bệnh thần kinh thị giác di truyền Leber · MedlinePlus"],
+          ["https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/","Tăng cholesterol máu gia đình · MedlinePlus"],
+          ["https://www.cancer.gov/about-cancer/understanding/what-is-cancer","Gene và ung thư · NCI"],
           ["https://medlineplus.gov/genetics/condition/down-syndrome/","Các dạng hội chứng Down · MedlinePlus"],
           ["https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/luxturna","RPE65 · FDA"],
           ["https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease","Liệu pháp cho bệnh hồng cầu hình liềm · FDA"]
@@ -154,7 +158,9 @@
         <p>${t.quiz}</p>
         <div class="quick-options" role="group" aria-label="Chọn đáp án">${t.options.map((o,i)=>`<button type="button" data-pick="${i}">${o}</button>`).join("")}</div>
         <div class="quick-result"><strong role="status"></strong><button type="button" data-retry hidden>Làm lại</button></div>
-        <details hidden><summary>Xem lời giải</summary><p><b>${t.options[t.answer]}.</b> ${t.why}</p></details>
+        <details class="illustrated-solution" hidden><summary>Xem hình và lời giải</summary>
+          ${window.BIO12_ART.panel(window.BIO12_ART.quick[t.figure],"quick")}
+          <p><b>${t.options[t.answer]}.</b> ${t.why}</p></details>
         <div class="quick-next">${index+1<topics.length?`<button type="button" data-turn="1">Phần tiếp ${icon("next")}</button>`:`<a href="#on-tap/${id}">Luyện tập ${lesson.code} ${icon("next")}</a>`}</div>`;
       feedback();
     }

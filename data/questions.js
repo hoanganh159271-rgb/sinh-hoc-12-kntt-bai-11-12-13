@@ -182,7 +182,7 @@ window.BIO12_QUIZ = [
       "giao tử tái tổ hợp (giao tử mang gene hoán vị) và không vượt quá 50%."
     ],
     "answer": 3,
-    "explanation": "Tần số hoán vị gene (f) bằng tổng tỉ lệ % các giao tử tái tổ hợp (giao tử mang gene hoán vị). Do trao đổi chéo chỉ xảy ra giữa 2 trong 4 chromatid của cặp NST tương đồng nên 0% ≤ f ≤ 50%.",
+    "explanation": "Tần số hoán vị gene là tổng tỉ lệ các giao tử tái tổ hợp. Xét nhiều tế bào trong mô hình giảm phân thông thường, tần số này nằm trong khoảng 0–50%. Khi hai locus xa nhau, nhiều lần trao đổi chéo có thể khôi phục tổ hợp ban đầu.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
   },
@@ -208,7 +208,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Trong quá trình giảm phân, một tế bào sinh tinh ở cơ thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> đã xảy ra hoán vị giữa allele A và a. Không có đột biến xảy ra, theo lí thuyết, số loại giao tử và tỉ lệ từng loại giao tử tạo ra từ tế bào trên là",
+    "prompt": "Trong quá trình giảm phân, một tế bào sinh tinh ở cơ thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> đã xảy ra đúng một trao đổi chéo giữa hai locus A và B trên hai chromatid không chị em. Không có đột biến xảy ra, theo lí thuyết, số loại giao tử và tỉ lệ từng loại giao tử tạo ra từ tế bào trên là",
     "options": [
       "2 loại với tỉ lệ phụ thuộc vào tần số hoán vị gene.",
       "4 loại với tỉ lệ phụ thuộc vào tần số hoán vị gene.",
@@ -276,7 +276,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Quá trình giảm phân ở cơ thể có kiểu gene Aa<span class=\"geno\"><span>Bd</span><span>bD</span></span> xảy ra hoán vị gene giữa B và b với tần số 25%. Tỉ lệ phần trăm các loại giao tử hoán vị được tạo ra là",
+    "prompt": "Quá trình giảm phân ở cơ thể có kiểu gene Aa<span class=\"geno\"><span>Bd</span><span>bD</span></span> xảy ra hoán vị gene giữa hai locus B và D với tần số 25%. Tỉ lệ phần trăm các loại giao tử hoán vị được tạo ra là",
     "options": [
       "ABD = Abd = aBD = abd = 6,25%.",
       "ABD = abD = Abd = aBd = 6,25%.",
@@ -327,7 +327,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Một loài động vật, mỗi gene quy định 1 tính trạng, allele trội là trội hoàn toàn. Xét phép lai P: ♀ <span class=\"geno\"><span>AB</span><span>ab</span></span>Dd × ♂ <span class=\"geno\"><span>aB</span><span>ab</span></span>Dd, thu được F<sub>1</sub> có kiểu hình A-B-dd chiếm tỉ lệ 11,25%. Khoảng cách giữa gene A và gene B là",
+    "prompt": "Một loài động vật, mỗi gene quy định 1 tính trạng, allele trội là trội hoàn toàn. Xét phép lai P: ♀ <span class=\"geno\"><span>AB</span><span>ab</span></span>Dd × ♂ <span class=\"geno\"><span>aB</span><span>ab</span></span>Dd, thu được F<sub>1</sub> có kiểu hình A-B-dd chiếm tỉ lệ 11,25%. Dùng quy ước gần đúng 1% hoán vị ứng với 1 cM. Khoảng cách giữa gene A và gene B là",
     "options": [
       "40 cM",
       "20 cM",
@@ -344,13 +344,13 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "tf",
     "level": "Vận dụng",
-    "prompt": "Ở một loài thực vật, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp, allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Biết hai gene cùng nằm trên một nhiễm sắc thể và liên kết hoàn toàn.<br>• Phép lai 1: Cây A (thân cao, hoa đỏ) × Cây B (thân thấp, hoa trắng) → F<sub>1</sub><br>• Phép lai 2: Cây F<sub>1</sub> × Cây C (thân cao, hoa đỏ dị hợp 2 cặp gene) → F<sub>2</sub> có tỉ lệ kiểu gene 1 : 2 : 1.<br>Xét các phát biểu sau đây là đúng hay sai?",
+    "prompt": "Ở một loài thực vật, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp, allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Biết hai gene cùng nằm trên một nhiễm sắc thể và liên kết hoàn toàn.<br>• Phép lai 1: Cây A (thân cao, hoa đỏ) × Cây B (thân thấp, hoa trắng) → F<sub>1</sub><br>• Phép lai 2: Từng cây F<sub>1</sub> được lai riêng với cùng một cây C (thân cao, hoa đỏ, dị hợp hai cặp gene). Mỗi phép lai đều cho F<sub>2</sub> có tỉ lệ kiểu gene 1 : 2 : 1.<br>Xét các phát biểu sau đây là đúng hay sai?",
     "statements": [
       {
         "label": "a",
         "text": "Ở F<sub>1</sub> chỉ có 1 loại kiểu gene.",
         "answer": true,
-        "explain": "Để F<sub>1</sub> × cây dị hợp 2 cặp gene thu được tỉ lệ kiểu gene 1 : 2 : 1 (tương tự Aa × Aa nhưng cho 2 cặp gene liên kết), thì cây F<sub>1</sub> phải mang kiểu gene dị hợp <span class=\"geno\"><span>AB</span><span>ab</span></span> (hoặc <span class=\"geno\"><span>Ab</span><span>aB</span></span>) giống với cây C (hoặc ngược pha cho ra 1:1:1:1 nếu khác pha, nên bắt buộc F<sub>1</sub> và C cùng pha và F<sub>1</sub> đồng nhất 1 kiểu gene từ phép lai cây A thuần chủng × cây B)."
+        "explain": "Cây B chỉ cho giao tử ab. Muốn mỗi phép lai với C đều cho ba kiểu gene theo tỉ lệ 1 : 2 : 1, từng cây F<sub>1</sub> phải tạo hai loại giao tử giống cây C. Vì đều nhận ab từ B nên các cây F<sub>1</sub> đều có kiểu gene AB/ab."
       },
       {
         "label": "b",
@@ -429,13 +429,13 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "short",
     "level": "Nhận biết",
-    "prompt": "Có bao nhiêu phép lai chuẩn dùng để xác định trực tiếp kiểu gene (dị hợp đều hay dị hợp chéo) và tần số hoán vị gene của một cơ thể dị hợp 2 cặp gene cùng nằm trên một cặp NST?",
+    "prompt": "Một cơ thể dị hợp hai cặp gene liên kết, trội hoàn toàn, có tần số hoán vị dưới 50%. Trong ba kiểu lai với cơ thể đồng hợp trội cả hai gene, đồng hợp lặn cả hai gene hoặc dị hợp cả hai gene, có bao nhiêu kiểu cho tỉ lệ kiểu hình con phản ánh trực tiếp tỉ lệ từng loại giao tử của cơ thể cần xét? Giả sử đời con đủ lớn và các kiểu gene có sức sống như nhau.",
     "unitHint": "Nhập số nguyên",
     "displayAnswer": "1",
     "acceptedAnswers": [
       "1"
     ],
-    "explanation": "Chỉ có 1 phép lai chuẩn là phép lai phân tích (cho cơ thể cần kiểm tra lai với cơ thể đồng hợp lặn về cả 2 cặp gene). Tỉ lệ kiểu hình ở đời con phản ánh trực tiếp tỉ lệ giao tử của cơ thể đem lai.",
+    "explanation": "Một phép lai phân tích là đủ. Bên đồng hợp lặn chỉ cho giao tử ab. Tỉ lệ kiểu hình đời con phản ánh tỉ lệ giao tử của bên dị hợp. Hai nhóm phổ biến hơn cho biết pha liên kết, còn tổng tỉ lệ hai nhóm tái tổ hợp bằng tần số hoán vị.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 6 - Câu 1)",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215553"
   },
@@ -444,7 +444,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "short",
     "level": "Thông hiểu",
-    "prompt": "Ở gà, bộ nhiễm sắc thể lưỡng bội 2n = 78. Biết con mái có cặp nhiễm sắc thể giới tính không tương đồng (ZW). Số nhóm gene liên kết ở gà mái là bao nhiêu?",
+    "prompt": "Ở gà, bộ nhiễm sắc thể lưỡng bội 2n = 78. Biết con mái có cặp nhiễm sắc thể giới tính không tương đồng (ZW). Nếu tính riêng các nhóm gene ở vùng không tương đồng trên Z và W, gà mái có bao nhiêu nhóm gene liên kết?",
     "unitHint": "Nhập số nguyên",
     "displayAnswer": "40",
     "acceptedAnswers": [
@@ -475,7 +475,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "short",
     "level": "Vận dụng",
-    "prompt": "Xét cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, quá trình giảm phân xảy ra hoán vị gene giữa A, a với tần số 20% và giữa D, d với tần số 40%. Loại giao tử AB De chiếm tỉ lệ bao nhiêu? (Viết kết quả dưới dạng số thập phân làm tròn đến 2 chữ số, ví dụ 0,12)",
+    "prompt": "Xét cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, quá trình giảm phân xảy ra hoán vị gene giữa A và B với tần số 20% và giữa D và E với tần số 40%. Loại giao tử AB De chiếm tỉ lệ bao nhiêu? (Viết kết quả dưới dạng số thập phân làm tròn đến 2 chữ số, ví dụ 0,12)",
     "unitHint": "Nhập số thập phân, làm tròn đến hai chữ số sau dấu phẩy",
     "displayAnswer": "0,08",
     "acceptedAnswers": [
@@ -527,12 +527,12 @@ window.BIO12_QUIZ = [
     "lesson": "b12",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Trong đột biến cấu trúc NST, dạng đột biến nào không làm thay đổi số lượng gene trên một NST?",
+    "prompt": "Xét các đoạn NST đều chứa gene. Dạng đột biến điển hình nào sau đây giữ nguyên số lượng gene trên từng NST bị biến đổi?",
     "options": [
       "Mất đoạn",
       "Lặp đoạn",
       "Đảo đoạn",
-      "Chuyển đoạn không tương hỗ"
+      "Chuyển đoạn không tương hỗ giữa hai NST không tương đồng"
     ],
     "answer": 2,
     "explanation": "Đảo đoạn chỉ làm đứt 1 đoạn NST rồi quay ngược 180° gắn lại vào vị trí cũ nên không làm mất hay thêm gene, giữ nguyên số lượng gene trên NST.",
@@ -561,7 +561,7 @@ window.BIO12_QUIZ = [
     "lesson": "b12",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Dạng đột biến cấu trúc NST nào có thể làm xuất hiện gene mới trong nhóm gene liên kết?",
+    "prompt": "Dạng đột biến cấu trúc NST nào có thể chuyển một gene từ nhóm liên kết khác sang nhóm đang xét?",
     "options": [
       "Mất đoạn",
       "Đảo đoạn",
@@ -731,7 +731,7 @@ window.BIO12_QUIZ = [
     "lesson": "b12",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Ở người, hội chứng bệnh nào sau đây chỉ xuất hiện ở nữ giới?",
+    "prompt": "Trong các hội chứng dưới đây, hội chứng nào ở dạng điển hình là bất thường NST giới tính ở nữ?",
     "options": [
       "Hội chứng Turner (XO).",
       "Hội chứng AIDS.",
@@ -739,7 +739,7 @@ window.BIO12_QUIZ = [
       "Hội chứng Klinefelter (XXY)."
     ],
     "answer": 0,
-    "explanation": "Hội chứng Turner có bộ NST giới tính XO (2n − 1 = 45), không có NST Y nên chỉ gặp ở nữ giới. Klinefelter (XXY) chỉ gặp ở nam giới; Down gặp ở cả hai giới.",
+    "explanation": "Turner điển hình có 45 NST, gồm 44 NST thường và một X (45,X). Klinefelter điển hình có 47 NST với XXY. Thể ba 21 gặp ở cả hai giới.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 12 (Đề 3 - Câu 6)",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/246-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-12-dung-sai-tra-loi-ngan-co-dap-an/215558"
   },
@@ -765,15 +765,15 @@ window.BIO12_QUIZ = [
     "lesson": "b12",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Sự không phân li của một cặp NST tương đồng ở một nhóm tế bào sinh dưỡng (soma) của một cơ thể khi tiến hành nguyên phân sẽ dẫn đến kết quả",
+    "prompt": "Ở một số tế bào sinh dưỡng, hai chromatid chị em của một NST kép cùng đi về một cực khi nguyên phân. Các tế bào khác phân chia bình thường. Nếu các dòng tế bào con đều sống, kết quả là",
     "options": [
       "tất cả các tế bào của cơ thể đều mang đột biến.",
       "chỉ có cơ quan sinh dục mang tế bào đột biến.",
       "tất cả các tế bào sinh dưỡng đều mang đột biến, còn tế bào sinh dục thì không.",
-      "cơ thể sẽ có 2 dòng tế bào: dòng bình thường và dòng mang đột biến (thể khảm)."
+      "cơ thể có cả dòng tế bào bình thường và các dòng tế bào lệch bội (thể khảm)."
     ],
     "answer": 3,
-    "explanation": "Rối loạn phân li NST ở một nhóm tế bào soma trong nguyên phân tạo ra thể khảm, gồm cả dòng tế bào bình thường (2n) và dòng tế bào mang đột biến (2n + 1, 2n − 1).",
+    "explanation": "Các tế bào bình thường vẫn có 2n NST. Nhánh phân bào lỗi tạo hai dòng 2n + 1 và 2n − 1. Các dòng tế bào khác nhau cùng tồn tại trong một cơ thể tạo thành thể khảm.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 Bài 6 (Phần 1 - Câu 5)",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/trac-nghiem-sinh-hoc-12-bai-6-co-dap-an-dot-bien-so-luong-nhiem-sac-the-phan-1/5872"
   },
@@ -824,7 +824,7 @@ window.BIO12_QUIZ = [
       "Tất cả các thể đa bội đều không có khả năng sinh giao tử bình thường."
     ],
     "answer": 3,
-    "explanation": "Chỉ có thể tự đa bội lẻ (3n, 5n...) bị bất thụ do rối loạn bắt cặp giảm phân; còn thể tự đa bội chẵn (4n, 6n...) và thể dị đa bội (song lưỡng bội) vẫn có thể tạo giao tử bình thường và sinh sản hữu tính.",
+    "explanation": "Ở thể đa bội lẻ, các NST thường khó phân li đều khi giảm phân nên ít tạo được giao tử cân bằng. Một số thể đa bội chẵn và thể song nhị bội vẫn có thể tạo giao tử cân bằng và sinh sản hữu tính.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 Bài 6 (Phần 1 - Câu 4)",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/trac-nghiem-sinh-hoc-12-bai-6-co-dap-an-dot-bien-so-luong-nhiem-sac-the-phan-1/5872"
   },
@@ -1131,13 +1131,13 @@ window.BIO12_QUIZ = [
     "level": "Thông hiểu",
     "prompt": "Một người có biểu hiện hội chứng Down nhưng khi xét nghiệm bộ NST lại chỉ thấy có 46 NST, trong đó cặp NST 21 có 2 chiếc bình thường còn một NST số 14 dài bất thường. Cách giải thích nào sau đây hợp lí nhất?",
     "options": [
-      "Do chuyển đoạn không tương hỗ gắn gần như toàn bộ vai dài NST 21 vào vai ngắn NST 14 (nên tế bào thực tế mang 3 bản sao vật chất di truyền của NST 21).",
+      "Một bản sao bổ sung của phần lớn nhánh dài NST 21 gắn với NST 14 do chuyển đoạn.",
       "Do 1 chiếc NST 21 bị tiêu biến hoàn toàn sau thụ tinh.",
       "Do mất đoạn trên NST số 14.",
       "Do lặp đoạn nhỏ trên NST giới tính X."
     ],
     "answer": 0,
-    "explanation": "Đây là hội chứng Down do chuyển đoạn (translocation Down): một bản sao NST 21 bị chuyển đoạn gắn vào NST 14 nên tổng số chiếc NST đếm được là 46 nhưng hàm lượng gene của NST 21 vẫn tương đương thể ba.",
+    "explanation": "Hai NST 21 bình thường và phần nhánh dài của NST 21 gắn với NST 14 tạo nên ba bản sao của vùng liên quan đến hội chứng Down. Tổng số NST đếm được vẫn là 46.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 13 (Câu 50)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-13-di-truyen-hoc-nguoi-va-di-truyen-y-hoc.jsp"
   },
@@ -1299,7 +1299,7 @@ window.BIO12_QUIZ = [
     "lesson": "b13",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Ở người, gene h gây bệnh máu khó đông, gene m gây bệnh mù màu cùng nằm trên vùng không tương đồng của NST X (các allele bình thường tương ứng là H và M). Một cặp vợ chồng bình thường sinh được một con trai chỉ bị mù màu và một con trai chỉ mắc bệnh máu khó đông. Kiểu gene của cặp vợ chồng trên là",
+    "prompt": "Ở người, gene h gây bệnh máu khó đông, gene m gây bệnh mù màu cùng nằm trên vùng không tương đồng của NST X (các allele bình thường tương ứng là H và M). Một cặp vợ chồng bình thường sinh được một con trai chỉ bị mù màu và một con trai chỉ mắc bệnh máu khó đông. Giả sử không xảy ra hoán vị gene giữa hai locus này và không có đột biến mới. Kiểu gene của cặp vợ chồng trên là",
     "options": [
       "Bố X<sup>mH</sup>Y, mẹ X<sup>MH</sup>X<sup>mh</sup>",
       "Bố X<sup>MH</sup>Y, mẹ X<sup>MH</sup>X<sup>MH</sup>",
@@ -1307,7 +1307,7 @@ window.BIO12_QUIZ = [
       "Bố X<sup>mh</sup>Y, mẹ X<sup>mH</sup>X<sup>mh</sup>"
     ],
     "answer": 2,
-    "explanation": "Bố bình thường nên kiểu gene là X<sup>MH</sup>Y. Hai người con trai nhận Y từ bố, nhận X từ mẹ: một con trai mù màu (X<sup>mH</sup>Y) và một con trai máu khó đông (X<sup>Mh</sup>Y) → mẹ nhận đủ cả hai giao tử đó nên kiểu gene mẹ là X<sup>Mh</sup>X<sup>mH</sup>.",
+    "explanation": "Bố bình thường nên kiểu gene là X<sup>MH</sup>Y. Hai người con trai nhận Y từ bố, nhận X từ mẹ: một con trai mù màu (X<sup>mH</sup>Y) và một con trai máu khó đông (X<sup>Mh</sup>Y) → mẹ đã tạo ra hai loại giao tử đó nên kiểu gene mẹ là X<sup>Mh</sup>X<sup>mH</sup>.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 13 (Câu 6)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-13-di-truyen-hoc-nguoi-va-di-truyen-y-hoc.jsp"
   },
@@ -1391,25 +1391,25 @@ window.BIO12_QUIZ = [
         "label": "a",
         "text": "Bệnh nhiều khả năng do gene lặn quy định.",
         "answer": true,
-        "explain": "Bố mẹ đều bình thường nhưng sinh con mắc bệnh → allele gây bệnh là allele lặn."
+        "explain": "Bố mẹ đều không biểu hiện bệnh nhưng có con bị bệnh. Nếu xét một gene, biểu hiện hoàn toàn và không có đột biến mới thì dữ kiện này gợi ý allele lặn."
       },
       {
         "label": "b",
-        "text": "Dựa vào việc bệnh chỉ xuất hiện ở nam giới phía họ ngoại (anh trai của mẹ, cậu bé và anh họ) còn họ nội hoàn toàn bình thường, giả thuyết phù hợp nhất là gene lặn nằm trên NST X.",
+        "text": "Ba người biểu hiện bệnh đều là nam và có quan hệ họ hàng qua bên mẹ. Dữ kiện này phù hợp với giả thuyết gene lặn nằm trên NST X.",
         "answer": true,
-        "explain": "Gene lặn trên NST X di truyền chéo từ mẹ sang con trai; mẹ mang gene bệnh ở trạng thái dị hợp (X<sup>A</sup>X<sup>a</sup>), truyền X<sup>a</sup> cho con trai."
+        "explain": "Mẹ mang allele lặn trên một NST X có thể truyền allele này cho con trai. Phả hệ nhỏ này phù hợp với di truyền lặn liên kết X, nhưng chưa đủ để loại trừ mọi mô hình khác."
       },
       {
         "label": "c",
         "text": "Trong gia đình cậu bé, người bố chắc chắn mang allele gây bệnh truyền cho con trai.",
         "answer": false,
-        "explain": "Nếu gene nằm trên X, con trai nhận NST Y từ bố và NST X từ mẹ, nên bố bình thường (X<sup>A</sup>Y) không mang allele gây bệnh. Ngay cả trường hợp giả định trên NST thường thì họ nội không có tiền sử bệnh."
+        "explain": "Trong mô hình lặn liên kết X, con trai nhận Y từ bố và X từ mẹ. Vì vậy không thể khẳng định bố đã truyền allele bệnh cho con trai. Việc họ nội chưa ghi nhận ca bệnh cũng không loại trừ khả năng mang allele lặn trên NST thường."
       },
       {
         "label": "d",
-        "text": "Xác suất thai nhi đang trong bụng mẹ mắc bệnh trên theo lí thuyết là 25%.",
+        "text": "Giả sử bệnh do allele lặn trên X, không có đột biến mới, xác suất sinh trai và gái bằng nhau. Xác suất thai nhi mắc bệnh theo lí thuyết là 25%.",
         "answer": true,
-        "explain": "Phép lai giữa mẹ X<sup>A</sup>X<sup>a</sup> và bố X<sup>A</sup>Y tạo ra 1/4 X<sup>A</sup>X<sup>A</sup> : 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y. Xác suất thai nhi bị bệnh (X<sup>a</sup>Y) là 1/4 = 25% (kể cả khi xét Aa × Aa cũng cho aa = 25%)."
+        "explain": "Mẹ X<sup>A</sup>X<sup>a</sup> và bố X<sup>A</sup>Y. Con gái đều nhận X<sup>A</sup> từ bố. Để mắc bệnh, con phải là con trai (1/2) và nhận X<sup>a</sup> từ mẹ (1/2). Xác suất chung bằng 1/2 × 1/2 = 1/4 = 25%."
       }
     ],
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 13 (Câu 38)",
@@ -1435,7 +1435,7 @@ window.BIO12_QUIZ = [
     "lesson": "b13",
     "type": "short",
     "level": "Thông hiểu",
-    "prompt": "Ở người, bệnh bạch tạng do gene lặn nằm trên nhiễm sắc thể thường quy định. Một cặp vợ chồng đều bình thường nhưng mang gene gây bệnh (dị hợp Aa). Xác suất để cặp vợ chồng này sinh đứa con đầu lòng là con gái KHÔNG bị bệnh bạch tạng bằng bao nhiêu phần trăm? (Viết kết quả dạng số thập phân, ví dụ 37,5)",
+    "prompt": "Ở người, bệnh bạch tạng do gene lặn nằm trên nhiễm sắc thể thường quy định. Một cặp vợ chồng đều bình thường nhưng mang gene gây bệnh (dị hợp Aa). Xác suất để cặp vợ chồng này sinh đứa con đầu lòng là con gái KHÔNG bị bệnh bạch tạng bằng bao nhiêu phần trăm? (Chỉ nhập số, dùng dấu phẩy thập phân.)",
     "unitHint": "Chỉ điền số phần trăm",
     "displayAnswer": "37,5",
     "acceptedAnswers": [
@@ -1493,7 +1493,7 @@ window.BIO12_QUIZ = [
     "lesson": "b13",
     "type": "short",
     "level": "Thông hiểu",
-    "prompt": "Xét các phát biểu về bệnh phêninkêtô niệu (PKU):<br>(1) Nguyên nhân gây bệnh do đột biến xảy ra ở cấp độ phân tử.<br>(2) Bệnh có khả năng chữa trị dứt điểm hoàn toàn kiểu gene chỉ bằng chế độ ăn kiêng.<br>(3) Có thể hạn chế triệu chứng bệnh nếu sàng lọc sớm và có chế độ ăn kiêng hợp lí.<br>(4) Bệnh do gene đột biến không tạo được enzyme chuyển hóa phenylalanine thành tyrosine.<br>Có bao nhiêu phát biểu đúng?",
+    "prompt": "Xét các phát biểu về bệnh phêninkêtô niệu (PKU):<br>(1) Nguyên nhân gây bệnh do đột biến xảy ra ở cấp độ phân tử.<br>(2) Bệnh có khả năng chữa trị dứt điểm hoàn toàn kiểu gene chỉ bằng chế độ ăn kiêng.<br>(3) Có thể hạn chế triệu chứng bệnh nếu sàng lọc sớm và có chế độ ăn kiêng hợp lí.<br>(4) Ở PKU điển hình, biến thể gene PAH làm giảm hoặc mất hoạt tính của enzyme chuyển hóa phenylalanine thành tyrosine.<br>Có bao nhiêu phát biểu đúng?",
     "unitHint": "Nhập số nguyên",
     "displayAnswer": "3",
     "acceptedAnswers": [

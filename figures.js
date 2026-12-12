@@ -179,6 +179,8 @@
     gametes:["AB/ab","Ab/aB","Ruồi đực AB/ab"], structure:["Mất","Lặp","Đảo","Chuyển"],
     nondisjunction:["Lần I","Lần II"], punnett:["Tất cả con","Chỉ con không bệnh"]
   };
+  // Shared vector primitives for the illustrated revision bank.
+  window.BIO12_INK = {green,blue,plum,rust,ink,mint,sky,peach,lilac,white,rect,path,text,arrow,down,box,palette,fly,rods,grid,bloodCell,figures};
   window.BIO12_DRAW = (topic,i=0)=>{
     const names=variants[topic.figure]||[];
     const title=topic.label+(names.length?" · "+names[i]:"");

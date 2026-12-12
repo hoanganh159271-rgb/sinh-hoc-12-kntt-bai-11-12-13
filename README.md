@@ -19,6 +19,14 @@ Mỗi mục có một câu tự kiểm tra, báo đúng sai ngay và chỉ hiệ
 - `guide.js` quản lý việc xem từng phần, phát video và lưu tiến độ bằng cùng khóa localStorage với trang cũ.
 - Xem nguồn kiểm chứng ở **Nguồn bài giảng và tài liệu đối chiếu** của từng bài, gồm VietJack, NHGRI, MedlinePlus và FDA.
 
+## Học bằng hình
+
+- Trong 13 mục lý thuyết, 51 ý chính đều có hình ngay cạnh nội dung. Chọn **Ẩn hình minh họa** để chỉ đọc chữ hoặc **Hiện hình minh họa** để xem lại. Trang lưu lựa chọn này trên thiết bị.
+- Mỗi câu trong ngân hàng 110 câu có sơ đồ đề bài. Chọn **Kiểm tra đáp án**, rồi mở **Xem hình và lời giải**. Có 146 phần giải bằng hình cho 80 câu nhiều lựa chọn, 48 ý Đúng/Sai và 18 câu trả lời ngắn. Cả 30 câu tự kiểm tra theo video đều có hình giải.
+- Khi kiểm tra tổng hợp, trang giữ các sơ đồ dữ kiện gốc của đề. Các hình bổ sung và lời giải nằm trong phần xem lại sau khi nộp.
+- Chạm hình để phóng to, dùng các nút +, − và vừa khung để xem chi tiết. Có thể kéo cuộn trên màn hình nhỏ.
+- Các sơ đồ SVG được biên soạn riêng, có thể dùng lại khi câu hỏi và lý thuyết cùng minh họa một khái niệm. Màu, kích thước và hình dạng mang tính quy ước. Tệp `atlas.js` vẽ các thành phần chung. Các tệp `data/art-b11.js`, `data/art-b12.js` và `data/art-b13.js` gắn hình theo mã câu, mục lý thuyết và phần video.
+
 ## Phạm vi kiến thức & cấu trúc trang web
 
 1. **Lý thuyết trực quan (`#ly-thuyet/b11|b12|b13`)**

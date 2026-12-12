@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#165a44">
-  <meta name="description" content="Ba bài giảng VietJack theo từng mốc, 30 sơ đồ và câu tự kiểm tra, mô phỏng tương tác cùng 110 câu trắc nghiệm, Đúng/Sai, trả lời ngắn Sinh học 12 Kết nối tri thức Bài 11, 12, 13.">
+  <meta name="description" content="Ba bài giảng VietJack theo từng mốc, 30 sơ đồ và câu tự kiểm tra, mô phỏng tương tác cùng hình minh họa từng ý lý thuyết và 110 câu trắc nghiệm, Đúng/Sai, trả lời ngắn Sinh học 12 Kết nối tri thức Bài 11, 12, 13.">
   <title>Sinh học 12 Kết nối tri thức · Bài 11, 12, 13</title>
-  <link rel="stylesheet" href="./style.css?v=video1">
-  <script defer src="./data/lessons.js?v=video1"></script>
-  <script defer src="./data/questions.js?v=video1"></script>
-  <script defer src="./data/b13-supplement.js?v=video1"></script>
+  <link rel="stylesheet" href="./style.css?v=atlas2">
+  <script defer src="./data/lessons.js?v=atlas2"></script>
+  <script defer src="./data/questions.js?v=atlas2"></script>
+  <script defer src="./data/b13-supplement.js?v=atlas2"></script>
   <script defer src="./data/lectures.js"></script>
-  <script defer src="./figures.js"></script>
-  <script defer src="./guide.js"></script>
-  <script defer src="./app.js?v=video1"></script>
+  <script defer src="./figures.js?v=atlas2"></script>
+  <script defer src="./atlas.js?v=atlas2"></script>
+  <script defer src="./data/art-b11.js?v=atlas2"></script>
+  <script defer src="./data/art-b12.js?v=atlas2"></script>
+  <script defer src="./data/art-b13.js?v=atlas2"></script>
+  <script defer src="./guide.js?v=atlas2"></script>
+  <script defer src="./app.js?v=atlas2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -53,8 +57,18 @@
   <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Phóng to hình minh họa">
     <div class="lightbox-backdrop" data-close-lightbox></div>
     <div class="lightbox-panel">
-      <button type="button" class="btn-ghost lightbox-close" data-close-lightbox aria-label="Đóng hình phóng to">Đóng</button>
-      <img id="lightbox-img" src="" alt="">
+      <div class="viewer-bar">
+        <span id="viewer-title"></span>
+        <div class="viewer-tools">
+          <button type="button" data-resize="-1" aria-label="Thu nhỏ hình">−</button>
+          <button type="button" data-resize="0" aria-label="Vừa màn hình">Vừa khung</button>
+          <button type="button" data-resize="1" aria-label="Phóng lớn hình">+</button>
+          <button type="button" class="lightbox-close" data-close-lightbox aria-label="Đóng hình phóng to">Đóng</button>
+        </div>
+      </div>
+      <div class="viewer-scroll" tabindex="0" aria-label="Vùng xem hình, có thể cuộn">
+        <img id="lightbox-img" alt="">
+      </div>
     </div>
   </div>
 </body>

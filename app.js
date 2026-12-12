@@ -2,6 +2,7 @@
   "use strict";
 
   const guide = window.BIO12_GUIDE;
+  const art = window.BIO12_ART;
   const LESSONS = window.BIO12_LESSONS || [];
   const QUIZ = window.BIO12_QUIZ || [];
   const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -442,21 +443,30 @@
       <div class="visual-frame">
         <button type="button" class="visual-btn" data-zoom-src="${escapeHtml(img.src)}" data-zoom-alt="${escapeHtml(img.alt)}" aria-label="Phóng to hình: ${escapeHtml(img.alt)}">
           <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">
-          <span class="visual-hint">Phóng to hình</span>
+          <span class="visual-hint">${escapeHtml(img.alt)}</span>
         </button>
       </div>
     `;
     return `
       <div class="media-col">
         ${frame(primary)}
-        ${extras.length === 1 ? frame(extras[0]) : ""}
-        ${extras.length > 1 ? `<div class="media-grid-2">${extras.map(frame).join("")}</div>` : ""}
+        ${extras.map(frame).join("")}
       </div>
     `;
   }
 
+  function renderPointList(sec) {
+    return `<div class="point-block">
+      <button type="button" class="fig-toggle" data-point-toggle aria-expanded="${!state.textOnly}" aria-controls="figs-${sec.id}">${state.textOnly?"Hiện hình minh họa":"Ẩn hình minh họa"}</button>
+      <ul class="point-list paired-points" id="figs-${sec.id}">
+        ${sec.points.map((pt,i)=>`<li><div class="point-copy">${pt}</div>${art.point(sec,i)}</li>`).join("")}
+      </ul>
+    </div>`;
+  }
+
   function renderTheory(lessonId) {
     const lesson = LESSON_MAP[lessonId] || LESSONS[0];
+    mainEl.classList.toggle("compact-figures", Boolean(state.textOnly));
     const doneCount = lesson.sections.filter((s) => state.mastered[s.id]).length;
     const totalCount = lesson.sections.length;
     const questionCounts = { mcq: 0, tf: 0, short: 0 };
@@ -537,21 +547,16 @@
                 </div>
                 ${guide.sectionLinks(lesson.id,sec)}
                 <p class="section-lead">${sec.lead}</p>
-                <div class="section-split">
-                  <div class="prose-col">
-                    <ul class="point-list">
-                      ${sec.points.map((pt) => `<li>${pt}</li>`).join("")}
-                    </ul>
-                    ${sec.image && sec.image.legend ? `
-                      <details class="legend-box">
-                        <summary>Đọc chú thích trên hình</summary>
-                        <ul class="legend-list">
-                          ${sec.image.legend.map((lg) => `<li><strong>${lg.en}:</strong> ${lg.vi}</li>`).join("")}
-                        </ul>
-                      </details>
-                    ` : ""}
-                  </div>
+                ${renderPointList(sec)}
+                <div class="photo-strip">
                   ${renderSectionMedia(sec)}
+                  ${sec.image?.legend ? `
+                    <details class="legend-box">
+                      <summary>Đọc chú thích trên hình</summary>
+                      <ul class="legend-list">
+                        ${sec.image.legend.map((lg) => `<li><strong>${lg.en}</strong> · ${lg.vi}</li>`).join("")}
+                      </ul>
+                    </details>` : ""}
                 </div>
                 ${sec.table ? `
                   <div class="table-scroll">
@@ -593,6 +598,17 @@
     readerBarObserver.observe(readerBar);
 
     guide.mount(mainEl,lesson,state,saveState,openLightbox);
+    mainEl.querySelectorAll("[data-point-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
+      const before = btn.getBoundingClientRect().top;
+      state.textOnly = !state.textOnly;
+      mainEl.classList.toggle("compact-figures",state.textOnly);
+      mainEl.querySelectorAll("[data-point-toggle]").forEach(b=>{
+        b.textContent=state.textOnly?"Hiện hình minh họa":"Ẩn hình minh họa";
+        b.setAttribute("aria-expanded",String(!state.textOnly));
+      });
+      window.scrollBy({ top:btn.getBoundingClientRect().top-before,behavior:"instant" });
+      saveState();
+    }));
 
     const updateReaderControls = () => {
       mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
@@ -728,9 +744,13 @@
   }
 
   /* ---------- Question Renderer (Shared by Practice, Exam, WrongBook) ---------- */
-  function renderQuestionInteractiveHtml(q, savedRec, mode, numLabel) {
-    const prompt = q.prompt.replace(/<\/svg>/g,
+  function illustratedPrompt(q) {
+    return q.prompt.replace(/<\/svg>/g,
       '</svg><button type="button" class="btn-ghost question-zoom" data-question-zoom>Phóng to sơ đồ</button>');
+  }
+
+  function renderQuestionInteractiveHtml(q, savedRec, mode, numLabel) {
+    const prompt = illustratedPrompt(q);
     const letters = ["A", "B", "C", "D"];
     const checked = mode === "exam" ? false : Boolean(savedRec && savedRec.checked);
     const submission = savedRec ? savedRec.submission : (q.type === "tf" ? {} : null);
@@ -743,7 +763,7 @@
             const isSel = submission === idx;
             let cls = "choice";
             if (checked) {
-              if (idx === q.answer) cls += " is-correct";
+              if (idx === q.answer) cls += isSel || mode === "review" ? " is-correct" : " solution-choice";
               else if (isSel && idx !== q.answer) cls += " is-wrong";
             }
             return `
@@ -760,7 +780,7 @@
       const subObj = submission || {};
       bodyHtml = `
         <div class="tf-table" data-q-id="${q.id}">
-          ${q.statements.map((st) => {
+          ${q.statements.map((st, i) => {
             const val = subObj[st.label];
             let cls = "tf-row";
             if (checked) {
@@ -773,7 +793,12 @@
                   <button type="button" class="tf-btn" data-tf-val="true" aria-pressed="${val === true}" ${checked ? "disabled" : ""}>Đúng</button>
                   <button type="button" class="tf-btn" data-tf-val="false" aria-pressed="${val === false}" ${checked ? "disabled" : ""}>Sai</button>
                 </div>
-                ${checked ? `<div class="tf-explain">Đáp án: <strong>${st.answer ? "Đúng" : "Sai"}</strong>. ${st.explain}</div>` : ""}
+                ${checked ? `<details class="tf-explain illustrated-solution">
+                  <summary>${val===undefined?"Chưa chọn":val===st.answer?"Chính xác":"Chưa chính xác"} · Xem hình và lời giải ý ${st.label}</summary>
+                  <div class="solved-content">${art.answer(q,i)}
+                    <p><strong>Ý ${st.label} ${st.answer ? "đúng" : "sai"}.</strong> ${st.explain}</p>
+                  </div>
+                </details>` : ""}
               </div>
             `;
           }).join("")}
@@ -800,23 +825,29 @@
         headText = `Đúng ${tfCount}/4 ý (+${savedRec.points.toFixed(2).replace(".", ",")} điểm theo thang THPTQG)`;
       }
       const ansText = q.type === "mcq"
-        ? `Đáp án đúng: ${letters[q.answer]}.`
+        ? `Đáp án đúng là ${letters[q.answer]}.`
         : q.type === "short"
-          ? `Đáp án đúng: ${q.displayAnswer}.`
+          ? `Đáp án đúng là ${q.displayAnswer}.`
           : "";
+      const source = `<div class="feedback-source">Nguồn · ${q.sourceUrl
+        ? `<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>`
+        : escapeHtml(q.sourceLabel)}</div>`;
       feedbackHtml = `
-        <div class="feedback ${ok ? "ok" : "miss"}">
-          <div class="feedback-head">${headText}${ansText ? " · " + ansText : ""}</div>
-          ${q.explanation ? `<p>${q.explanation}</p>` : ""}
-          <div class="feedback-source">
-            Nguồn câu hỏi: ${q.sourceUrl
-              ? `<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>`
-              : escapeHtml(q.sourceLabel)}
-          </div>
+        <div class="feedback ${ok ? "ok" : "miss"}" tabindex="-1">
+          <div class="feedback-head" role="status">${headText}</div>
+          ${q.type==="tf"?source:`<details class="illustrated-solution">
+            <summary>Xem hình và lời giải</summary>
+            <div class="solved-content">
+              ${art.answer(q)}
+              <p><strong>${ansText}</strong> ${q.explanation || ""}</p>
+            </div>
+            ${source}
+          </details>`}
         </div>
       `;
     }
 
+    const figure = mode === "exam" ? "" : art.prompt(q);
     return `
       <div class="q-meta">
         <span>${numLabel} · ${LESSON_MAP[q.lesson].code}</span>
@@ -824,7 +855,7 @@
       </div>
       ${q.set ? `<p class="source-question">${QUESTION_SETS[q.set]} · Câu gốc ${q.sourceNumber}</p>` : ""}
       <div class="q-prompt">${prompt}</div>
-      ${bodyHtml}
+      ${figure ? `<div class="illustrated-question format-${q.type}">${figure}${bodyHtml}</div>` : bodyHtml}
       ${feedbackHtml}
     `;
   }
@@ -848,10 +879,10 @@
     const correctInPool = pool.filter((item) => state.answers[item.id] && state.answers[item.id].isFullyCorrect).length;
 
     mainEl.innerHTML = `
-      <div class="workspace-head">
+      <div class="workspace-head practice-heading">
         <div>
           <h1>Ôn tập ${lesson.code}: ${lesson.title}</h1>
-          <p class="workspace-sub">Chọn phần câu hỏi bên dưới. Mọi câu làm sai tự động lưu vào Sổ câu sai để luyện lại.</p>
+          <p class="workspace-sub">Chạm hình để phóng to. Sau khi chấm, mở <strong>Xem hình và lời giải</strong> để đối chiếu.</p>
         </div>
         <a class="btn-ghost" href="#ly-thuyet/${lesson.id}">Xem lại lý thuyết ${lesson.code}</a>
       </div>
@@ -864,7 +895,7 @@
         </div>
         <div class="segmented" role="group" aria-label="Chọn dạng câu hỏi">
           ${Object.entries(partNames).map(([k, label]) => `
-            <button type="button" class="seg-btn" data-p-part="${k}" aria-pressed="${k === part}">${label}</button>
+            <button type="button" class="seg-btn" data-p-part="${k}" aria-pressed="${k === part}"><span class="part-full">${label}</span><span class="part-short">${({mcq:"Trắc nghiệm",tf:"Đúng/Sai",short:"Trả lời ngắn"})[k]}</span></button>
           `).join("")}
         </div>
       </div>
@@ -1001,6 +1032,11 @@
         }
         recordPracticeResult(q, draft);
         renderPractice(lesson.id, part, idx, questionSet);
+        const result = document.querySelector("#practice-card .feedback");
+        if (result) {
+          result.focus({preventScroll:true});
+          result.scrollIntoView({block:"nearest",behavior:"instant"});
+        }
       });
     }
 
@@ -1010,6 +1046,7 @@
         delete state.answers[q.id];
         saveState();
         renderPractice(lesson.id, part, idx, questionSet);
+        document.getElementById("practice-card")?.scrollIntoView({block:"start",behavior:"instant"});
       });
     }
   }
@@ -1389,7 +1426,8 @@
                 <span>${LESSON_MAP[q.lesson].code} · ${partName}</span>
                 <span>Mức độ: ${q.level}</span>
               </div>
-              <div class="q-prompt">${q.prompt}</div>
+              <div class="q-prompt">${illustratedPrompt(q)}</div>
+              ${art.prompt(q)}
               <div class="q-actions">
                 <a class="btn-primary" href="#on-tap/${q.lesson}/${q.type}/${Math.max(0, idx)}${q.set ? "/" + q.set : ""}">Làm lại câu này</a>
                 <a class="btn-ghost" href="#ly-thuyet/${q.lesson}">Ôn lại lý thuyết ${LESSON_MAP[q.lesson].code}</a>
@@ -1412,22 +1450,42 @@
 
   /* ---------- Lightbox ---------- */
   mainEl.addEventListener("click", (e) => {
-    const button = e.target.closest("[data-question-zoom]");
+    const button = e.target.closest("[data-question-zoom],[data-plate]");
     if (!button) return;
-    const svg = button.previousElementSibling;
+    const svg = button.hasAttribute("data-plate") ? button.querySelector(".atlas-plate") : button.previousElementSibling;
     if (svg?.tagName.toLowerCase() !== "svg") return;
     const image = svg.cloneNode(true);
     image.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    openLightbox("data:image/svg+xml;charset=utf-8," + encodeURIComponent(image.outerHTML), "Sơ đồ minh họa câu hỏi bài 13");
+    if (!image.hasAttribute("font-family")) image.setAttribute("font-family","Arial, sans-serif");
+    openLightbox("data:image/svg+xml;charset=utf-8," + encodeURIComponent(image.outerHTML), svg.getAttribute("aria-label")||"Sơ đồ của đề bài");
   });
 
+  const viewer = lightboxEl.querySelector(".viewer-scroll");
+  const viewerTitle = lightboxEl.querySelector("#viewer-title");
+  let zoomLevel=1;
+  function resizeImage(step) {
+    const x=(viewer.scrollLeft + viewer.clientWidth/2)/(viewer.scrollWidth||1);
+    const y=(viewer.scrollTop + viewer.clientHeight/2)/(viewer.scrollHeight||1);
+    zoomLevel=step===0 ? 1 : Math.min(4,Math.max(1,zoomLevel+.5*step));
+    lightboxImg.style.width=zoomLevel*100+"%";
+    lightboxImg.style.maxHeight=zoomLevel===1?"72dvh":"none";
+    if(step) {
+      viewer.scrollLeft=viewer.scrollWidth*x-viewer.clientWidth/2;
+      viewer.scrollTop=viewer.scrollHeight*y-viewer.clientHeight/2;
+    } else viewer.scrollTo(0,0);
+    lightboxEl.querySelector('[data-resize="-1"]').disabled=zoomLevel===1;
+    lightboxEl.querySelector('[data-resize="1"]').disabled=zoomLevel===4;
+  }
+  lightboxEl.querySelectorAll("[data-resize]").forEach(b=>b.onclick=()=>resizeImage(Number(b.dataset.resize)));
   function openLightbox(src, alt) {
     lightboxTrigger = document.activeElement;
     lightboxEl.querySelector(".lightbox-panel").scrollTo(0,0);
+    viewerTitle.textContent=alt||"Hình minh họa";
     lightboxImg.src = src;
     lightboxImg.alt = alt || "";
     lightboxEl.hidden = false;
     document.body.classList.add("image-open");
+    resizeImage(0);
     lightboxEl.querySelector(".lightbox-close").focus();
   }
 
@@ -1445,8 +1503,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !lightboxEl.hidden) closeLightbox();
     if (e.key === "Tab" && !lightboxEl.hidden) {
+      const focusable = [...lightboxEl.querySelectorAll("button:not(:disabled), [tabindex='0']")];
+      const i = focusable.indexOf(document.activeElement);
       e.preventDefault();
-      lightboxEl.querySelector(".lightbox-close").focus();
+      focusable[(i + (e.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
     }
   });
 
@@ -1459,7 +1519,7 @@
     const newPath = location.hash.split("/");
     render();
     if (newPath[0]==="#on-tap" && newPath[1]===oldPath[1] && oldPath[0]===newPath[0]) {
-      document.getElementById("practice-card")?.scrollIntoView({block:"nearest", behavior:"instant"});
+      document.getElementById("practice-card")?.scrollIntoView({block:"start", behavior:"instant"});
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
