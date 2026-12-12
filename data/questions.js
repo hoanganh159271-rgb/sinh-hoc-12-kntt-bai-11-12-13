@@ -165,7 +165,7 @@ window.BIO12_QUIZ = [
       "Bản đồ di truyền chỉ cho biết trình tự sắp xếp các nucleotide trong phân tử DNA."
     ],
     "answer": 1,
-    "explanation": "Bản đồ di truyền (bản đồ liên kết) là sơ đồ biểu diễn trật tự sắp xếp và khoảng cách tương đối giữa các gene trên nhiễm sắc thể, tính bằng đơn vị cM (1% hoán vị = 1 cM).",
+    "explanation": "Bản đồ di truyền (bản đồ liên kết) là sơ đồ biểu diễn trật tự sắp xếp và khoảng cách tương đối giữa các gene trên nhiễm sắc thể, tính bằng đơn vị cM (với khoảng ngắn, 1% tái tổ hợp tương ứng xấp xỉ 1 cM).",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
     "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
   },
@@ -259,7 +259,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Ở ruồi giấm, râu ngắn (A) trội hoàn toàn so với râu dài (a), mắt đỏ hạt dẻ (B) trội hoàn toàn so với mắt đỏ (b), hai cặp gene cùng nằm trên một cặp NST thường và cách nhau 16,5 cM. Cho ruồi đực F<sub>1</sub> râu ngắn, mắt đỏ hạt dẻ dị hợp (sinh ra từ P thuần chủng) lai phân tích thì đời con có tỉ lệ ruồi râu dài, mắt đỏ là",
+    "prompt": "Ở ruồi giấm, râu ngắn (A) trội hoàn toàn so với râu dài (a), mắt đỏ hạt dẻ (B) trội hoàn toàn so với mắt đỏ (b), hai cặp gene cùng nằm trên một cặp NST thường và cách nhau 16,5 cM. Cho ruồi đực F<sub>1</sub> râu ngắn, mắt đỏ hạt dẻ dị hợp (sinh ra từ hai dòng thuần râu ngắn, mắt đỏ hạt dẻ × râu dài, mắt đỏ) lai phân tích thì đời con có tỉ lệ ruồi râu dài, mắt đỏ là",
     "options": [
       "41,75%.",
       "8,25%.",
@@ -293,7 +293,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Giả sử các gene L và M nằm trên cùng một nhiễm sắc thể nhưng cách nhau 100 đơn vị bản đồ (cM). Tỉ lệ con lai có kiểu gene <span class=\"geno\"><span>Lm</span><span>lm</span></span> từ phép lai <span class=\"geno\"><span>Lm</span><span>lM</span></span> × <span class=\"geno\"><span>lm</span><span>lm</span></span> là bao nhiêu?",
+    "prompt": "Giả sử các gene L và M nằm trên cùng một nhiễm sắc thể cách nhau 100 đơn vị bản đồ (cM). Trong mô hình của đề, coi tần số tái tổ hợp quan sát giữa hai gene là 50%. Tỉ lệ con lai có kiểu gene <span class=\"geno\"><span>Lm</span><span>lm</span></span> từ phép lai <span class=\"geno\"><span>Lm</span><span>lM</span></span> × <span class=\"geno\"><span>lm</span><span>lm</span></span> là bao nhiêu?",
     "options": [
       "10%",
       "25%",
@@ -301,7 +301,7 @@ window.BIO12_QUIZ = [
       "75%"
     ],
     "answer": 1,
-    "explanation": "Hai gene cách nhau xa (≥ 50 cM) có tần số hoán vị tối đa là f = 50%. Khi f = 50%, cơ thể <span class=\"geno\"><span>Lm</span><span>lM</span></span> cho 4 loại giao tử bằng nhau (25% LM : 25% lm : 25% Lm : 25% lM). Lai với <span class=\"geno\"><span>lm</span><span>lm</span></span> (100% lm) cho kiểu gene <span class=\"geno\"><span>Lm</span><span>lm</span></span> chiếm 25%.",
+    "explanation": "Khoảng cách cộng dồn 100 cM không phải là tỉ lệ tái tổ hợp 100%. Dùng giá trị 50% đã cho trong giả thiết. Khi f = 50%, cơ thể <span class=\"geno\"><span>Lm</span><span>lM</span></span> cho 4 loại giao tử bằng nhau (25% LM : 25% lm : 25% Lm : 25% lM). Lai với <span class=\"geno\"><span>lm</span><span>lm</span></span> (100% lm) cho kiểu gene <span class=\"geno\"><span>Lm</span><span>lm</span></span> chiếm 25%.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 59)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
   },
@@ -318,7 +318,7 @@ window.BIO12_QUIZ = [
       "Hoán vị gene đã xảy ra ở cả bố và mẹ với tần số 20%."
     ],
     "answer": 2,
-    "explanation": "Tỉ lệ <span class=\"geno\"><span>ab</span><span>ab</span></span> = 0,04 có thể tách thành: (1) 0,2 × 0,2 → hai bên dị hợp chéo (<span class=\"geno\"><span>Ab</span><span>aB</span></span>), f = 40%; (2) 0,4 × 0,1 → <span class=\"geno\"><span>AB</span><span>ab</span></span> × <span class=\"geno\"><span>Ab</span><span>aB</span></span>, f = 20% cả hai bên; (3) 0,5 × 0,08 → hoán vị 1 bên với f = 16%. Không có trường hợp cả hai bên đều hoán vị với f = 16% (sẽ cho 0,08 × 0,08 = 0,64% hoặc 0,42 × 0,42).",
+    "explanation": "Tỉ lệ <span class=\"geno\"><span>ab</span><span>ab</span></span> = 0,04 có thể tách thành: (1) 0,2 × 0,2 → hai bên dị hợp chéo (<span class=\"geno\"><span>Ab</span><span>aB</span></span>), f = 40%; (2) 0,4 × 0,1 → <span class=\"geno\"><span>AB</span><span>ab</span></span> × <span class=\"geno\"><span>Ab</span><span>aB</span></span>, f = 20% cả hai bên; (3) 0,5 × 0,08 → hoán vị 1 bên với f = 16%. Không có trường hợp cả hai bên đều hoán vị với f = 16% (sẽ cho 0,08 × 0,08 = 0,64%, 0,08 × 0,42 = 3,36% hoặc 0,42 × 0,42 = 17,64%).",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 47)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
   },
@@ -391,7 +391,7 @@ window.BIO12_QUIZ = [
         "label": "b",
         "text": "Cho các cá thể F<sub>2</sub> tiếp tục giao phối với ruồi có kiểu gene tương tự chính nó (từng loại lai riêng), có tối đa 4 phép lai đều có thể thu được kiểu hình thân đen, cánh cụt ở đời sau.",
         "answer": true,
-        "explain": "F<sub>2</sub> có 4 kiểu gene <span class=\"geno\"><span>BV</span><span>bv</span></span>, <span class=\"geno\"><span>Bv</span><span>bv</span></span>, <span class=\"geno\"><span>bV</span><span>bv</span></span>, <span class=\"geno\"><span>bv</span><span>bv</span></span>. Mỗi cá thể đều mang ít nhất 1 giao tử bv nên khi lai với cá thể có kiểu gene tương tự đều có thể tạo được đời con <span class=\"geno\"><span>bv</span><span>bv</span></span> (thân đen, cánh cụt)."
+        "explain": "F<sub>2</sub> có 4 kiểu gene <span class=\"geno\"><span>BV</span><span>bv</span></span>, <span class=\"geno\"><span>Bv</span><span>bv</span></span>, <span class=\"geno\"><span>bV</span><span>bv</span></span>, <span class=\"geno\"><span>bv</span><span>bv</span></span>. Mỗi kiểu gene này đều có thể tạo giao tử bv nên khi lai với cá thể có kiểu gene tương tự đều có thể tạo được đời con <span class=\"geno\"><span>bv</span><span>bv</span></span> (thân đen, cánh cụt)."
       },
       {
         "label": "c",
@@ -459,14 +459,14 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "short",
     "level": "Nhận biết",
-    "prompt": "Khoảng cách vật lí giữa 2 gene trên một nhiễm sắc thể rất lớn (ví dụ trên bản đồ cộng dồn là 102 cM) thì tần số hoán vị gene đo được trong một phép lai hai điểm không thể vượt quá bao nhiêu phần trăm? (Chỉ ghi số)",
-    "unitHint": "Chỉ điền số phần trăm (ví dụ: 50)",
+    "prompt": "Nếu hai gene trên cùng một nhiễm sắc thể cách nhau 102 cM trên bản đồ liên kết thì tần số hoán vị gene đo được trong một phép lai hai điểm không thể vượt quá bao nhiêu phần trăm? (Chỉ ghi số)",
+    "unitHint": "Chỉ điền số phần trăm",
     "displayAnswer": "50",
     "acceptedAnswers": [
       "50",
       "50%"
     ],
-    "explanation": "Trong một lần giảm phân, trao đổi chéo chỉ xảy ra giữa 2 trong 4 chromatid của cặp NST kép tương đồng nên tỉ lệ giao tử hoán vị tối đa là 50% (tần số hoán vị gene luôn ≤ 50%).",
+    "explanation": "Tần số tái tổ hợp giữa hai điểm tối đa là 50%. Nhiều trao đổi chéo có thể khôi phục tổ hợp ban đầu nên không thể lấy 102 cM làm 102% tái tổ hợp.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 81)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
   },
@@ -476,7 +476,7 @@ window.BIO12_QUIZ = [
     "type": "short",
     "level": "Vận dụng",
     "prompt": "Xét cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, quá trình giảm phân xảy ra hoán vị gene giữa A, a với tần số 20% và giữa D, d với tần số 40%. Loại giao tử AB De chiếm tỉ lệ bao nhiêu? (Viết kết quả dưới dạng số thập phân làm tròn đến 2 chữ số, ví dụ 0,12)",
-    "unitHint": "Số thập phân (tối đa 4 ký tự, ví dụ 0,08)",
+    "unitHint": "Nhập số thập phân, làm tròn đến hai chữ số sau dấu phẩy",
     "displayAnswer": "0,08",
     "acceptedAnswers": [
       "0,08",
@@ -492,7 +492,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "short",
     "level": "Vận dụng",
-    "prompt": "Một cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, biết khoảng cách giữa gene A và gene B là 40 cM, giữa gene D và gene E là 30 cM. Khi các tế bào sinh tinh của cá thể này giảm phân bình thường, loại giao tử Ab DE chiếm tỉ lệ bao nhiêu phần trăm? (Chỉ ghi số)",
+    "prompt": "Một cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, biết tần số hoán vị giữa A và B là 40%, giữa D và E là 30%. Khi các tế bào sinh tinh của cá thể này giảm phân bình thường, loại giao tử Ab DE chiếm tỉ lệ bao nhiêu phần trăm? (Chỉ ghi số)",
     "unitHint": "Chỉ điền số phần trăm (ví dụ: 15)",
     "displayAnswer": "7",
     "acceptedAnswers": [
@@ -501,7 +501,7 @@ window.BIO12_QUIZ = [
       "0,07",
       "0.07"
     ],
-    "explanation": "Khoảng cách A–B là 40 cM → f<sub>AB</sub> = 40% → giao tử hoán vị Ab = 40% / 2 = 0,2. Khoảng cách D–E là 30 cM → f<sub>DE</sub> = 30% → giao tử liên kết DE = (100% − 30%) / 2 = 0,35. Vậy tỉ lệ giao tử Ab DE = 0,2 × 0,35 = 0,07 = 7%.",
+    "explanation": "f<sub>AB</sub> = 40% → giao tử hoán vị Ab = 40% / 2 = 0,2. f<sub>DE</sub> = 30% → giao tử liên kết DE = (100% − 30%) / 2 = 0,35. Vậy tỉ lệ giao tử Ab DE = 0,2 × 0,35 = 0,07 = 7%.",
     "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 80)",
     "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
   },
@@ -782,7 +782,7 @@ window.BIO12_QUIZ = [
     "lesson": "b12",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Một loài sinh vật có NST giới tính ở giới cái và giới đực tương ứng là XX và XY. Trong quá trình tạo giao tử, một trong hai bên bố hoặc mẹ xảy ra sự không phân li ở kì sau giảm phân I của cặp NST giới tính, bên còn lại giảm phân bình thường. Đời con KHÔNG thể có kiểu gene nào sau đây?",
+    "prompt": "Một loài sinh vật có NST giới tính ở giới cái và giới đực tương ứng là XX và XY. Trong quá trình tạo giao tử, một trong hai bên bố hoặc mẹ xảy ra sự không phân li ở kì sau giảm phân I của cặp NST giới tính, bên còn lại giảm phân bình thường. Chỉ xét các hợp tử hình thành từ giao tử bất thường đó và một giao tử bình thường. Phương án nào chứa một bộ NST giới tính KHÔNG thể xuất hiện?",
     "options": [
       "XXX, XO",
       "XXX, XXY",
@@ -1316,7 +1316,7 @@ window.BIO12_QUIZ = [
     "lesson": "b13",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Bệnh bạch tạng do gene lặn trên NST thường quy định (A bình thường, a bạch tạng); bệnh mù màu đỏ do gene lặn nằm trên NST X không có allele trên Y quy định (D bình thường, d mù màu). Một cặp vợ chồng đều bình thường: người vợ có ông ngoại bị mù màu và mẹ bị bạch tạng; người chồng có ông nội và mẹ bị bạch tạng; những người khác trong hai dòng họ đều không bị 2 bệnh trên. Xác suất để cặp vợ chồng này sinh 2 người con đều KHÔNG bị cả hai bệnh là",
+    "prompt": "Bệnh bạch tạng do gene lặn trên NST thường quy định (A bình thường, a bạch tạng); bệnh mù màu đỏ do gene lặn nằm trên NST X không có allele trên Y quy định (D bình thường, d mù màu). Một cặp vợ chồng đều bình thường: người vợ có ông ngoại bị mù màu và mẹ bị bạch tạng; người chồng có ông nội và mẹ bị bạch tạng; những người khác trong hai dòng họ đều không bị 2 bệnh trên. Xác suất để cặp vợ chồng này sinh 2 người con mà mỗi người đều không mắc bệnh nào trong hai bệnh trên là",
     "options": [
       "225/1024",
       "81/512",
@@ -1436,7 +1436,7 @@ window.BIO12_QUIZ = [
     "type": "short",
     "level": "Thông hiểu",
     "prompt": "Ở người, bệnh bạch tạng do gene lặn nằm trên nhiễm sắc thể thường quy định. Một cặp vợ chồng đều bình thường nhưng mang gene gây bệnh (dị hợp Aa). Xác suất để cặp vợ chồng này sinh đứa con đầu lòng là con gái KHÔNG bị bệnh bạch tạng bằng bao nhiêu phần trăm? (Viết kết quả dạng số thập phân, ví dụ 37,5)",
-    "unitHint": "Chỉ điền số % (tối đa 4 ký tự, ví dụ 37,5)",
+    "unitHint": "Chỉ điền số phần trăm",
     "displayAnswer": "37,5",
     "acceptedAnswers": [
       "37,5",
@@ -1456,7 +1456,7 @@ window.BIO12_QUIZ = [
     "type": "short",
     "level": "Thông hiểu",
     "prompt": "Ở người, gene quy định mù màu đỏ lục nằm trên vùng không tương đồng của NST X. Bố bị bệnh, mẹ bình thường, họ đã có một người con trai bị bệnh mù màu đỏ lục. Xác suất họ sinh đứa con thứ hai là con gái bị bệnh mù màu bằng bao nhiêu phần trăm? (Chỉ ghi số)",
-    "unitHint": "Chỉ điền số phần trăm (ví dụ: 25)",
+    "unitHint": "Chỉ điền số phần trăm",
     "displayAnswer": "25",
     "acceptedAnswers": [
       "25",
@@ -1509,7 +1509,7 @@ window.BIO12_QUIZ = [
     "type": "short",
     "level": "Vận dụng",
     "prompt": "Bệnh bạch tạng ở người do allele lặn nằm trên NST thường quy định. Một cặp vợ chồng đều không bị bạch tạng đã sinh người con đầu lòng bị bệnh bạch tạng. Tính xác suất để họ sinh thêm 3 người con gồm 2 con trai bình thường và 1 con gái bị bạch tạng. (Làm tròn kết quả đến 2 chữ số thập phân, ví dụ 0,12)",
-    "unitHint": "Số thập phân làm tròn 2 chữ số (hoặc phân số 27/512)",
+    "unitHint": "Nhập phân số hoặc số thập phân làm tròn đến hai chữ số sau dấu phẩy",
     "displayAnswer": "0,05",
     "acceptedAnswers": [
       "0,05",

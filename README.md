@@ -2,6 +2,23 @@
 
 Trang web tổng hợp kiến thức trọng tâm, hình ảnh khoa học đối chiếu, mô phỏng tương tác và ngân hàng câu hỏi luyện tập theo cấu trúc đề thi tốt nghiệp THPT mới cho **Chương 2: Di truyền nhiễm sắc thể** (sách giáo khoa Sinh học 12 Kết nối tri thức với cuộc sống).
 
+## Học theo video
+
+| Bài | Video gốc của VietJack THPT Official | Số mục | Trọng tâm |
+| --- | --- | ---: | --- |
+| [11](https://hoanganh159271-rgb.github.io/sinh-hoc-12-kntt-bai-11-12-13/#ly-thuyet/b11) | [Liên kết gen và hoán vị gen · Cô Kim Tuyến](https://youtu.be/QA2qt9edT_Y) | 9 | Lai phân tích, số liệu Morgan, bản đồ và tính giao tử |
+| [12](https://hoanganh159271-rgb.github.io/sinh-hoc-12-kntt-bai-11-12-13/#ly-thuyet/b12) | [Đột biến nhiễm sắc thể](https://youtu.be/HwdwQaD8iV0) | 10 | Biến đổi từng đoạn và từng bộ, hậu quả, ứng dụng và mối quan hệ giữa di truyền và biến dị |
+| [13](https://hoanganh159271-rgb.github.io/sinh-hoc-12-kntt-bai-11-12-13/#ly-thuyet/b13) | [Di truyền học người và di truyền y học](https://youtu.be/MVZFAiuyWHY) | 11 | Phả hệ, NST đồ, sàng lọc, tư vấn và liệu pháp gene |
+
+Chọn tên mục để đọc phần tóm tắt và xem sơ đồ. Nút **Xem từ** phát đúng đoạn giảng. Nút **Mở YouTube** dẫn tới cùng mốc nếu trình phát nhúng không hoạt động. Video cần Internet và chỉ được tải sau khi chọn phát. Trên điện thoại, dùng danh sách thả xuống hoặc hai nút mũi tên để đổi mục.
+
+Mỗi mục có một câu tự kiểm tra, báo đúng sai ngay và chỉ hiện lời giải khi người học yêu cầu. 30 câu này được lưu riêng với vị trí học gần nhất của từng bài, không làm thay đổi ngân hàng 110 câu, sổ câu sai hay điểm thi. Bài giảng 11 ghi năm 2021 dùng thuật ngữ “gen”. Phần bổ sung dùng “gene” theo Kết nối tri thức. Mốc thời gian mở gần đầu mỗi ý, các sơ đồ và câu tự kiểm tra được biên soạn riêng.
+
+- `data/lectures.js` lưu mã video, mốc, nội dung, bài luyện và mục lý thuyết tương ứng.
+- `figures.js` vẽ sơ đồ SVG có nhãn tiếng Việt, hỗ trợ phóng to và thay đổi một số tình huống.
+- `guide.js` quản lý việc xem từng phần, phát video và lưu tiến độ bằng cùng khóa localStorage với trang cũ.
+- Xem nguồn kiểm chứng ở **Nguồn bài giảng và tài liệu đối chiếu** của từng bài, gồm VietJack, NHGRI, MedlinePlus và FDA.
+
 ## Phạm vi kiến thức & cấu trúc trang web
 
 1. **Lý thuyết trực quan (`#ly-thuyet/b11|b12|b13`)**
@@ -27,9 +44,6 @@ Trang web tổng hợp kiến thức trọng tâm, hình ảnh khoa học đối
   - NIH BioArt & NHGRI (Public Domain): Kí hiệu phả hệ chuẩn quốc tế, NST đồ nam giới bình thường, NST đồ trisomy 21 (Down), quy trình liệu pháp gene *ex vivo*.
 - **Phông chữ:** Be Vietnam Pro và Literata phân phối theo giấy phép SIL Open Font License trong `assets/fonts/`.
 
-## Hướng dẫn bật Public và GitHub Pages
+## Chạy trang
 
-1. Mở kho lưu trữ này trên GitHub → chọn **Settings** → cuộn xuống **Danger Zone** → **Change repository visibility** → **Make public** khi bạn sẵn sàng công khai.
-2. Trong cùng trang **Settings**, chọn mục **Pages** ở thanh bên trái.
-3. Ở phần **Build and deployment**, chọn **Source: Deploy from a branch**, nhánh **`main`**, thư mục **`/(root)`**, rồi bấm **Save**.
-4. Sau khoảng 1–2 phút, trang web sẽ hoạt động tại địa chỉ GitHub Pages của tài khoản (`https://hoanganh159271-rgb.github.io/sinh-hoc-12-kntt-bai-11-12-13/`).
+Trang tĩnh dùng các đường dẫn tương đối. Mở `index.html` qua máy chủ HTTP cục bộ hoặc dùng [GitHub Pages](https://hoanganh159271-rgb.github.io/sinh-hoc-12-kntt-bai-11-12-13/). Không cần cài thư viện hay biên dịch.

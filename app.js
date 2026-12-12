@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const guide = window.BIO12_GUIDE;
   const LESSONS = window.BIO12_LESSONS || [];
   const QUIZ = window.BIO12_QUIZ || [];
   const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -19,7 +20,7 @@
     wrongIds: [],
     gameteLab: { phase: "cis", f: 17 },
     ploidySpecies: 8,
-    pedigreeChecks: { p1: false, p2: false, p3: false, p4: false },
+    pedigreeChecks: { p1: false, p2: false, p3: false, p4: false, p5: false },
     exam: null,
     examHistory: []
   };
@@ -29,6 +30,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      // Former p4 combined two observations that exclude different inheritance patterns.
+      if (parsed.pedigreeChecks && !Object.hasOwn(parsed.pedigreeChecks,"p5")) {
+        const c = parsed.pedigreeChecks;
+        c.p5 = Boolean(c.p4 && c.p2);
+        c.p4 = Boolean(c.p4 && c.p1);
+      }
       return {
         ...structuredClone(DEFAULT_STATE),
         ...parsed,
@@ -200,6 +207,11 @@
     const route = parseRoute();
     mainEl.classList.toggle("theory-view", route.view === "theory");
     mainEl.classList.toggle("reader-wide", route.view === "theory" && state.reader.wide);
+    if (route.lessonId) {
+      navLinks.theory.href = "#ly-thuyet/" + route.lessonId;
+      navLinks.practice.href = "#on-tap/" + route.lessonId;
+    }
+    if (!lightboxEl.hidden) closeLightbox();
     setActiveNav(route.view);
     updateWrongBadge();
 
@@ -243,11 +255,12 @@
             <button type="button" class="seg-btn" data-phase="trans" aria-pressed="${phase === "trans"}">Dị hợp chéo (<span class="geno"><span>Ab</span><span>aB</span></span>)</button>
           </div>
           <label>
-            Tần số hoán vị <strong>f = <span class="num" id="lab-f-val">${f}%</span></strong> (<span class="num" id="lab-cm-val">${f} cM</span>)
+            Tần số hoán vị <strong>f = <span class="num" id="lab-f-val">${f}%</span></strong>
             <br>
             <input class="lab-range" id="lab-f-range" type="range" min="0" max="50" step="1" value="${f}">
           </label>
         </div>
+        <p class="lab-desc">Với khoảng ngắn, có thể ước tính 1% tái tổ hợp tương ứng 1 cM. Khi f = 50%, chỉ dựa vào phép lai hai điểm thì chưa xác định được khoảng cách.</p>
         <div class="gamete-bars" id="lab-bars">
           ${rows.map((r) => `
             <div class="gamete-bar-row">
@@ -258,7 +271,7 @@
           `).join("")}
         </div>
         <p class="lab-summary" id="lab-summary">
-          Khoảng cách di truyền trên NST: <strong class="num">${f} cM</strong>. Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: kiểu hình giống bố mẹ chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, kiểu hình tái tổ hợp chiếm <strong class="num">${f}%</strong>.
+          Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: hai nhóm gốc chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, hai nhóm tái tổ hợp chiếm <strong class="num">${f}%</strong>.
         </p>
       </div>
     `;
@@ -270,6 +283,7 @@
     const species = [
       { n2: 8, name: "Ruồi giấm (2n = 8)" },
       { n2: 14, name: "Đậu Hà Lan (2n = 14)" },
+      { n2: 18, name: "Củ cải (2n = 18)" },
       { n2: 20, name: "Ngô (2n = 20)" },
       { n2: 24, name: "Lúa nước / Cà chua (2n = 24)" },
       { n2: 46, name: "Người (2n = 46)" }
@@ -277,11 +291,11 @@
     const rows = [
       ["Bình thường (2n)", n2, n2 * 2, "Chuẩn lưỡng bội của loài"],
       ["Thể không (2n − 2)", n2 - 2, (n2 - 2) * 2, "Mất cả 2 chiếc ở 1 cặp NST"],
-      ["Thể một (2n − 1)", n2 - 1, (n2 - 1) * 2, "Ví dụ ở người: Turner (XO = 45)"],
-      ["Thể ba (2n + 1)", n2 + 1, (n2 + 1) * 2, "Ví dụ ở người: Down (47), Klinefelter (47)"],
+      ["Thể một (2n − 1)", n2 - 1, (n2 - 1) * 2, "Mất 1 chiếc ở một cặp NST"],
+      ["Thể ba (2n + 1)", n2 + 1, (n2 + 1) * 2, "Thêm 1 chiếc ở một cặp NST"],
       ["Thể bốn (2n + 2)", n2 + 2, (n2 + 2) * 2, "Thêm 2 chiếc ở 1 cặp NST"],
       ["Thể tam bội (3n)", n * 3, n * 6, "Đa bội lẻ, thường bất thụ (quả không hạt)"],
-      ["Thể tứ bội (4n)", n * 4, n * 8, "Đa bội chẵn, tạo giao tử 2n"]
+      ["Thể tứ bội (4n)", n * 4, n * 8, "Giảm phân đều cho giao tử 2n"]
     ];
 
     return `
@@ -337,8 +351,8 @@
     }
     if (c.p3) {
       return {
-        rule: "Gene nằm trên vùng không tương đồng của NST giới tính Y (di truyền thẳng)",
-        detail: "100% con trai của bố bị bệnh đều mắc bệnh; nữ giới không bao giờ mang gene và không mắc bệnh. Ví dụ: tật có túm lông ở vành tai."
+        rule: "Phù hợp với di truyền liên kết Y",
+        detail: "Với gene ở vùng riêng của Y, bố truyền Y cho mọi con trai. Một phả hệ nhỏ chỉ gợi ý quy luật này, cần thêm dữ kiện để loại các khả năng khác."
       };
     }
     if (c.p1 && c.p4) {
@@ -350,10 +364,10 @@
     if (c.p1) {
       return {
         rule: "Gene lặn (trên NST thường hoặc NST X)",
-        detail: "Bố mẹ bình thường (dị hợp) sinh con bị bệnh → bệnh do gene lặn. Nếu bệnh chỉ gặp nhiều ở nam giới và di truyền chéo (ông ngoại → mẹ lành mang gene → con trai) thì nằm trên NST X (mù màu, máu khó đông)."
+        detail: "Bố mẹ không bệnh sinh con bệnh gợi ý allele lặn. Di truyền chéo và nhiều nam mắc hơn gợi ý liên kết X, nhưng chưa đủ để loại trừ gene trên NST thường."
       };
     }
-    if (c.p2 && c.p4) {
+    if (c.p2 && c.p5) {
       return {
         rule: "Gene trội nằm trên NST thường",
         detail: "Bố mẹ cùng bị bệnh nhưng sinh con bình thường → bệnh do gene trội. Có bố bị bệnh nhưng con gái bình thường → loại NST X (vì nếu nằm trên X, mọi con gái đều nhận X trội từ bố và mắc bệnh). Ví dụ: tật nhiều ngón."
@@ -364,6 +378,11 @@
         rule: "Gene trội (trên NST thường hoặc NST X)",
         detail: "Bố mẹ cùng mắc bệnh sinh con bình thường → allele bệnh trội hoàn toàn so với allele bình thường."
       };
+    }
+    if (c.p4 || c.p5) {
+      return {rule: "Chưa đủ dữ kiện để xác định trội hay lặn",
+        detail: [c.p4 ? "Bố không bệnh có con gái mắc bệnh loại trừ mô hình lặn trên X." : "",
+          c.p5 ? "Bố mắc bệnh có con gái không bệnh loại trừ mô hình trội trên X." : ""].join(" ")};
     }
     return {
       rule: "Chọn các dấu hiệu quan sát được từ sơ đồ phả hệ phía trên",
@@ -377,7 +396,7 @@
     return `
       <div class="lab-panel" id="b13-pedigree-tree">
         <h3>Công cụ suy luận nhanh quy luật di truyền qua phả hệ</h3>
-        <p class="lab-desc">Đánh dấu các đặc điểm thấy trên phả hệ để xác định nhanh tính trạng do gene trội hay lặn, trên NST thường hay giới tính.</p>
+        <p class="lab-desc">Mô hình bài tập xét một gene, trội hoàn toàn, biểu hiện đầy đủ, không có đột biến mới. Chọn các dấu hiệu quan sát được trong cùng một phả hệ.</p>
         <div class="pedigree-checks">
           <label class="pedigree-opt">
             <input type="checkbox" data-ped="p1" ${c.p1 ? "checked" : ""}>
@@ -389,14 +408,18 @@
           </label>
           <label class="pedigree-opt">
             <input type="checkbox" data-ped="p4" ${c.p4 ? "checked" : ""}>
-            <span>Xuất hiện cặp bố bình thường có con gái bệnh (nếu gene lặn) hoặc bố bệnh có con gái bình thường (nếu gene trội)</span>
+            <span>Bố không mắc bệnh có con gái mắc bệnh</span>
+          </label>
+          <label class="pedigree-opt">
+            <input type="checkbox" data-ped="p5" ${c.p5 ? "checked" : ""}>
+            <span>Bố mắc bệnh có con gái không mắc bệnh</span>
           </label>
           <label class="pedigree-opt">
             <input type="checkbox" data-ped="p3" ${c.p3 ? "checked" : ""}>
-            <span>Bệnh chỉ truyền trực tiếp từ bố cho toàn bộ con trai (di truyền thẳng)</span>
+            <span>Chỉ nam mắc bệnh, bố mắc bệnh truyền cho mọi con trai và không có con trai mắc bệnh nào có bố không bệnh</span>
           </label>
         </div>
-        <div class="pedigree-result" id="pedigree-output">
+        <div class="pedigree-result" id="pedigree-output" aria-live="polite">
           <strong>Kết luận: ${res.rule}</strong>
           <p class="lab-summary">${res.detail}</p>
         </div>
@@ -405,7 +428,15 @@
   }
 
   function renderSectionMedia(sec) {
-    if (!sec.image) return "";
+    let primary=sec.image;
+    if (sec.figure) {
+      const topic = window.BIO12_LECTURES[sec.id.split("-")[0]].topics.find(t => t.figure === sec.figure);
+      if (topic) {
+        const {svg,title}=window.BIO12_DRAW(topic);
+        primary={src:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg),alt:title};
+      }
+    }
+    if (!primary) return "";
     const extras = [sec.secondaryImage, sec.tertiaryImage, sec.quaternaryImage].filter(Boolean);
     const frame = (img) => `
       <div class="visual-frame">
@@ -417,7 +448,7 @@
     `;
     return `
       <div class="media-col">
-        ${frame(sec.image)}
+        ${frame(primary)}
         ${extras.length === 1 ? frame(extras[0]) : ""}
         ${extras.length > 1 ? `<div class="media-grid-2">${extras.map(frame).join("")}</div>` : ""}
       </div>
@@ -433,20 +464,10 @@
     mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
 
     mainEl.innerHTML = `
-      <div class="workspace-head">
-        <div>
-          <p class="reader-eyebrow">Lý thuyết · ${lesson.code}</p>
-          <h1>${lesson.title}</h1>
-        </div>
-      </div>
-
       <div class="theory-controls">
-        <label class="reader-lesson">
-          <span>Bài học</span>
-          <select id="reader-lesson">
-            ${LESSONS.map((l) => `<option value="${l.id}" ${l.id === lesson.id ? "selected" : ""}>${l.code} · ${l.title}</option>`).join("")}
-          </select>
-        </label>
+        <div class="lesson-switch" role="group" aria-label="Chọn bài học">
+          ${LESSONS.map((l,i)=>`<a href="#ly-thuyet/${l.id}" ${l.id===lesson.id?'aria-current="page"':""} aria-label="${l.code} · ${l.title}">${l.code}<span> · ${["Liên kết gene","Đột biến NST","Di truyền người"][i]}</span></a>`).join("")}
+        </div>
         <div class="reader-tools">
           <div class="font-controls" role="group" aria-label="Cỡ chữ lý thuyết">
             <button type="button" id="reader-smaller" aria-label="Giảm cỡ chữ">A−</button>
@@ -458,10 +479,19 @@
         </div>
       </div>
 
-      <div class="theory-grid">
+      <div class="workspace-head">
+        <div>
+          <p class="reader-eyebrow">Sinh học 12 · ${lesson.code} · Di truyền nhiễm sắc thể</p>
+          <h1>${lesson.title}</h1>
+        </div>
+        <button type="button" class="guide-skip" data-scroll-to="theory-overview">Đến lý thuyết ↓</button>
+      </div>
+      <section id="video-lessons" class="guide" tabindex="-1" aria-label="Học theo video ${lesson.code}"></section>
+      <div class="theory-grid" id="theory-overview" tabindex="-1">
         <details class="toc-panel" id="theory-toc" ${window.matchMedia("(min-width: 1001px)").matches ? "open" : ""}>
           <summary class="toc-title">Mục lục bài học</summary>
           <div class="toc-body">
+          <button type="button" class="guide-jump" data-back-guide>↑ Học theo video</button>
           <p class="toc-meta">${lesson.pages}<br>Đã nắm <strong class="num" id="mastered-count">${doneCount}/${totalCount}</strong> mục</p>
           <ul class="toc-list">
             ${lesson.sections.map((s) => `
@@ -480,11 +510,13 @@
         <div class="lesson-stack">
           <section class="lesson-banner">
             <p class="lesson-banner-meta">${lesson.code} · ${lesson.pages}</p>
+            <h2>Kiến thức trọng tâm</h2>
             <p>${lesson.summary}</p>
-            <h2>Nội dung cần nắm</h2>
+            <details><summary>Mục tiêu bài học</summary>
             <ul class="obj-list">
               ${lesson.objectives.map((o) => `<li>${o}</li>`).join("")}
-            </ul>
+            </ul></details>
+            ${guide.sources(lesson.id)}
           </section>
 
           ${lesson.sections.map((sec) => {
@@ -503,6 +535,7 @@
                     <span>${isChecked ? "Đã hiểu mục này" : "Đánh dấu đã hiểu"}</span>
                   </label>
                 </div>
+                ${guide.sectionLinks(lesson.id,sec)}
                 <p class="section-lead">${sec.lead}</p>
                 <div class="section-split">
                   <div class="prose-col">
@@ -510,12 +543,12 @@
                       ${sec.points.map((pt) => `<li>${pt}</li>`).join("")}
                     </ul>
                     ${sec.image && sec.image.legend ? `
-                      <div class="legend-box">
-                        <h3>Giải thích thuật ngữ trên hình</h3>
+                      <details class="legend-box">
+                        <summary>Đọc chú thích trên hình</summary>
                         <ul class="legend-list">
                           ${sec.image.legend.map((lg) => `<li><strong>${lg.en}:</strong> ${lg.vi}</li>`).join("")}
                         </ul>
-                      </div>
+                      </details>
                     ` : ""}
                   </div>
                   ${renderSectionMedia(sec)}
@@ -536,6 +569,7 @@
                   </div>
                 ` : ""}
                 ${widgetHtml}
+                <button class="guide-jump" type="button" data-back-guide>↑ Học theo video</button>
               </section>
             `;
           }).join("")}
@@ -558,10 +592,7 @@
     });
     readerBarObserver.observe(readerBar);
 
-    document.getElementById("reader-lesson").addEventListener("change", (e) => {
-      location.hash = `#ly-thuyet/${e.target.value}`;
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
+    guide.mount(mainEl,lesson,state,saveState,openLightbox);
 
     const updateReaderControls = () => {
       mainEl.style.setProperty("--reading-size", state.reader.size / 16 + "rem");
@@ -590,11 +621,11 @@
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const toc = document.getElementById("theory-toc");
-        if (window.matchMedia("(max-width: 1000px)").matches) toc.open = false;
+        if (window.matchMedia("(max-width: 1000px)").matches) toc.open = a.dataset.scrollTo === "theory-overview";
         const target = document.getElementById(a.dataset.scrollTo);
         if (target) {
           target.focus({ preventScroll: true });
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ block: "start" });
         }
       });
     });
@@ -622,19 +653,7 @@
       });
     });
 
-    // Wire Bài 11 Gamete Lab
-    const fRange = document.getElementById("lab-f-range");
-    if (fRange) {
-      mainEl.querySelectorAll("[data-phase]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.gameteLab.phase = btn.dataset.phase;
-          saveState();
-          document.getElementById("b11-gamete-lab").outerHTML = renderGameteLabHtml();
-          wireGameteLabEvents();
-        });
-      });
-      wireGameteLabEvents();
-    }
+    wireGameteLabEvents();
 
     // Wire Bài 12 Ploidy Lab
     const wirePloidyLab = () => {
@@ -697,8 +716,6 @@
             { label: "ab (hoán vị)", pct: rec, recomb: true }
           ];
       document.getElementById("lab-f-val").textContent = `${f}%`;
-      const cmEl = document.getElementById("lab-cm-val");
-      if (cmEl) cmEl.textContent = `${f} cM`;
       document.getElementById("lab-bars").innerHTML = rows.map((r) => `
         <div class="gamete-bar-row">
           <span>${r.label}</span>
@@ -706,7 +723,7 @@
           <strong class="num">${r.pct.toFixed(1).replace(".", ",")}%</strong>
         </div>
       `).join("");
-      document.getElementById("lab-summary").innerHTML = `Khoảng cách di truyền trên NST: <strong class="num">${f} cM</strong>. Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: kiểu hình giống bố mẹ chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, kiểu hình tái tổ hợp chiếm <strong class="num">${f}%</strong>.`;
+      document.getElementById("lab-summary").innerHTML = `Khi lai phân tích với <span class="geno"><span>ab</span><span>ab</span></span>: hai nhóm gốc chiếm <strong class="num">${(link * 2).toFixed(0)}%</strong>, hai nhóm tái tổ hợp chiếm <strong class="num">${f}%</strong>.`;
     });
   }
 
@@ -1406,6 +1423,7 @@
 
   function openLightbox(src, alt) {
     lightboxTrigger = document.activeElement;
+    lightboxEl.querySelector(".lightbox-panel").scrollTo(0,0);
     lightboxImg.src = src;
     lightboxImg.alt = alt || "";
     lightboxEl.hidden = false;
@@ -1416,7 +1434,7 @@
   function closeLightbox() {
     lightboxEl.hidden = true;
     document.body.classList.remove("image-open");
-    lightboxImg.src = "";
+    lightboxImg.removeAttribute("src");
     lightboxTrigger?.focus({ preventScroll: true });
   }
 
@@ -1432,6 +1450,19 @@
     }
   });
 
-  window.addEventListener("hashchange", render);
+  document.querySelector(".skip").addEventListener("click", (e) => {
+    e.preventDefault();
+    mainEl.focus();
+  });
+  window.addEventListener("hashchange", (e) => {
+    const oldPath = new URL(e.oldURL).hash.split("/");
+    const newPath = location.hash.split("/");
+    render();
+    if (newPath[0]==="#on-tap" && newPath[1]===oldPath[1] && oldPath[0]===newPath[0]) {
+      document.getElementById("practice-card")?.scrollIntoView({block:"nearest", behavior:"instant"});
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  });
   render();
 })();

@@ -330,7 +330,7 @@ window.BIO12_QUIZ.push(...[
     "prompt": "Cơ sở khoa học nào sau đây <strong>không</strong> thuộc cơ sở của y học tư vấn trong việc đánh giá nguy cơ và đề xuất biện pháp phòng tránh bệnh di truyền?",
     "options": [
       "Vận dụng các quy luật di truyền và di truyền học quần thể để tính xác suất sinh con mắc bệnh di truyền.",
-      "Thực hiện các xét nghiệm nhiễm sắc thể và chỉ tiêu sinh hóa lấy từ dịch ối hoặc nhau thai để sàng lọc trước sinh.",
+      "Thực hiện các xét nghiệm nhiễm sắc thể và chỉ tiêu sinh hóa trên mẫu dịch ối hoặc gai nhau để hỗ trợ chẩn đoán trước sinh.",
       "Sử dụng các kĩ thuật phân tử để xác định gene gây bệnh và lựa chọn phác đồ điều trị thuốc đích.",
       "Thay đổi chế độ tập luyện thể thao của bố mẹ ngay trước khi thụ thai để biến đổi allele lặn thành allele trội."
     ],
