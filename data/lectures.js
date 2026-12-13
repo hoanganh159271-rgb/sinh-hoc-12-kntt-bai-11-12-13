@@ -43,7 +43,7 @@ window.BIO12_LECTURES = {
         more: ["Trước trao đổi, bốn chromatid mang BV, BV, bv, bv. Hai chromatid tham gia trao đổi các đoạn tương ứng, hai chiếc còn lại giữ nguyên.",
           "Với đúng một lần trao đổi giữa hai locus, 2/4 chromatid tái tổ hợp. Tần số f của cơ thể được tính trên nhiều lần giảm phân nên có thể thấp hơn 50%.",
           "Hoán vị sắp xếp lại các allele có sẵn. Bản thân sự trao đổi tương ứng này không tạo allele mới."],
-        quiz: "Có 34% tế bào sinh tinh trao đổi chéo đúng một lần giữa hai gene, các tế bào còn lại không trao đổi. f bằng bao nhiêu?",
+        quiz: "Ở một loài có hoán vị gene ở giới đực, 34% tế bào sinh tinh trao đổi chéo đúng một lần giữa hai gene, các tế bào còn lại không trao đổi. f bằng bao nhiêu?",
         options: ["34%", "68%", "17%"], answer: 2,
         why: "Trong 100 tế bào, 34 tế bào cho 34 × 2 tinh trùng tái tổ hợp. Tổng số tinh trùng là 400, nên f = 68/400 = 17%."
       },
@@ -58,7 +58,7 @@ window.BIO12_LECTURES = {
         options: ["A", "B", "C"], answer: 1, why: "6 + 11 = 17. Hai đoạn ngắn cùng có đầu mút B, nên thứ tự là A–B–C hoặc C–B–A."
       },
       {
-        time: "20:30", section: 3, label: "Mendel và Morgan", figure: "compare",
+        time: "20:30", section: 4, label: "Mendel và Morgan", figure: "compare",
         title: "Kết quả của Morgan bổ sung điều gì?",
         note: "Hai gene trên hai cặp NST khác nhau phân li độc lập. Trên cùng NST, chúng thường đi cùng nhau, nhưng trao đổi chéo có thể tách chúng. <b>Vị trí của gene</b> giúp giải thích các tỉ lệ khác nhau.",
         more: ["Trong phép lai phân tích cơ thể dị hợp hai cặp gene, phân li độc lập cho bốn nhóm bằng nhau, liên kết hoàn toàn cho hai nhóm bằng nhau.",
@@ -77,7 +77,7 @@ window.BIO12_LECTURES = {
         options: ["6", "12", "24"], answer: 1, why: "Số nhóm liên kết bằng số NST trong bộ đơn bội. Với 2n = 24 thì n = 12."
       },
       {
-        time: "25:05", section: 4, label: "Cà chua F₁ tự thụ", figure: "tomato",
+        time: "25:05", section: 1, label: "Cà chua F₁ tự thụ", figure: "tomato",
         title: "Hai tính trạng, vì sao F₂ lại phân li 3 : 1?",
         note: "Ở cà chua, thân cao (A) và quả tròn (B) trội hoàn toàn. Lai hai dòng thuần cao tròn và thấp bầu dục. F₁ mang <b>AB/ab</b>, liên kết hoàn toàn nên mỗi bên chỉ cho AB và ab.",
         more: ["Viết F₁ tự thụ AB/ab × AB/ab. Mỗi loại giao tử chiếm ½ ở cả hai bên.",

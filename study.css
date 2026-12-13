@@ -1,0 +1,162 @@
+/* Bài 11 · Tổng quan và tự kiểm tra */
+.picture {background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:28px; box-shadow:var(--shadow)}
+.scene {background:radial-gradient(ellipse at 82% 105%,#24644e 0%,transparent 65%),#113f35; color:#fff; display:grid; grid-template-columns:1.16fr 1fr; align-items:center; gap:clamp(20px,3vw,48px); padding:clamp(22px,3.1vw,42px)}
+.scene-kicker {text-transform:uppercase; letter-spacing:.12em; font-weight:600; font-size:.77rem; color:#b4e7cf}
+.scene h2 {margin:.25em 0 .35em; font:600 clamp(1.55rem,2.3vw,2rem)/1.35 var(--font-serif); color:white; letter-spacing:-.027em}
+.scene p {margin:0; color:#eff8f3; line-height:1.6; font-size:clamp(1rem,1.28vw,1.14rem)}
+.scene-links, .try-links,.recall-controls, .mistake-tags, .verdict [role=group] {display:flex; align-items:center; flex-wrap:wrap; gap:9px}
+.scene-links {margin-top:20px}
+.scene-links button,.key-toggle,.verdict button,.mistake-tags button {font:600 .88rem/1.4 var(--font-sans); padding:10px 14px; min-height:44px; border-radius:8px; border:1px solid var(--line-strong); background:white; color:var(--accent)}
+.scene-links button {background:transparent; border-color:#ffffff61; color:#fff}
+.scene-links button:first-child {background:#d0f4db; color:#123d32}
+.scene-links button:hover,.scene-links button:focus-visible {background:white; color:var(--accent)}
+.specimen {min-width:0; text-align:center}
+.specimen svg {display:block; width:100%; max-width:540px; margin:auto; font-family:var(--font-sans)}
+.specimen p {font-size:.86rem; color:#d2e6da}
+.story {list-style:none; padding:24px clamp(20px,2.2vw,36px); margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px}
+.story li {display:flex; gap:12px; align-items:flex-start; min-width:0}
+.story b {display:grid; place-items:center; flex:0 0 28px; height:28px; color:#145843; background:#dff0e5; border-radius:50%; font-size:.92rem; font-variant-numeric:tabular-nums}
+.story h3 {font:700 1rem/1.42 var(--font-sans); color:var(--accent); margin:2px 0 7px}
+.story p {margin:0; line-height:1.6; font-size:.95rem; color:#344e44}
+.recall-controls {border-top:1px solid var(--line); padding:10px clamp(16px,2vw,32px); gap:12px; background:#f8fbf9; color:var(--muted); font-size:.91rem}
+.recall-switch {padding:6px 0; color:var(--ink); background:none; border:0; display:flex; align-items:center; gap:10px; font:600 .95rem/1.4 var(--font-sans); min-height:44px; text-align:left}
+.recall-switch small {font:inherit}
+.recall-switch i {width:38px; height:22px; border-radius:22px; background:#758a81; display:block; padding:3px; flex-shrink:0}
+.recall-switch i:before {content:""; display:block; height:16px; width:16px; border-radius:50%; background:white}
+.recall-switch[aria-pressed=true] i {background:var(--accent)}
+.recall-switch[aria-pressed=true] i:before {transform:translateX(16px)}
+.recall-key,.recalling .recall-word,[hidden] {display:none!important}
+.recall-word {font-weight:600; color:#104c3c}
+.recalling .recall-key {display:inline-block!important; background:#e0efe7; color:#165640; font:600 .94em/1.43 var(--font-sans); border:1px dashed #42856b; border-radius:6px; padding:3px 10px; vertical-align:baseline; max-width:100%}
+.recalling .recall-key[aria-expanded=false] {min-width:76px; letter-spacing:.24em}
+.recalling .recall-key[aria-expanded=true] {border-style:solid; background:#f2f9f5}
+.key-toggle[aria-pressed=true], .verdict button[aria-pressed=true],.mistake-tags button[aria-pressed=true] {background:var(--accent); border-color:var(--accent); color:white}
+.key-toggle[aria-pressed=true]::before,.mistake-tags [aria-pressed=true]::before {content:"✓ "}
+/* Mở rộng và vận dụng */
+.learning-target, #b11-gamete-lab {scroll-margin-top:calc(var(--mast-height) + var(--reader-height) + 16px)}
+.learning-target:focus,#b11-gamete-lab:focus {outline:3px solid #83b79d; outline-offset:4px; border-radius:8px}
+.look {background:#eaf5ef; color:#174f3e; padding:14px 17px; border-left:3px solid #438868; border-radius:0 10px 10px 0; font-size:max(.92em,1rem)}
+.look p {margin:4px 0 0; color:#203d32}
+.table-note {font-size:.88em; color:var(--muted); margin:8px 0}
+.table-scroll:has(.learning-table) {margin-block:18px 8px}
+.lesson-stack .data-table.learning-table {min-width:0; font-size:max(.87em,1rem)}
+.learning-table th,.learning-table td {white-space:normal; overflow-wrap:anywhere; padding:12px}
+.expand-list {border-block:1px solid var(--line); margin:24px 0}
+.expand-list details + details {border-top:1px solid var(--line)}
+.expand-list summary,.step-answer summary,.thought summary,.weak-group summary {cursor:pointer; font:600 1rem/1.5 var(--font-sans); color:var(--accent); padding:14px 0}
+.expand-list summary {font-size:max(.9em,1rem)}
+.expand-list details[open] {padding-bottom:14px}
+.expand-list p {margin:0 0 .75em; font-size:.96em}
+.expand-list summary:hover,.step-answer summary:hover,.weak-group summary:hover {text-decoration:underline}
+.worked {padding:clamp(14px,2.3vw,26px); background:#f4f9f6; border:1px solid #cfe3d8; border-radius:14px; margin:26px 0 10px; font-size:.95em}
+.worked h3 {margin:0 0 16px; font:600 1.18em/1.45 var(--font-serif); letter-spacing:-.02em; color:#134634}
+.worked h4 {margin:0 0 .25em; font-size:1em}
+.worked p {margin:0 0 10px}
+.step-answer {border-top:1px solid var(--line)}
+.step-answer ol {padding-left:1.6em; margin:2px 0 18px}
+.step-answer li {margin-bottom:.5em; padding-left:.2em}
+.step-answer li::marker {font-weight:bold; color:var(--accent)}
+.verdict {background:#fff8ea; border:1px solid #e6d9ba; padding:clamp(12px,2vw,20px); border-radius:10px; margin:4px 0 18px}
+.verdict h4 {color:#805311; font-size:max(.9em,1rem)}
+.verdict button {min-width:90px}
+.verdict .verdict-result:not(:empty) {margin:12px 0 0; font-size:.94em; color:var(--ok-ink)}
+.verdict .verdict-result.miss {color:var(--bad-ink)}
+.verdict-result:empty {display:none}
+.try-links > * {white-space:normal; text-align:center}
+/* Ôn tập và kiểm tra */
+.thought {background:#f0f6f3; border-radius:8px; margin:0 0 16px; padding-inline:16px; border:1px solid #d5e6dd}
+.thought summary {font-size:.94rem; padding-block:10px}
+.thought p {margin:0 0 14px; color:#1d483a; font-size:1rem}
+.exam-part {font:600 .92rem/1.5 var(--font-sans); margin:15px 0 6px}
+.exam-top {scroll-margin-top:calc(var(--mast-height) + 10px)}
+.reason-list {padding:0; margin:0; list-style:none; display:grid; gap:10px}
+.reason-list li {display:flex; gap:10px; padding-block:6px; align-items:flex-start; border-top:1px solid var(--line)}
+.reason-list b {display:grid; flex:0 0 28px; height:28px; background:#fff; color:var(--ink); border-radius:50%; place-items:center; border:1px solid var(--line)}
+.reason-list .right b {background:var(--accent); color:white}
+.back-topic {display:inline-flex; align-items:center; gap:8px; min-height:42px; font-size:.94rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; color:var(--accent); overflow-wrap:anywhere}
+.tf-explain {grid-column:1/-1}
+.mistake-tags {border-top:1px solid var(--line); padding-top:12px; margin-top:8px}
+.mistake-tags strong {width:100%; color:var(--ink); font-size:.95rem}
+.mistake-tags button {font-size:.86rem; min-height:40px}
+.mistake-tags button:hover,.verdict button:hover,.key-toggle:hover {border-color:var(--accent)}
+.weak-group {min-width:0; border:1px solid var(--line); border-radius:14px; background:white; padding:clamp(14px,2.4vw,30px)}
+.weak-group header {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px}
+.weak-group header span {font-size:.94rem; font-weight:600; color:var(--accent)}
+.weak-group header h2 {font-size:1.3rem; margin:5px 0}
+.weak-group .wrong-card {box-shadow:none; border-radius:10px; margin-top:10px}
+.weak-group header button {white-space:normal}
+@media(min-width:921px) {
+ .index-panel {max-height:calc(100dvh - var(--mast-height) - 32px); overflow:auto; top:calc(var(--mast-height) + 12px)}
+}
+@media(max-width:1190px) { .theory-controls:has(.key-toggle) .lesson-switch a span {display:none} }
+@media(max-width:1050px) {
+ .story {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scene {grid-template-columns:1fr .9fr}
+ .scene-links button {padding:10px 12px}
+}
+@media(max-width:870px) {
+ .theory-controls:has(.key-toggle) .reader-width {display:none}
+ .scene {grid-template-columns:minmax(0,1fr)}
+ .specimen {max-width:470px; width:100%; margin:auto}
+ .story {gap:16px}
+ .recall-controls {gap:4px}
+}
+@media(max-width:740px) {
+ .exam-top,#practice-card {scroll-margin-top:10px}
+ .theory-controls:has(.key-toggle) {display:grid; grid-template-columns:minmax(0,1fr)}
+ .theory-controls:has(.key-toggle) .reader-tools {width:100%; justify-content:space-between; gap:4px}
+ .theory-controls:has(.key-toggle) .lesson-switch {justify-content:space-around}
+ .theory-controls:has(.key-toggle) .lesson-switch a {flex:1; text-align:center; padding:6px 4px}
+ .key-toggle {font-size:.82rem; padding:7px; min-height:40px; white-space:nowrap}
+ .theory-controls:has(.key-toggle) .reader-tools .btn-primary {padding-inline:7px}
+ .picture {margin-bottom:18px}
+ .scene {padding:20px 18px; gap:18px}
+ .scene-links {gap:7px; margin-top:14px}
+ .scene-links button {padding:9px; font-size:.83rem}
+ .specimen p {font-size:.8rem}
+ .story {padding:18px; grid-template-columns:minmax(0,1fr)}
+ .story h3 {margin-bottom:4px}
+ .recall-controls [data-recall-note] {font-size:.85rem}
+ .study-buttons,.try-links {display:grid; grid-template-columns:1fr}
+ .learning-table, .learning-table tbody,.learning-table tr,.learning-table td {display:block; min-width:0; width:100%}
+ .learning-table thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+ .learning-table td:first-child {background:#e1f0e8; color:var(--accent); font-weight:700}
+ .learning-table td:not(:first-child) {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:9px}
+ .learning-table td:not(:first-child)::before {content:attr(data-col); font-weight:600; color:#375449; font-size:.9em}
+ .learning-table td {padding:9px}
+ .learning-table tr {margin-bottom:12px}
+ .weak-group header button {width:100%}
+ .topbar nav {gap:4px; justify-content:space-between; overflow:visible}
+ .topbar nav a {white-space:normal; text-align:center; font-size:clamp(.75rem,3.2vw,.9rem); min-height:44px; justify-content:center; line-height:1.35; gap:2px}
+}
+@media(max-width:380px) {
+ .scene-links button {flex:1 1 38%}
+ .scene {padding-inline:13px}
+ .story {padding-inline:12px}
+ .story li {gap:8px}
+ .recall-controls {padding-inline:10px}
+ .font-controls button {min-width:32px}
+ .font-controls output {min-width:22px}
+ .key-toggle {font-size:.77rem; padding:5px}
+ .theory-controls:has(.key-toggle) .reader-tools .btn-primary {font-size:.77rem; padding:6px}
+}
+@media(max-width:445px) {
+ .theory-controls:has(.key-toggle) .reader-tools .btn-primary {display:inline-flex}
+ .scene-links button {flex:1 1 38%}
+}
+
+/* Giữ khoảng cách dòng trong sơ đồ đề gốc khi trang dùng phông đọc sách. */
+.question-figure .question-svg text { font-family: Arial, sans-serif; }
+
+.exam-tools {display:flex; flex-wrap:wrap; gap:10px}
+@media (max-width:740px) {
+ .exam-top {display:grid; grid-template-columns:1fr auto; gap:8px; padding:11px 12px; margin-bottom:12px}
+ .exam-top strong {font-size:.93rem}
+ .exam-top .timer-readout {font-size:1rem}
+ .exam-size {display:none}
+ .exam-tools {grid-column:1/-1; display:grid; grid-template-columns:1fr 1.45fr; gap:8px}
+ .exam-tools button {font-size:.9rem; min-height:44px; padding:8px}
+ #practice-card .q-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+ #practice-card .q-actions > * {width:100%; min-height:44px; padding:9px 5px; text-align:center; font-size:.9rem}
+ #practice-card :is(#btn-check,#btn-retry) {grid-column:1/-1}
+}

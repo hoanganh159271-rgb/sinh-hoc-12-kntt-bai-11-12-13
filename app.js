@@ -3,6 +3,7 @@
 
   const guide = window.BIO12_GUIDE;
   const art = window.BIO12_ART;
+  const study = window.BIO12_STUDY;
   const LESSONS = window.BIO12_LESSONS || [];
   const QUIZ = window.BIO12_QUIZ || [];
   const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -19,6 +20,9 @@
     mastered: {},
     answers: {},
     wrongIds: [],
+    causes: {},
+    retry: null,
+    recall11: false,
     gameteLab: { phase: "cis", f: 17 },
     ploidySpecies: 8,
     pedigreeChecks: { p1: false, p2: false, p3: false, p4: false, p5: false },
@@ -93,6 +97,16 @@
       .replace(/\./g, ",");
   }
 
+  function validUnit(q, raw, card) {
+    if(!q.format)return true;
+    const value=normalizeShort(raw);
+    const valid=q.format==="decimal"?/^0,\d{2}$/.test(value):/^\d+%?$/.test(value);
+    const input=card.querySelector(".sa-input");
+    input.setCustomValidity(valid?"":q.format==="decimal"?"Nhập số thập phân với hai chữ số sau dấu phẩy, ví dụ 0,12.":"Nhập phần trăm nguyên, ví dụ nhập 12 cho 12%.");
+    if(!valid)input.reportValidity();
+    return valid;
+  }
+
   function isShortCorrect(q, userVal) {
     const norm = normalizeShort(userVal);
     if (!norm) return false;
@@ -142,6 +156,7 @@
     const idx = state.wrongIds.indexOf(q.id);
     if (res.isFullyCorrect) {
       if (idx !== -1) state.wrongIds.splice(idx, 1);
+      delete state.causes[q.id];
     } else if (idx === -1) {
       state.wrongIds.push(q.id);
     }
@@ -165,12 +180,17 @@
     const view = parts[0] || "ly-thuyet";
     if (view === "ly-thuyet") {
       const lessonId = LESSON_MAP[parts[1]] ? parts[1] : "b11";
-      return { view: "theory", lessonId };
+      const target=parts[2] || "";
+      return { view: "theory", lessonId, target:target.startsWith(lessonId+"-s") ? target : "" };
     }
     if (view === "on-tap") {
       const lessonId = LESSON_MAP[parts[1]] ? parts[1] : "b11";
       const part = ["mcq", "tf", "short"].includes(parts[2]) ? parts[2] : "mcq";
       const qIndex = Number.isInteger(Number(parts[3])) ? Math.max(0, Number(parts[3])) : 0;
+      if (parts[2]==="retry" && state.retry?.section===parts[4] &&
+          state.retry?.ids?.length && state.retry.ids.every(id=>QUIZ_MAP[id]?.lesson===lessonId)) {
+        return {view:"practice",lessonId,part:"retry",qIndex,questionSet:parts[4]};
+      }
       const questionSet = lessonId === "b13" && Object.hasOwn(QUESTION_SETS, parts[4]) ? parts[4] : "all";
       return { view: "practice", lessonId, part, qIndex, questionSet };
     }
@@ -206,6 +226,7 @@
     readerBarObserver?.disconnect();
     document.documentElement.style.setProperty("--reader-height", "0px");
     const route = parseRoute();
+    mainEl.classList.remove("recalling");
     mainEl.classList.toggle("theory-view", route.view === "theory");
     mainEl.classList.toggle("reader-wide", route.view === "theory" && state.reader.wide);
     if (route.lessonId) {
@@ -218,6 +239,12 @@
 
     if (route.view === "theory") {
       renderTheory(route.lessonId);
+      if (route.target) {
+        const hash=location.hash;
+        const focus=()=>{ if(location.hash===hash) study.goTo(route.target); };
+        requestAnimationFrame(focus);
+        if(document.fonts.status==="loading") document.fonts.ready.then(focus);
+      }
     } else if (route.view === "practice") {
       renderPractice(route.lessonId, route.part, route.qIndex, route.questionSet);
     } else if (route.view === "exam") {
@@ -247,7 +274,7 @@
         ];
 
     return `
-      <div class="lab-panel" id="b11-gamete-lab">
+      <div class="lab-panel" id="b11-gamete-lab" tabindex="-1">
         <h3>Mô phỏng tỉ lệ giao tử và hoán vị gene</h3>
         <p class="lab-desc">Chọn kiểu gene dị hợp đều hoặc dị hợp chéo và kéo thanh tần số hoán vị f (0% đến 50%) để thấy ngay tỉ lệ 4 loại giao tử và kết quả phép lai phân tích F<sub>a</sub>.</p>
         <div class="lab-row">
@@ -459,7 +486,7 @@
     return `<div class="point-block">
       <button type="button" class="fig-toggle" data-point-toggle aria-expanded="${!state.textOnly}" aria-controls="figs-${sec.id}">${state.textOnly?"Hiện hình minh họa":"Ẩn hình minh họa"}</button>
       <ul class="point-list paired-points" id="figs-${sec.id}">
-        ${sec.points.map((pt,i)=>`<li><div class="point-copy">${pt}</div>${art.point(sec,i)}</li>`).join("")}
+        ${sec.points.map((pt,i)=>`<li ${sec.anchors?`class="learning-target" id="${sec.id}-${sec.anchors[i]}"`:""}><div class="point-copy">${study.recall(pt)}</div>${art.point(sec,i)}</li>`).join("")}
       </ul>
     </div>`;
   }
@@ -484,6 +511,7 @@
             <output id="reader-size" aria-live="polite"></output>
             <button type="button" id="reader-larger" aria-label="Tăng cỡ chữ">A+</button>
           </div>
+          ${lesson.overview?`<button type="button" class="key-toggle" data-recall aria-label="Chế độ tự kiểm tra (ẩn từ khóa)" aria-pressed="false">Ẩn từ khóa</button>`:""}
           <button type="button" class="btn-ghost reader-width" id="reader-width" aria-controls="theory-toc" aria-pressed="${state.reader.wide}">Đọc rộng</button>
           <a class="btn-primary" href="#on-tap/${lesson.id}">Luyện tập</a>
         </div>
@@ -496,6 +524,7 @@
         </div>
         <button type="button" class="guide-skip" data-scroll-to="theory-overview">Đến lý thuyết ↓</button>
       </div>
+      ${lesson.overview?study.overview(lesson):""}
       <section id="video-lessons" class="guide" tabindex="-1" aria-label="Học theo video ${lesson.code}"></section>
       <div class="theory-grid" id="theory-overview" tabindex="-1">
         <details class="toc-panel" id="theory-toc" ${window.matchMedia("(min-width: 1001px)").matches ? "open" : ""}>
@@ -521,7 +550,7 @@
           <section class="lesson-banner">
             <p class="lesson-banner-meta">${lesson.code} · ${lesson.pages}</p>
             <h2>Kiến thức trọng tâm</h2>
-            <p>${lesson.summary}</p>
+            ${lesson.overview?`<p>Học theo bốn mục dưới đây. Từng mục có sơ đồ, ví dụ giải và một nhận định để bạn tự kiểm tra.</p>`:`<p>${lesson.summary}</p>`}
             <details><summary>Mục tiêu bài học</summary>
             <ul class="obj-list">
               ${lesson.objectives.map((o) => `<li>${o}</li>`).join("")}
@@ -546,10 +575,11 @@
                   </label>
                 </div>
                 ${guide.sectionLinks(lesson.id,sec)}
-                <p class="section-lead">${sec.lead}</p>
+                <p class="section-lead">${study.recall(sec.lead)}</p>
                 ${renderPointList(sec)}
                 <div class="photo-strip">
                   ${renderSectionMedia(sec)}
+                  ${sec.image?.look?`<div class="look"><strong>Nhìn gì trong hình này?</strong><p>${sec.image.look}</p></div>`:""}
                   ${sec.image?.legend ? `
                     <details class="legend-box">
                       <summary>Đọc chú thích trên hình</summary>
@@ -560,20 +590,23 @@
                 </div>
                 ${sec.table ? `
                   <div class="table-scroll">
-                    <table class="data-table">
+                    <table class="data-table ${sec.more?"learning-table":""}">
                       <thead><tr>${sec.table.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
                       <tbody>
-                        ${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
+                        ${sec.table.rows.map((r) => `<tr>${r.map((c,i) => `<td data-col="${escapeHtml(sec.table.headers[i])}">${study.recall(c)}</td>`).join("")}</tr>`).join("")}
                       </tbody>
                     </table>
                   </div>
                 ` : ""}
+                ${sec.note?`<p class="table-note">${sec.note}</p>`:""}
+                ${study.deepen(sec)}
                 ${sec.traps && sec.traps.length ? `
                   <div class="trap-box">
                     ${sec.traps.map((t) => `<p>${t}</p>`).join("")}
                   </div>
                 ` : ""}
                 ${widgetHtml}
+                ${study.apply(sec)}
                 <button class="guide-jump" type="button" data-back-guide>↑ Học theo video</button>
               </section>
             `;
@@ -596,6 +629,14 @@
       document.documentElement.style.setProperty("--reader-height", readerBar.offsetHeight + "px");
     });
     readerBarObserver.observe(readerBar);
+    document.documentElement.style.setProperty("--reader-height", readerBar.offsetHeight + "px");
+    study.wireTheory(mainEl,state,saveState,(phase,f)=>{
+      state.gameteLab={phase,f};
+      saveState();
+      document.getElementById("b11-gamete-lab").outerHTML=renderGameteLabHtml();
+      wireGameteLabEvents();
+      study.goTo("b11-gamete-lab");
+    });
 
     guide.mount(mainEl,lesson,state,saveState,openLightbox);
     mainEl.querySelectorAll("[data-point-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -653,7 +694,7 @@
         saveState();
         cb.closest(".mastered-toggle").classList.toggle("is-checked", cb.checked);
         cb.nextElementSibling.textContent = cb.checked ? "Đã hiểu mục này" : "Đánh dấu đã hiểu";
-        const link = mainEl.querySelector(`[data-scroll-to="${cb.dataset.masterId}"]`);
+        const link = mainEl.querySelector(`.toc-link[data-scroll-to="${cb.dataset.masterId}"]`);
         link.classList.toggle("is-done", cb.checked);
         link.querySelector(".toc-check").textContent = cb.checked ? "✓" : "";
         link.querySelector(".toc-check").setAttribute("aria-label", cb.checked ? "Đã hiểu" : "Chưa đánh dấu");
@@ -796,7 +837,7 @@
                 ${checked ? `<details class="tf-explain illustrated-solution">
                   <summary>${val===undefined?"Chưa chọn":val===st.answer?"Chính xác":"Chưa chính xác"} · Xem hình và lời giải ý ${st.label}</summary>
                   <div class="solved-content">${art.answer(q,i)}
-                    <p><strong>Ý ${st.label} ${st.answer ? "đúng" : "sai"}.</strong> ${st.explain}</p>
+                    <p><strong>Ý ${st.label} ${st.answer ? "đúng" : "sai"}.</strong> ${st.explain}</p>${study.theoryLink(q,st.target)}
                   </div>
                 </details>` : ""}
               </div>
@@ -809,7 +850,7 @@
         <div class="sa-box" data-q-id="${q.id}">
           <input class="sa-input" type="text" inputmode="decimal" autocomplete="off"
             placeholder="Nhập đáp án ngắn..." value="${escapeHtml(submission || "")}" ${checked ? "disabled" : ""}>
-          <span class="sa-hint">${q.unitHint || "Tối đa 4 ký tự theo chuẩn phiếu tô THPTQG"}</span>
+          <span class="sa-hint">${q.unitHint || "Nhập kết quả theo đơn vị của đề"}</span>
         </div>
       `;
     }
@@ -822,7 +863,7 @@
         const tfCount = typeof savedRec.correctCount === "number"
           ? savedRec.correctCount
           : scoreTfStatements(q, savedRec.submission).correctCount;
-        headText = `Đúng ${tfCount}/4 ý (+${savedRec.points.toFixed(2).replace(".", ",")} điểm theo thang THPTQG)`;
+        headText = `Đúng ${tfCount}/4 ý (+${savedRec.points.toFixed(2).replace(".", ",")} điểm)`;
       }
       const ansText = q.type === "mcq"
         ? `Đáp án đúng là ${letters[q.answer]}.`
@@ -840,21 +881,25 @@
             <div class="solved-content">
               ${art.answer(q)}
               <p><strong>${ansText}</strong> ${q.explanation || ""}</p>
+              ${study.reasons(q)}
             </div>
             ${source}
           </details>`}
+          ${study.theoryLink(q)}
+          ${!ok?study.tags(q,state):""}
         </div>
       `;
     }
 
-    const figure = mode === "exam" ? "" : art.prompt(q);
+    const figure = mode === "exam" && q.lesson!=="b11" ? "" : art.prompt(q);
     return `
       <div class="q-meta">
         <span>${numLabel} · ${LESSON_MAP[q.lesson].code}</span>
-        <span>Mức độ: ${q.level}</span>
+        <span>${q.extension?"Nâng cao · ":""}${q.level}</span>
       </div>
       ${q.set ? `<p class="source-question">${QUESTION_SETS[q.set]} · Câu gốc ${q.sourceNumber}</p>` : ""}
       <div class="q-prompt">${prompt}</div>
+      ${checked?"":study.hint(q)}
       ${figure ? `<div class="illustrated-question format-${q.type}">${figure}${bodyHtml}</div>` : bodyHtml}
       ${feedbackHtml}
     `;
@@ -868,25 +913,29 @@
       tf: "Phần II: Đúng / Sai",
       short: "Phần III: Trả lời ngắn"
     };
-    const pool = QUIZ.filter((q) => q.lesson === lesson.id && q.type === part
+    const retry=part==="retry" ? state.retry : null;
+    const pool = retry ? retry.ids.map(id=>QUIZ_MAP[id]) : QUIZ.filter((q) => q.lesson === lesson.id && q.type === part
       && (questionSet === "all" || (q.set || "base") === questionSet));
     const practiceHash = (targetLesson, targetPart, targetIndex, targetSet = questionSet) =>
+      retry?`#on-tap/${lessonId}/retry/${targetIndex}/${retry.section}`:
       `#on-tap/${targetLesson}/${targetPart}/${targetIndex}/${targetLesson === "b13" ? targetSet : "all"}`;
     const idx = Math.min(Math.max(0, qIndex), Math.max(0, pool.length - 1));
     const q = pool[idx];
-    const savedRec = q ? state.answers[q.id] : null;
-    const doneInPool = pool.filter((item) => state.answers[item.id] && state.answers[item.id].checked).length;
-    const correctInPool = pool.filter((item) => state.answers[item.id] && state.answers[item.id].isFullyCorrect).length;
+    const records=retry?retry.records:state.answers;
+    const savedRec = q ? records[q.id] : null;
+    const doneInPool = pool.filter((item) => records[item.id] && records[item.id].checked).length;
+    const correctInPool = pool.filter((item) => records[item.id] && records[item.id].isFullyCorrect).length;
 
     mainEl.innerHTML = `
       <div class="workspace-head practice-heading">
         <div>
-          <h1>Ôn tập ${lesson.code}: ${lesson.title}</h1>
+          <h1>${retry?"Luyện lại · "+study.sections[retry.section].title:"Ôn tập "+lesson.code+" · "+lesson.title}</h1>
           <p class="workspace-sub">Chạm hình để phóng to. Sau khi chấm, mở <strong>Xem hình và lời giải</strong> để đối chiếu.</p>
         </div>
-        <a class="btn-ghost" href="#ly-thuyet/${lesson.id}">Xem lại lý thuyết ${lesson.code}</a>
+        ${retry?`<a class="btn-ghost" href="#cau-sai">Về sổ câu sai</a>`:`<a class="btn-ghost" href="#ly-thuyet/${lesson.id}">Xem lại lý thuyết ${lesson.code}</a>`}
       </div>
 
+      <div ${retry?"hidden":""}>
       <div class="quiz-toolbar">
         <div class="segmented" role="group" aria-label="Chọn bài ôn tập">
           ${LESSONS.map((l) => `
@@ -913,6 +962,7 @@
         </label>
       ` : ""}
 
+      </div>
       <div class="quiz-layout">
         <section class="question-card" id="practice-card">
           ${q ? renderQuestionInteractiveHtml(q, savedRec, "practice", `Câu ${idx + 1}/${pool.length}`)
@@ -923,16 +973,17 @@
               : `<button type="button" class="btn-ghost" id="btn-retry">Làm lại câu này</button>`
             }
             <button type="button" class="btn-ghost" id="btn-prev" ${idx === 0 ? "disabled" : ""}>Câu trước</button>
-            <button type="button" class="btn-primary" id="btn-next" ${idx >= pool.length - 1 ? "disabled" : ""}>Câu tiếp</button>
+            ${retry && idx===pool.length-1?`<a class="btn-primary" href="#cau-sai">Về sổ câu sai</a>`:""}
+            <button type="button" class="btn-primary" id="btn-next" ${retry && idx===pool.length-1?"hidden":""} ${idx >= pool.length - 1 ? "disabled" : ""}>Câu tiếp</button>
           </div>
         </section>
 
         <aside class="index-panel" aria-label="Danh sách câu hỏi">
-          <h2>${partNames[part]}</h2>
+          <h2>${retry?"Lượt luyện lại":partNames[part]}</h2>
           <p class="toc-meta">Đã làm <strong class="num">${doneInPool}/${pool.length}</strong> · Đúng <strong class="num">${correctInPool}</strong></p>
           <div class="jump-grid">
             ${pool.map((item, i) => {
-              const rec = state.answers[item.id];
+              const rec = records[item.id];
               let cls = "jump-btn";
               if (i === idx) cls += " is-current";
               if (rec && rec.checked) cls += rec.isFullyCorrect ? " is-correct" : " is-wrong";
@@ -1005,6 +1056,7 @@
       if (inp) {
         inp.addEventListener("input", () => {
           draft = inp.value;
+          if(q.format)inp.setCustomValidity("");
         });
         inp.addEventListener("keydown", (e) => {
           if (e.key === "Enter" && (!savedRec || !savedRec.checked)) {
@@ -1030,7 +1082,9 @@
           alert("Hãy nhập câu trả lời ngắn trước khi kiểm tra.");
           return;
         }
+        if (q.type==="short" && !validUnit(q,draft,card)) return;
         recordPracticeResult(q, draft);
+        if(retry){records[q.id]=state.answers[q.id]; saveState();}
         renderPractice(lesson.id, part, idx, questionSet);
         const result = document.querySelector("#practice-card .feedback");
         if (result) {
@@ -1043,7 +1097,7 @@
     const retryBtn = document.getElementById("btn-retry");
     if (retryBtn) {
       retryBtn.addEventListener("click", () => {
-        delete state.answers[q.id];
+        delete records[q.id];
         saveState();
         renderPractice(lesson.id, part, idx, questionSet);
         document.getElementById("practice-card")?.scrollIntoView({block:"start",behavior:"instant"});
@@ -1151,6 +1205,7 @@
   }
 
   function renderExam() {
+    stopExamTimer();
     const exam = state.exam;
 
     if (!exam) {
@@ -1158,14 +1213,14 @@
         <div class="workspace-head">
           <div>
             <h1>Kiểm tra tổng hợp 3 bài (11, 12, 13)</h1>
-            <p class="workspace-sub">Đề thi theo chuẩn cấu trúc THPTQG 2025/2026: 18 câu Phần I (4,50đ) + 4 câu Phần II Đúng/Sai (4,00đ) + 6 câu Phần III Trả lời ngắn (1,50đ).</p>
+            <p class="workspace-sub">Đề luyện theo cấu trúc thi tốt nghiệp THPT gồm 18 câu Phần I (4,50đ) + 4 câu Phần II Đúng/Sai (4,00đ) + 6 câu Phần III Trả lời ngắn (1,50đ).</p>
           </div>
         </div>
         <section class="exam-setup">
           <h2>Chọn chế độ làm bài</h2>
           <p>Hệ thống tự động rút cân bằng từ ngân hàng ${QUIZ.length} câu hỏi cho cả 3 bài (mỗi bài 6 câu Phần I, ít nhất 1 câu Phần II, 2 câu Phần III) và chấm điểm thang 10.</p>
           <div class="q-actions">
-            <button type="button" class="btn-primary" data-start-exam="30">Bắt đầu đề chuẩn 30 phút</button>
+            <button type="button" class="btn-primary" data-start-exam="30">Luyện 30 phút</button>
             <button type="button" class="btn-ghost" data-start-exam="45">Đề luyện kĩ 45 phút</button>
             <button type="button" class="btn-ghost" data-start-exam="0">Làm tự do không bấm giờ</button>
           </div>
@@ -1255,7 +1310,7 @@
       const d = exam.drafts[id];
       const item = QUIZ_MAP[id];
       if (d === undefined || d === null) return false;
-      if (item.type === "tf") return item.statements.some((s) => typeof d[s.label] === "boolean");
+      if (item.type === "tf") return item.statements.every((s) => typeof d[s.label] === "boolean");
       if (item.type === "short") return String(d).trim().length > 0;
       return true;
     };
@@ -1263,13 +1318,13 @@
     mainEl.innerHTML = `
       <div class="exam-top">
         <div>
-          <strong>Kiểm tra tổng hợp 3 bài · 28 câu</strong>
-          <div class="workspace-sub" style="font-size: var(--fs-sm)">Đã trả lời <span class="num">${exam.ids.filter(isAnswered).length}/${exam.ids.length}</span> câu</div>
+          <strong>Kiểm tra 3 bài<span class="exam-size"> · 28 câu</span></strong>
+          <div class="workspace-sub" style="font-size: var(--fs-sm)">Đã trả lời <span class="num" id="exam-count">${exam.ids.filter(isAnswered).length}/${exam.ids.length}</span> câu</div>
         </div>
         <div class="timer-readout" id="exam-timer">${formatTimer(exam.secondsLeft)}</div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <div class="exam-tools">
           <button type="button" class="btn-ghost" id="btn-cancel-exam">Hủy đề</button>
-          <button type="button" class="btn-primary" id="btn-submit-exam">Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn-primary" id="btn-submit-exam">Nộp bài<span class="exam-size"> &amp; Chấm điểm</span></button>
         </div>
       </div>
 
@@ -1284,20 +1339,20 @@
 
         <aside class="index-panel" aria-label="Bản đồ câu hỏi đề thi">
           <h2>Phiếu trả lời</h2>
-          <div class="jump-grid">
-            ${exam.ids.map((id, i) => `
-              <button type="button" class="jump-btn ${i === idx ? "is-current" : ""} ${isAnswered(id) ? "is-answered" : ""}" data-ex-jump="${i}">${i + 1}</button>
-            `).join("")}
-          </div>
+          ${[["mcq","I · Nhiều lựa chọn"],["tf","II · Đúng/Sai"],["short","III · Trả lời ngắn"]].map(([kind,name])=>`
+            <h3 class="exam-part">${name}</h3><div class="jump-grid">
+            ${exam.ids.map((id,i)=>QUIZ_MAP[id].type!==kind?"":`<button type="button" class="jump-btn ${i===idx?"is-current":""} ${isAnswered(id)?"is-answered":""}" data-ex-jump="${i}">${i+1}</button>`).join("")}</div>`).join("")}
         </aside>
       </div>
     `;
 
+    mainEl.querySelector(".exam-top").scrollIntoView({behavior:"instant",block:"start"});
     // Wire inputs in exam card
     const card = document.getElementById("exam-card");
     const syncJumpBtn = () => {
       const btn = mainEl.querySelector(`[data-ex-jump="${idx}"]`);
       if (btn) btn.classList.toggle("is-answered", isAnswered(q.id));
+      document.getElementById("exam-count").textContent=exam.ids.filter(isAnswered).length;
     };
 
     if (q.type === "mcq") {
@@ -1328,14 +1383,17 @@
       if (inp) {
         inp.addEventListener("input", () => {
           exam.drafts[q.id] = inp.value;
+          if(q.format)inp.setCustomValidity("");
           saveState();
           syncJumpBtn();
         });
       }
     }
 
+    const unitOK=()=>q.type!=="short" || !String(exam.drafts[q.id]||"").trim() || validUnit(q,exam.drafts[q.id],card);
     mainEl.querySelectorAll("[data-ex-jump]").forEach((b) => {
       b.addEventListener("click", () => {
+        if(!unitOK())return;
         exam.currentIndex = Number(b.dataset.exJump);
         saveState();
         renderExam();
@@ -1343,14 +1401,14 @@
     });
 
     document.getElementById("exam-prev").addEventListener("click", () => {
-      if (idx > 0) {
+      if (idx > 0 && unitOK()) {
         exam.currentIndex = idx - 1;
         saveState();
         renderExam();
       }
     });
     document.getElementById("exam-next").addEventListener("click", () => {
-      if (idx < exam.ids.length - 1) {
+      if (idx < exam.ids.length - 1 && unitOK()) {
         exam.currentIndex = idx + 1;
         saveState();
         renderExam();
@@ -1366,6 +1424,7 @@
     });
 
     document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      if(!unitOK())return;
       const unans = exam.ids.length - exam.ids.filter(isAnswered).length;
       if (unans > 0 && !confirm(`Còn ${unans} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
       finalizeExam();
@@ -1406,47 +1465,79 @@
       return;
     }
 
+    const groups = new Map();
+    for (const q of items) {
+      const id=study.sectionId(q);
+      if (!groups.has(id)) groups.set(id,[]);
+      groups.get(id).push(q);
+    }
+    const ranked=[...groups].sort((a,b)=>b[1].length-a[1].length);
     mainEl.innerHTML = `
       <div class="workspace-head">
         <div>
-          <h1>Sổ câu sai (<span class="num">${items.length}</span> câu)</h1>
-          <p class="workspace-sub">Nhấn vào từng câu để quay lại làm đúng và tự động xóa khỏi sổ.</p>
+          <h1>Sổ câu sai · ${items.length} câu</h1>
+          <p class="workspace-sub">${groups.size} mục cần ôn, xếp theo số câu sai còn lại. Luyện lại và trả lời đúng để gỡ câu khỏi sổ.</p>
         </div>
         <button type="button" class="btn-ghost" id="btn-clear-wrong">Xóa toàn bộ sổ câu sai</button>
       </div>
       <div class="wrong-list">
-        ${items.map((q) => {
-          const partPool = QUIZ.filter((x) => x.lesson === q.lesson && x.type === q.type
-            && (!q.set || x.set === q.set));
-          const idx = partPool.findIndex((x) => x.id === q.id);
-          const partName = q.type === "mcq" ? "Phần I" : q.type === "tf" ? "Phần II" : "Phần III";
-          return `
-            <article class="wrong-card">
-              <div class="q-meta">
-                <span>${LESSON_MAP[q.lesson].code} · ${partName}</span>
-                <span>Mức độ: ${q.level}</span>
-              </div>
-              <div class="q-prompt">${illustratedPrompt(q)}</div>
-              ${art.prompt(q)}
-              <div class="q-actions">
-                <a class="btn-primary" href="#on-tap/${q.lesson}/${q.type}/${Math.max(0, idx)}${q.set ? "/" + q.set : ""}">Làm lại câu này</a>
-                <a class="btn-ghost" href="#ly-thuyet/${q.lesson}">Ôn lại lý thuyết ${LESSON_MAP[q.lesson].code}</a>
-              </div>
-            </article>
-          `;
+        ${ranked.map(([sid,rows],i)=>{
+          const lesson=LESSON_MAP[rows[0].lesson], section=study.sections[sid];
+          const total=QUIZ.filter(q=>study.sectionId(q)===sid).length;
+          return `<section class="weak-group">
+            <header><div><span>${lesson.code} · ${rows.length} câu sai trong ${total} câu của mục</span>
+            <h2>${section.title}</h2></div>
+            <button type="button" class="btn-primary" data-train="${sid}">Luyện lại các câu trong mục này</button></header>
+            <details ${i===0?"open":""}><summary>Xem và gắn nguyên nhân · ${rows.length} câu</summary>
+            ${rows.map(q=>{
+              const number=QUIZ.filter(x=>x.lesson===q.lesson&&x.type===q.type).indexOf(q)+1;
+              const type={mcq:"Nhiều lựa chọn",tf:"Đúng/Sai",short:"Trả lời ngắn"}[q.type];
+              return `<article class="wrong-card">
+                <div class="q-meta"><span>${type} · Câu ${number}</span><span>${q.level}</span></div>
+                <div class="q-prompt">${illustratedPrompt(q)}</div>
+                ${art.prompt(q)?`<details class="wrong-art"><summary>Xem hình của câu hỏi</summary>${art.prompt(q)}</details>`:""}
+                ${study.tags(q,state)}
+                <div class="q-actions">
+                  <button type="button" class="btn-primary" data-train="${sid}" data-one="${q.id}">Làm lại câu này</button>
+                  ${study.theoryLink(q)}
+                </div>
+              </article>`;
+            }).join("")}
+            </details>
+          </section>`;
         }).join("")}
-      </div>
-    `;
+      </div>`;
+    // Cố định danh sách cho lượt luyện, kể cả khi câu đúng được gỡ khỏi sổ.
+    mainEl.querySelectorAll("[data-train]").forEach(b=>b.onclick=()=>{
+      const section=b.dataset.train;
+      const ids=b.dataset.one?[b.dataset.one]:groups.get(section).map(q=>q.id);
+      state.retry={section,ids,records:{}};
+      saveState();
+      location.hash=`#on-tap/${QUIZ_MAP[ids[0]].lesson}/retry/0/${section}`;
+    });
 
     document.getElementById("btn-clear-wrong").addEventListener("click", () => {
       if (confirm("Xóa toàn bộ danh sách câu sai?")) {
         state.wrongIds = [];
+        state.causes = {};
+        state.retry = null;
         saveState();
         updateWrongBadge();
         renderWrongBook();
       }
     });
   }
+
+  mainEl.addEventListener("click",e=>{
+    const button=e.target.closest("[data-cause]");
+    if(!button)return;
+    const group=button.closest("[data-tag-id]");
+    const id=group.dataset.tagId, index=Number(button.dataset.cause);
+    if(state.causes[id]===index)delete state.causes[id];
+    else state.causes[id]=index;
+    group.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.cause)===state.causes[id])));
+    saveState();
+  });
 
   /* ---------- Lightbox ---------- */
   mainEl.addEventListener("click", (e) => {

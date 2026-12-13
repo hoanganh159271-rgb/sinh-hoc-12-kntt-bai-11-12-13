@@ -1,115 +1,163 @@
 window.BIO12_LESSONS = [
   {
-    id: "b11",
-    code: "Bài 11",
-    title: "Liên kết gene và hoán vị gene",
-    pages: "SGK tr. 54–59 · Chương 2: Di truyền nhiễm sắc thể",
-    summary: "Hai gene cùng nằm trên một nhiễm sắc thể (NST) thường di truyền cùng nhau. Muốn tìm tổ hợp mới, hãy viết giao tử của F₁ rồi so với hai tổ hợp gốc.",
+    id: "b11", code: "Bài 11", title: "Liên kết gene và hoán vị gene",
+    pages: "SGK tr. 54–59 · Di truyền nhiễm sắc thể",
+    summary: "Ở đậu ngọt, F₂ có nhiều cây giống bố mẹ hơn dự đoán từ tỉ lệ 9 ∶ 3 ∶ 3 ∶ 1. Vì sao hai tính trạng lại thường đi cùng nhau?",
+    overview: [
+      ["Cùng nằm trên NST", "Hai gene có thể cùng nằm trên một nhiễm sắc thể (NST), nên các allele của chúng thường được truyền cùng nhau."],
+      ["Theo dấu giao tử", "Khi lai phân tích, cơ thể đồng hợp lặn chỉ cho một loại giao tử. Nhờ đó, ta đọc được giao tử của F₁ qua đời con."],
+      ["Đổi đoạn khi giảm phân", "Trao đổi chéo giữa hai vị trí gene có thể tạo tổ hợp allele mới. Hai nhóm con mới giúp tính tần số hoán vị."],
+      ["Lập bản đồ", "Từ tần số tái tổ hợp ở các đoạn ngắn, ta ước tính khoảng cách giữa các gene và dự đoán kết quả lai."]
+    ],
     objectives: [
-      "Phân biệt phân li độc lập, liên kết hoàn toàn và liên kết không hoàn toàn qua phép lai phân tích.",
-      "Viết đúng kiểu gene liên kết trên cùng cặp NST (dị hợp đều và dị hợp chéo) và tính nhanh tỉ lệ 4 loại giao tử theo f.",
-      "Giải thích cơ sở tế bào học của trao đổi chéo ở kì đầu giảm phân I và ý nghĩa của bản đồ di truyền (đơn vị cM)."
+      "Mô tả phép lai dùng ruồi đực F₁ và rút ra khái niệm liên kết gene.",
+      "Giải thích cơ sở tế bào học và vai trò của liên kết gene.",
+      "So sánh kết quả khi thay bằng ruồi cái F₁ và phát biểu khái niệm hoán vị gene.",
+      "Giải thích trao đổi chéo, tính tần số hoán vị gene và nêu ý nghĩa của tái tổ hợp.",
+      "Đọc bản đồ di truyền và nêu giá trị dự đoán trong chọn giống, y học.",
+      "So sánh quan điểm của Mendel và Morgan về tính quy luật của hiện tượng di truyền."
     ],
     sections: [
       {
-        id: "b11-s1",
-        title: "I. Liên kết gene và phép lai phân tích",
-        lead: "Mỗi gene có một vị trí xác định trên NST, gọi là locus. Các gene trên cùng NST tạo thành một nhóm liên kết.",
+        id: "b11-s1", title: "I. Liên kết gene", page: "54–55",
+        lead: "Khi các gene nằm trên cùng một NST, chúng có xu hướng di truyền cùng nhau. Hiện tượng này gọi là [[liên kết gene]].",
+        anchors: ["parent","test","result","role"],
         points: [
-          "<strong>Hai dòng thuần.</strong> Thân xám, cánh dài (BV/BV) × thân đen, cánh cụt (bv/bv) cho toàn bộ F₁ xám, dài (BV/bv). B và V là hai allele trội.",
-          "<strong>Lai phân tích.</strong> Đem ruồi đực F₁ lai với ruồi cái bv/bv. Mẹ chỉ cho bv nên kiểu hình đời con cho biết loại giao tử của bố.",
-          "<strong>Kết quả.</strong> ½ xám dài và ½ đen cụt. Bố chỉ tạo BV và bv vì hai NST tương đồng phân li mà không trao đổi đoạn giữa hai gene.",
-          "<strong>Ý nghĩa.</strong> Liên kết hạn chế biến dị tổ hợp, giúp duy trì các tổ hợp allele có lợi. Trong chọn giống, một chỉ thị phân tử gần gene mục tiêu giúp nhận biết cá thể có khả năng mang allele cần chọn."
+          "<strong>1. Chọn hai dòng thuần.</strong> Ở ruồi giấm, B quy định thân xám, b quy định thân đen. V quy định cánh dài, v quy định cánh cụt. B và V trội hoàn toàn. Lai BV/BV với bv/bv thu được toàn bộ F₁ [[BV/bv]], thân xám, cánh dài.",
+          "<strong>2. Quan sát giao tử qua đời con.</strong> Morgan cho ruồi [[đực F₁]] lai với ruồi cái bv/bv. Đây là [[lai phân tích]]. Ruồi cái chỉ cho bv, nên mỗi kiểu hình con cho biết bố đã truyền tổ hợp nào.",
+          "<strong>3. Đối chiếu dự đoán.</strong> Nếu phân li độc lập, dự kiến bốn nhóm con ngang nhau. Thực tế chỉ có xám dài và đen cụt theo tỉ lệ [[1 ∶ 1]]. Hai NST tương đồng phân li, mang theo BV hoặc bv nguyên vẹn. Đây là liên kết hoàn toàn trong phép lai này.",
+          "<strong>4. Vì sao có lợi?</strong> Liên kết giúp duy trì các tổ hợp allele thích nghi và hạn chế biến dị tổ hợp. Trong chọn giống, một [[chỉ thị phân tử]] liên kết chặt với gene mong muốn giúp sàng lọc cá thể có khả năng mang allele đó."
         ],
         image: {
-          src: "assets/images/b11-drosophila.jpg",
-          alt: "Ruồi giấm Drosophila melanogaster là đối tượng thí nghiệm của Thomas Hunt Morgan",
-          legend: [
-            { en: "Drosophila melanogaster", vi: "Ruồi giấm: vòng đời ngắn (~10–14 ngày), đẻ nhiều, 2n = 8 (4 cặp NST) dễ quan sát" },
-            { en: "B / b và V / v", vi: "Cặp gene quy định màu thân (xám/đen) và kích thước cánh (dài/cụt) cùng nằm trên 1 cặp NST thường" }
-          ]
+          src:"assets/images/b11-drosophila.jpg",alt:"Ruồi giấm Drosophila melanogaster",
+          look:"Quan sát màu thân và chiều dài cánh của ruồi. Đây là hai đặc điểm được theo dõi trong phép lai. Ảnh của một cá thể không cho biết nó có thuần chủng hay không.",
+          legend:[{en:"Drosophila melanogaster",vi:"Ruồi giấm có vòng đời ngắn, nhiều con và bộ NST 2n = 8."}]
         },
-        traps: [
-          "<strong>Đếm nhóm liên kết.</strong> Thông thường số nhóm bằng n. Ruồi giấm có 2n = 8 nên tính 4 nhóm. Nếu đề yêu cầu đếm riêng vùng không tương đồng của X và Y hoặc Z và W, hãy tính riêng từng NST giới tính.",
-          "<strong>Đừng suy rộng từ ruồi giấm.</strong> Con đực của loài này không có hoán vị gene trong giảm phân bình thường. Ở nhiều loài khác, hoán vị có thể xảy ra ở cả hai giới."
-        ]
+        more:[
+          {id:"locus",title:"Viết và vẽ kiểu gene liên kết thế nào?",body:[
+            "Mỗi gene có một vị trí xác định trên NST, gọi là [[locus]]. Các gene phân bố dọc theo NST và cùng tạo thành một nhóm liên kết. Hai allele của một gene nằm ở cùng locus trên hai NST tương đồng của cơ thể lưỡng bội.",
+            "Kẻ hai đường song song. Đặt A và a thẳng cột, sau đó đặt B và b ở cột thứ hai. Dấu / ngăn hai NST. Với cá thể dị hợp cả hai gene, chỉ có hai cách sắp xếp khác nhau. Đổi chỗ cả hai hàng không tạo thêm kiểu gene.",
+            "AB/ab là dị hợp đều. Ab/aB là dị hợp chéo. Kí hiệu AaBb cho biết các allele nhưng chưa chỉ ra allele nào đi cùng nhau. Trong ví dụ của Morgan, cột thứ nhất là B/b, cột thứ hai là V/v."
+          ],figure:"phase"},
+          {id:"groups",title:"Khi nào số nhóm liên kết bằng n?",body:[
+            "Trong bài tập thông thường, mỗi cặp NST tương đồng ứng với một nhóm. Với 2n = 8, ruồi giấm có [[4]] nhóm. Nếu đề quy định đếm riêng vùng không tương đồng trên Z và W ở gà mái, cộng hai nhóm riêng này với 38 nhóm NST thường.",
+            "Ở ruồi giấm đực, giảm phân bình thường không có hoán vị gene. Đây là đặc điểm của đối tượng đang xét. Nhiều loài có hoán vị ở cả hai giới."
+          ]},
+          {id:"marker",title:"Từ liên kết đến chọn giống",body:[
+            "Chỉ thị phân tử có thể là một trình tự nucleotide ở gần gene cần theo dõi. Hai vị trí càng ít bị tách bởi tái tổ hợp thì dự đoán càng đáng tin. Ví dụ, có thể dùng chỉ thị gần gene kháng bệnh để sàng lọc cây con trước khi tính trạng biểu hiện.",
+            "SGK còn nêu trường hợp chuyển đoạn NST đưa các gene có lợi lên cùng một NST. Chúng có thể được giữ cùng nhau qua nhiều thế hệ."
+          ]},
+          {id:"self",title:"Mở rộng · Tự thụ phấn khác lai phân tích ra sao?",body:[
+            "Cà chua cao, quả tròn AB/ab liên kết hoàn toàn tự thụ. Cả hai bên cho ½ AB và ½ ab. Bốn ô có xác suất như nhau cho tỉ lệ kiểu gene 1 AB/AB ∶ 2 AB/ab ∶ 1 ab/ab.",
+            "Nếu trội hoàn toàn, F₂ có 3 cao tròn ∶ 1 thấp bầu dục. Vẫn có thể xuất hiện kiểu hình khác cây tự thụ dù không có giao tử tái tổ hợp."
+          ],figure:"tomato"}
+        ],
+        apply:{name:"Nhận diện pha liên kết",task:"Lai phân tích một cây dị hợp hai gene liên kết hoàn toàn. Đời con gồm 52 cây cao, quả dài và 48 cây thấp, quả tròn. A quy định cao, B quy định tròn, đều trội hoàn toàn. Cây ban đầu có kiểu gene nào?",
+          steps:["Cây đồng hợp lặn cho duy nhất ab. Vì vậy cây cao, quả dài nhận Ab. Cây thấp, quả tròn nhận aB.","Hai nhóm gần 1 ∶ 1 và không có nhóm khác. Với giả thiết liên kết hoàn toàn, đây là hai giao tử gốc.","Viết mỗi giao tử gốc trên một hàng. Cây cần tìm là [[Ab/aB]]."],
+          trap:"Cơ thể dị hợp hai gene luôn cho bốn loại giao tử.",verdict:false,why:"Trong liên kết hoàn toàn, hai tổ hợp trên hai NST được giữ nguyên nên chỉ có hai loại.",q:"b11-mcq-15"},
+        lab:"Thử hai pha liên kết với f = 0%", preset:["trans",0]
       },
       {
-        id: "b11-s2",
-        title: "II. Hoán vị gene và cơ sở tế bào học",
-        lead: "Ở kì đầu giảm phân I, hai chromatid không chị em của cặp NST kép tương đồng có thể trao đổi các đoạn tương ứng, tạo tổ hợp allele mới.",
-        points: [
-          "<strong>Đổi giới tính của F₁.</strong> Ruồi cái BV/bv × ruồi đực bv/bv cho 965 xám dài, 944 đen cụt, 206 xám cụt và 185 đen dài. Hai nhóm sau nhận Bv hoặc bV từ mẹ.",
-          "<strong>Tính f.</strong> Lấy số con tái tổ hợp chia tổng số con lai phân tích khi các kiểu gene có sức sống như nhau. (206 + 185)/2 300 × 100% = <strong>17%</strong>.",
-          "<strong>Chia đều mỗi cặp.</strong> Khi viết f theo phần trăm, mỗi giao tử gốc chiếm (100% − f)/2, mỗi giao tử hoán vị chiếm f/2. Tỉ lệ kì vọng lần lượt là 41,5% và 8,5% mỗi loại.",
-          "<strong>Nhận diện pha.</strong> AB/ab là dị hợp đều, cho hai loại gốc AB và ab. Ab/aB là dị hợp chéo, cho hai loại gốc Ab và aB. Đổi pha thì hai nhóm gốc và hoán vị đổi vai trò."
+        id:"b11-s2",title:"II. Hoán vị gene",page:"56–57",
+        lead:"Trao đổi chéo có thể làm các allele tương ứng đổi chỗ giữa hai NST tương đồng và tạo ra tổ hợp allele mới. Đó là [[hoán vị gene]].",
+        anchors:["female","mechanism","rate","effect"],
+        points:[
+          "<strong>1. Đổi giới tính của F₁.</strong> Cho [[ruồi cái F₁]] BV/bv lai với ruồi đực bv/bv. Bên cạnh xám dài và đen cụt còn có xám cụt và đen dài. Hai nhóm mới nhận [[Bv và bV]] từ mẹ.",
+          "<strong>2. Tìm nguyên nhân.</strong> Ở [[kì đầu giảm phân I]], hai NST kép tương đồng tiếp hợp. Hai chromatid khác nguồn gốc (không chị em) có thể trao đổi đoạn tương ứng giữa hai locus. Một lần như vậy làm [[2 trong 4]] chromatid mang tổ hợp mới.",
+          "<strong>3. Đếm đúng nhóm.</strong> Tần số hoán vị gene f là tỉ lệ phần trăm giao tử [[tái tổ hợp]]. Theo Hình 11.2, BV và bv mỗi loại chiếm 41,5%. Bv và bV mỗi loại chiếm 8,5%. Do đó f = 8,5% + 8,5% = [[17%]]. Trong mô hình thông thường, 0% ≤ f ≤ [[50%]].",
+          "<strong>4. Tạo biến dị.</strong> Giao tử tái tổ hợp kết hợp ngẫu nhiên khi thụ tinh, tạo thêm tổ hợp kiểu gene và có thể tạo kiểu hình mới. Đây là nguồn biến dị cho [[tiến hoá và chọn giống]]. Trao đổi các đoạn tương ứng sắp xếp lại những allele đã có."
         ],
-        image: {
-          src: "assets/images/b11-crossing-over.svg",
-          alt: "Sơ đồ trao đổi chéo giữa hai chromatid khác nguồn gốc ở kì đầu giảm phân I",
-          legend: [
-            { en: "Homologous chromosomes", vi: "Cặp NST kép tương đồng tiếp hợp" },
-            { en: "Chiasma / Crossover", vi: "Điểm bắt chéo trao đổi đoạn giữa 2 chromatid không chị em" },
-            { en: "Recombinant chromatids", vi: "2 chromatid tái tổ hợp (Ab, aB) bên cạnh 2 chromatid không hoán vị (AB, ab)" }
-          ]
+        table:{headers:["Lai phân tích","Đực F₁ × cái lặn","Cái F₁ × đực lặn"],rows:[
+          ["BV → xám dài","50%","41,5%"],["bv → đen cụt","50%","41,5%"],["Bv → xám cụt","0%","8,5%"],["bV → đen dài","0%","8,5%"],["Tổng tái tổ hợp","[[0%]]","[[17%]]"]
+        ]},
+        image:{src:"assets/images/b11-crossing-over.svg",alt:"Trao đổi chéo ở cơ thể Ab/aB",
+          look:"Đọc hai NST màu hồng và xanh ở phía trên. Pha ban đầu là Ab/aB. Đi theo các đoạn đổi màu xuống dưới, hai chromatid ở giữa mang AB và ab. Hình này dùng pha khác ví dụ BV/bv của Morgan.",
+          legend:[{en:"Ab, aB",vi:"Hai tổ hợp gốc trên hình."},{en:"Recombinants",vi:"Hai tổ hợp tái tổ hợp là AB và ab."}]
         },
-        widgetId: "b11-gamete-lab"
+        more:[
+          {id:"cells",title:"Hình 11.3 · Vì sao 34% tế bào cho f = 17%?",body:[
+            "Theo dõi hai nhánh sau khi NST nhân đôi. Trong 100 tế bào, 34 tế bào có đúng một trao đổi chéo giữa hai locus, 66 tế bào không có. Sau hai lần phân bào, xét các sản phẩm giảm phân có cơ hội được truyền như nhau.",
+            "Nhánh 34% có một nửa số sản phẩm tái tổ hợp. Nhánh 66% chỉ cho tổ hợp gốc. Tổng tỉ lệ tái tổ hợp là [[34% × ½ = 17%]]. Mỗi loại gốc chiếm 33% + 8,5% = 41,5%.",
+            "Chỉ dùng phép chia đôi trên với giả thiết như hình. Một tế bào sinh tinh có thể cho bốn tinh trùng. Một tế bào sinh trứng chỉ cho một trứng chức năng. Tỉ lệ toàn cơ thể cần xét nhiều lần giảm phân."
+          ],figure:"cells"},
+          {id:"phase",title:"Đổi pha và tính nhanh bốn loại giao tử",body:[
+            "Đọc hai hàng trước. Với AB/ab, hai loại gốc là AB và ab. Với Ab/aB, hai loại gốc là Ab và aB. Hai loại còn lại là tái tổ hợp.",
+            "Khi f ghi theo phần trăm, mỗi loại gốc chiếm [[(100% − f)/2]], mỗi loại tái tổ hợp chiếm [[f/2]]. Với f = 20%, các tỉ lệ lần lượt là 40%, 40%, 10%, 10%. Khi f = 50%, bốn loại bằng nhau, không thể suy ra pha chỉ từ số lượng.",
+            "Trong lai phân tích, dùng tỉ lệ con thay cho tỉ lệ giao tử khi nhận biết được từng kiểu, các nhóm sống như nhau và mẫu đủ lớn. Với mẫu hữu hạn, các số đếm cùng nhóm có thể chênh lệch."
+          ],figure:"phase"},
+          {id:"prob",title:"Nâng cao · Ghép xác suất và suy ngược từ đời con",body:[
+            "Nếu hai nhóm gene nằm trên hai cặp NST phân li độc lập, hãy tính riêng từng nhóm rồi nhân. Với AB/ab và DE/de có f lần lượt 20% và 40%, xác suất AB De = 0,4 × 0,2 = [[0,08]].",
+            "Nếu cả hai bố mẹ đều dị hợp ở cả hai locus, mỗi gene quy định một tính trạng, trội hoàn toàn, phân li bình thường, thụ tinh ngẫu nhiên và sức sống như nhau, đặt x = P(aabb) = P(ab từ bố) × P(ab từ mẹ).",
+            "Vì P(aa) = P(bb) = ¼, suy ra P(A–bb) = P(aaB–) = ¼ − x và P(A–B–) = ½ + x. Dấu – chỉ allele còn lại có thể trội hoặc lặn. Nếu một bên không dị hợp cả hai gene, hãy liệt kê giao tử từng bên."
+          ]}
+        ],
+        apply:{name:"Tính f từ số liệu lai phân tích",task:"Bài 2 trang 59. Lai phân tích ruồi cái dị hợp thân xám, mắt đỏ. Đếm được 721 xám đỏ, 751 đen tím, 49 xám tím, 45 đen đỏ. Hai gene di truyền như thế nào?",
+          steps:["Đối chiếu bốn nhóm. Xám đỏ và đen tím chiếm đa số. Hai nhóm ít gặp có tổ hợp màu thân và màu mắt mới.","Cộng số con tái tổ hợp được 49 + 45 = 94. Tổng số con là 721 + 751 + 49 + 45 = 1 566.","Tính f = 94/1 566 × 100% ≈ [[6,0%]]. Hai gene liên kết, có hoán vị gene ở ruồi cái dị hợp. Dữ liệu này xét màu mắt, khác ví dụ kích thước cánh."],
+          trap:"Mỗi nhóm tái tổ hợp chiếm 8,5% nên f bằng 8,5%.",verdict:false,why:"Phải cộng cả hai loại giao tử tái tổ hợp. Tổng là 17%.",q:"b11-sa-07"},
+        widgetId:"b11-gamete-lab",lab:"Thử mô phỏng với f = 17%",preset:["cis",17]
       },
       {
-        id: "b11-s3",
-        title: "III. Mendel, Morgan và bản đồ di truyền",
-        lead: "Morgan bổ sung cơ sở tế bào học cho quy luật của Mendel. Cặp allele vẫn phân li, còn sự phân li giữa các cặp gene phụ thuộc vị trí của chúng trên NST.",
-        points: [
-          "<strong>Bản đồ liên kết</strong> cho biết thứ tự và khoảng cách tương đối giữa các locus, đo bằng centiMorgan (cM). Trên đoạn ngắn, 1% tái tổ hợp tương ứng xấp xỉ 1 cM.",
-          "<strong>Bản đồ vật lí</strong> cho biết khoảng cách theo số cặp nucleotide (bp, kb, Mb). Tần suất trao đổi chéo không đồng đều nên không thể dùng một hệ số chung để đổi cM sang bp.",
-          "<strong>Ứng dụng.</strong> Dự đoán tổ hợp allele khi chọn giống, định vị gene liên quan bệnh và so sánh các vùng tương đồng ở các loài.",
-          "<strong>Đọc bảng.</strong> Xét phép lai phân tích cơ thể dị hợp hai cặp gene, trội hoàn toàn, các nhóm con có sức sống ngang nhau. Cột cuối xét 0 &lt; f &lt; 50%."
+        id:"b11-s3",title:"III. Bản đồ di truyền",page:"58–59",
+        lead:"Bản đồ di truyền biểu diễn [[trật tự]] và [[khoảng cách tương đối]] giữa các gene trên NST. Hãy đọc đơn vị trước khi tính.",
+        anchors:["map","units","predict"],
+        points:[
+          "<strong>Bản đồ liên kết.</strong> Dựa vào tần số tái tổ hợp để ước tính khoảng cách. Trên đoạn ngắn, 1% tái tổ hợp tương ứng xấp xỉ [[1 cM]] (centimorgan). Hai gene nằm càng gần nhau thường càng khó bị tách bởi trao đổi chéo.",
+          "<strong>Bản đồ vật lí.</strong> Đo chiều dài DNA bằng số [[cặp nucleotide]] (bp). Hai bản đồ của cùng một đoạn NST cho cùng thứ tự các gene. Mức trao đổi chéo thay đổi theo vùng nên không có hệ số chung để đổi cM sang bp.",
+          "<strong>Dự đoán kết quả.</strong> Bản đồ giúp ước tính tỉ lệ tổ hợp mới trong phép lai để chọn giống. Trong y học, các chỉ thị di truyền có thể giúp khoanh vùng gene liên quan đến bệnh."
         ],
-        image: {
-          src: "assets/images/b11-linked-vs-unlinked.svg",
-          alt: "So sánh gene nằm trên các NST khác nhau phân li độc lập và gene liên kết trên cùng một NST",
-          legend: [
-            { en: "Unlinked genes", vi: "Các gene nằm trên 2 cặp NST khác nhau phân li độc lập (Mendel)" },
-            { en: "Linked genes", vi: "Các gene nằm trên cùng 1 NST tạo thành nhóm gene liên kết (Morgan)" }
-          ]
+        table:{headers:["Tiêu chí","Bản đồ liên kết","Bản đồ vật lí"],rows:[
+          ["Dữ liệu","Tần số tái tổ hợp","Độ dài đoạn DNA"],["Đơn vị","[[cM]]","[[bp, kb, Mb]]"],["Câu hỏi","Hai gene dễ tách nhau đến đâu?","Hai vị trí cách nhau bao nhiêu cặp nucleotide?"]
+        ]},
+        image:{src:"assets/images/b11-linkage-map.svg",alt:"Các mốc gene trên bản đồ liên kết của ruồi giấm",
+          look:"Tìm mốc 13,0 và 31,0 trên dải xanh. Khoảng cách giữa hai mốc là 31,0 − 13,0 = 18 cM. Số 104,5 ở cuối là tọa độ trên bản đồ, không phải phần trăm giao tử.",
+          legend:[{en:"Wild Type",vi:"Kiểu hình dại ở hàng trên."},{en:"Mutant Type",vi:"Kiểu hình đột biến tương ứng ở hàng dưới."}]
         },
-        table: {
-          headers: ["Tiêu chí so sánh", "Phân li độc lập (Mendel)", "Liên kết hoàn toàn (Morgan)", "Hoán vị gene (Morgan)"],
-          rows: [
-            ["Vị trí cặp gene", "Trên 2 cặp NST khác nhau", "Trên cùng 1 cặp NST", "Trên cùng 1 cặp NST"],
-            [
-              "Viết kiểu gene dị hợp 2 cặp",
-              "AaBb",
-              "<span class=\"geno\"><span>AB</span><span>ab</span></span> hoặc <span class=\"geno\"><span>Ab</span><span>aB</span></span>",
-              "<span class=\"geno\"><span>AB</span><span>ab</span></span> hoặc <span class=\"geno\"><span>Ab</span><span>aB</span></span> (kèm f)"
-            ],
-            ["Giao tử (1 cơ thể dị hợp 2 cặp)", "4 loại bằng nhau (25% mỗi loại)", "2 loại liên kết bằng nhau (50%)", "Hai loại gốc, mỗi loại (1 − f)/2 và hai loại hoán vị, mỗi loại f/2 với f viết ở dạng thập phân"],
-            ["Tỉ lệ kiểu hình lai phân tích F<sub>a</sub>", "1 : 1 : 1 : 1", "1 : 1", "Hai nhóm gốc lớn bằng nhau và hai nhóm tái tổ hợp nhỏ bằng nhau theo lí thuyết"],
-            ["Biến dị tổ hợp", "Nhiều", "Hạn chế", "Tăng biến dị tổ hợp, lập bản đồ gene"]
-          ]
-        }
+        more:[
+          {id:"long",title:"Nâng cao · Vì sao bản đồ dài hơn 50 cM?",body:[
+            "Khoảng cách bản đồ có thể cộng qua các mốc trung gian. Với hai điểm xa nhau, nhiều trao đổi chéo có thể khôi phục cách sắp xếp ban đầu ở hai đầu. Chỉ đếm tổ hợp ở hai đầu sẽ bỏ sót một số lần trao đổi.",
+            "Tần số tái tổ hợp lí thuyết trong phép lai hai điểm tối đa [[50%]]. Khi f = 50%, hai gene có thể ở hai NST khác nhau hoặc ở rất xa nhau trên cùng NST. Không suy ra chính xác f chỉ từ khoảng cách 100 cM."
+          ]},
+          {id:"estimate",title:"Từ bản đồ đến số con dự kiến",body:[
+            "Giả sử hai gene cách nhau 6 cM, đoạn ngắn và có hoán vị ở giới đang xét. Lấy gần đúng f = 6%. Trong 1 000 con lai phân tích, kì vọng có 60 con tái tổ hợp, khoảng [[30 con]] mỗi kiểu mới.",
+            "Kiểm tra giới tính và loài trước khi dùng bản đồ. Với ruồi giấm đực giảm phân bình thường, f = 0% dù hai gene cách nhau nhiều cM."
+          ]}
+        ],
+        apply:{name:"Sắp xếp gene trên NST",task:"Biết khoảng cách AB = 6 cM, BC = 11 cM, AC = 17 cM. Gene nào ở giữa?",
+          steps:["Xác định hai đầu ngoài cùng của đoạn dài nhất là A và C.","Kiểm tra 6 + 11 = 17. Hai đoạn ngắn có chung điểm B.","Thứ tự là [[A–B–C]] hoặc C–B–A. Đổi chiều đọc vẫn giữ nguyên gene ở giữa."],
+          trap:"Hai đoạn DNA có cùng số cặp nucleotide vẫn có thể có độ dài khác nhau theo cM.",verdict:true,why:"Xác suất trao đổi chéo có thể khác nhau giữa các vùng có cùng độ dài DNA.",q:"b11-mcq-26"},
+        lab:"Mô phỏng đoạn ngắn với f ≈ 6%",preset:["cis",6]
       },
       {
-        id: "b11-s4",
-        title: "IV. Đọc bản đồ và giải bài tập lai",
-        lead: "Khoảng cách bản đồ có thể cộng qua các mốc trung gian. Tần số tái tổ hợp quan sát giữa hai điểm có giới hạn 50%.",
-        points: [
-          "<strong>Xếp thứ tự.</strong> Nếu AB = 6 cM, BC = 11 cM và AC = 17 cM thì B nằm giữa A và C. Nhiều lần trao đổi chéo có thể khôi phục tổ hợp ban đầu nên bản đồ dài hơn 50 cM vẫn hợp lí.",
-          "<strong>Một tế bào sinh tinh dị hợp hai cặp gene liên kết.</strong> Không trao đổi giữa hai locus cho hai loại tinh trùng 1 : 1. Đúng một trao đổi chéo giữa chúng cho bốn loại 1 : 1 : 1 : 1.",
-          "<strong>Một tế bào sinh trứng</strong> chỉ cho một trứng chức năng. Tỉ lệ dựa vào f của cả cơ thể chỉ có ý nghĩa khi xét nhiều lần giảm phân.",
-          "<strong>Tự thụ phấn.</strong> Cà chua AB/ab liên kết hoàn toàn tạo ½ AB và ½ ab. F₂ có ¼ AB/AB, ½ AB/ab, ¼ ab/ab. Nếu A và B trội hoàn toàn, kiểu hình phân li 3 : 1."
+        id:"b11-s4",title:"IV. Quan điểm của Mendel và Morgan",page:"58–59",
+        lead:"Mendel nhận ra quy luật qua tỉ lệ đời con. Morgan giải thích vì sao vị trí gene trên [[nhiễm sắc thể]] có thể làm thay đổi những tỉ lệ ấy.",
+        anchors:["mendel","morgan","compare"],
+        points:[
+          "<strong>Mendel và đậu Hà Lan.</strong> Mỗi tính trạng được xét gắn với một cặp nhân tố di truyền, mỗi bên bố mẹ truyền một nhân tố. Các nhân tố tồn tại riêng rẽ, [[không pha trộn]], phân li khi hình thành giao tử và kết hợp ngẫu nhiên khi thụ tinh. Mendel dùng xác suất và thống kê để kiểm tra dự đoán.",
+          "<strong>Morgan và ruồi giấm.</strong> Các nhân tố di truyền chính là gene nằm trên NST. Sự phân li của NST giải thích vì sao các gene cùng NST thường đi cùng nhau. [[Trao đổi chéo]] có thể phá vỡ liên kết giữa hai locus. Đây là bằng chứng ủng hộ thuyết di truyền NST.",
+          "<strong>Điểm nối.</strong> Mỗi cặp allele vẫn phân li. Việc hai cặp allele có phân li độc lập với nhau hay không phụ thuộc cách các gene phân bố và tái tổ hợp. Hãy so các dự đoán dưới đây với kết quả thực nghiệm."
         ],
-        image: {
-          src: "assets/images/b11-linkage-map.svg",
-          alt: "Bản đồ liên kết gene trên nhiễm sắc thể ruồi giấm với đơn vị cM",
-          legend: [
-            { en: "Map units (cM)", vi: "Đơn vị cM cho biết khoảng cách trên bản đồ liên kết" },
-            { en: "Gene order", vi: "Nếu khoảng cách AC = AB + BC thì gene B nằm giữa A và C" }
-          ]
+        table:{headers:["Lai phân tích F₁","Độc lập","Liên kết hoàn toàn","Có hoán vị, 0 < f < 50%"],rows:[
+          ["Vị trí điển hình","Hai cặp NST","Cùng NST","Cùng NST"],["Hai loại gốc","Mỗi loại 25%","Mỗi loại 50%","Mỗi loại (100% − f)/2"],["Hai loại tái tổ hợp","Mỗi loại 25%","Không có","Mỗi loại f/2"],["Đời con","[[1 ∶ 1 ∶ 1 ∶ 1]]","[[1 ∶ 1]]","Hai nhóm lớn, hai nhóm nhỏ"]
+        ]},
+        note:"Bảng xét cơ thể dị hợp hai gene, mỗi gene quy định một tính trạng, trội hoàn toàn và các nhóm con có sức sống ngang nhau. Các tỉ lệ là giá trị kì vọng.",
+        image:{src:"assets/images/b11-linked-vs-unlinked.svg",alt:"So sánh hai cặp gene phân li độc lập và liên kết hoàn toàn",
+          look:"Đếm loại giao tử ở mỗi phía. Bên trái có bốn loại, bên phải có hai. Các ô bên dưới mô tả hai cá thể dị hợp lai với nhau. Bảng phía trên lại xét lai phân tích với cá thể đồng hợp lặn.",
+          legend:[{en:"Unlinked genes",vi:"Hai gene trên hai cặp NST khác nhau."},{en:"Linked genes",vi:"Hai gene cùng NST, ví dụ ở đây giả định liên kết hoàn toàn."}]
         },
-        traps: [
-          "<strong>Điều kiện dùng công thức.</strong> Hai bố mẹ đều dị hợp ở cả hai locus, mỗi gene quy định một tính trạng, trội hoàn toàn, phân li bình thường, thụ tinh ngẫu nhiên và sức sống ngang nhau. Đặt x = P(aabb) = P(ab từ bố) × P(ab từ mẹ). Khi đó P(A–B–) = 0,5 + x và P(A–bb) = P(aaB–) = 0,25 − x, vì P(aa) = P(bb) = ¼."
-        ]
+        more:[
+          {id:"ratios",title:"Phân biệt tỉ lệ 9 ∶ 3 ∶ 3 ∶ 1 và 1 ∶ 1 ∶ 1 ∶ 1",body:[
+            "Với hai gene phân li độc lập, mỗi gene quy định một tính trạng trội hoàn toàn, các kiểu gene có sức sống ngang nhau, lai AaBb × AaBb cho (3 ∶ 1) × (3 ∶ 1) ở đời con. Lai AaBb × aabb cho (1 ∶ 1) × (1 ∶ 1).",
+            "Quay lại đậu ngọt ở đầu bài. Gene quy định màu hoa và dạng hạt phấn liên kết có thể làm tổ hợp giống bố mẹ xuất hiện nhiều hơn. Trao đổi chéo giúp giải thích sự xuất hiện của nhóm kiểu hình mới ít gặp."
+          ]},
+          {id:"proof",title:"Có thể khẳng định vị trí gene chỉ từ tỉ lệ không?",body:[
+            "Bốn nhóm ngang nhau trong lai phân tích phù hợp với phân li độc lập. Hai gene cùng NST có tần số tái tổ hợp xấp xỉ 50% cũng có thể cho kết quả tương tự.",
+            "Muốn kết luận chắc chắn, cần dữ kiện bổ sung về vị trí gene, cỡ mẫu hoặc phép lai khác. Đừng biến một dấu hiệu gợi ý thành kết luận tuyệt đối."
+          ]}
+        ],
+        apply:{name:"Chọn mô hình giải thích số liệu",task:"Lai phân tích cơ thể dị hợp hai gene thu được 400 AB, 400 ab, 100 Ab và 100 aB, kí hiệu theo giao tử của F₁. Mô hình nào phù hợp?",
+          steps:["Nếu phân li độc lập, mỗi nhóm kì vọng có 250 con. Nếu liên kết hoàn toàn chỉ có hai nhóm.","Có đủ bốn nhóm với hai nhóm nhỏ rõ rệt, phù hợp liên kết gene có hoán vị. Hai tổ hợp gốc là AB và ab.","Lấy (100 + 100)/1 000 × 100% = [[20%]]. Kiểm tra lại trên mô phỏng với pha AB/ab."],
+          trap:"Trong mẫu trên, A và a vẫn phân li theo tỉ lệ 1 ∶ 1 dù tỉ lệ AB và Ab khác nhau.",verdict:true,why:"Có 400 AB + 100 Ab mang A và 400 ab + 100 aB mang a. Liên kết gene vẫn phù hợp với quy luật phân li của từng cặp allele.",q:"b11-tf-09"},
+        lab:"Đối chiếu bốn nhóm ở f = 20%",preset:["cis",20]
       }
     ]
   },

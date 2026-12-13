@@ -3,7 +3,7 @@
   const {g,b,p,r,k,m,s,h,w,R,P,T,arr,loop,pos,E,C,mark,card,rods,fly,
     chrom,glyph,compare,caption,split,geneBar,pair,fork,square,scale,map,F,add,art:A,back,teach}=window.BIO12_ART;
   const Q=(n,a,z)=>add("b11-mcq-"+String(n).padStart(2,"0"),a,z);
-  const S=(n,a,z)=>add("b11-sa-0"+n,a,z);
+  const S=(n,a,z)=>add("b11-sa-"+String(n).padStart(2,"0"),a,z);
   const tag=(a,b1)=>pos(0,-23,card(-96,-16,192,32,a,g,m,17))+pos(0,22,card(-96,-16,192,32,b1,b,s,17));
   const parent=(a1,a2,c1,c2,foot)=>split(["Cá thể thứ nhất",pair(a1,a2)],["Cá thể thứ hai",pair(c1,c2)],foot);
   const raw=(n,foot)=>loop(n,i=>{
@@ -101,15 +101,94 @@
   teach("b11-s1",A("Hai dòng thuần tạo F₁ xám, cánh dài",F.flies),A("Giao tử của ruồi cái lặn chỉ là bv",F.male),
     A("Hai nhóm con có số lượng kì vọng ngang nhau",()=>split(["½ xám, cánh dài",fly(0,-2,.7,false,false)],["½ đen, cánh cụt",fly(0,-2,.7,true,true)],"BV/bv và bv/bv theo tỉ lệ 1 ∶ 1")),
     A("Chỉ thị M ở gần gene A thường đi cùng A",()=>map("M","A","B","Gần","Xa hơn","Liên kết giúp theo dõi một đoạn NST",.18)));
-  teach("b11-s2",A("Hai nhóm y có tổ hợp tính trạng mới",fliesXY),A("Tìm hai nhóm nhỏ rồi cộng số con",F.morgan),
-    A("Tỉ lệ giao tử của ruồi cái F₁",()=>scale([["BV",.83,"41,5%"],["bv",.83,"41,5%"],["Bv",.17,"8,5%",r],["bV",.17,"8,5%",r]],"Hai giao tử hoán vị chiếm tổng cộng 17%")),
-    A("Đổi pha sẽ đổi hai loại giao tử gốc",()=>split(["Dị hợp đều",pair("AB","ab")],["Dị hợp chéo",pair("Ab","aB")],"Mỗi hàng mang một tổ hợp gốc")));
-  teach("b11-s3",A("Bản đồ liên kết đọc từ trái sang phải",F.map),
-    A("Cùng độ dài DNA có thể cho khoảng cách di truyền khác nhau",()=>map("A","B","C","1 Mb","1 Mb","Ví dụ AB = 1 cM nhưng BC = 3 cM",.5)),
-    A("Định vị gene trong vùng có chỉ thị liên kết",()=>map("M₁","G","M₂","2 cM","3 cM","G nằm giữa hai chỉ thị M₁ và M₂",.4)),
-    A("Tỉ lệ giao tử của cơ thể dị hợp đều",F.compare));
-  teach("b11-s4",A("Đặt B vào giữa A và C vì 6 + 11 = 17",F.map),back("b11-mcq-13"),back("b11-tf-02",3),
-    A("Tự thụ khi hai gene liên kết hoàn toàn",F.tomato));
+  // Hai lớp hình tách biệt. Mặt đề chỉ chứa dữ kiện được phép xem khi làm bài.
+  const phases=A("Hai cách xếp allele trên một cặp NST",()=>split(["Dị hợp đều",pair("AB","ab")],["Dị hợp chéo",pair("Ab","aB")],"Đọc ngang theo NST, đọc dọc theo locus"));
+  const limits=A("Hai trường hợp cho bốn loại giao tử ngang nhau",()=>split(
+    ["Khác cặp NST",pos(-50,0,pair("A","a",66))+pos(50,0,pair("B","b",66))],
+    ["Cùng NST, f = 50%",pair("AB","ab",202)],"Cần thêm thông tin để biết vị trí vật lí"));
+  const cells=A("Hai nhánh giảm phân trong mô hình Hình 11.3",()=>
+    loop(2,i=>{
+      const y=8+i*75;
+      return R(8,y,504,68,w)+mark(74,y+27,i?"66% tế bào":"34% tế bào",i?b:g)+
+        T(74,y+51,i?"Không đổi":"Đổi một lần",k,14)+
+        loop(4,j=>{
+          const x=166+j*90,rec=!i&&j>1;
+          return C(x,y+24,20,rec?h:m)+mark(x,y+30,(i?["BV","BV","bv","bv"]:["BV","bv","Bv","bV"])[j],rec?r:g)+
+          T(x,y+60,i?"16,5%":"8,5%",k,15);
+        });
+    })+caption("Bv và bV chiếm 8,5% + 8,5% = 17%"));
+  const ratioPlot=(title,labels,nums,foot,spots=[])=>A(title,()=>scale(labels.map((name,i)=>[name,nums[i]/Math.max(...nums),nums[i],spots.includes(i)?r:g]),foot));
+  const trio=(title,tags,foot)=>A(title,()=>track(tags,foot));
+  const branch=(title,first,top,bottom,foot)=>A(title,()=>fork(first,[top,bottom],foot));
+  const fourAlleles=(title,txt,vals,foot)=>A(title,()=>both(txt,vals,foot));
+  const place=A("Thử đặt B trên một trong hai hàng",()=>split(["Cột thứ nhất",pair("A?","a?")],["Cột thứ hai",tag("B","b")],"Mỗi hàng là một NST tương đồng"));
+  const near=A("Hai vị trí M và K",()=>split(["Cặp NST",pair("MK","mk")],["Theo dõi M",tag("M đi cùng K?","M đi cùng k?")],"Đọc cả hai vị trí của một giao tử"));
+  const independent=A("Mỗi locus phân li, các tổ hợp có thể khác nhau",F.compare);
+  const germ=A("Theo dõi bốn chromatid",F.cross);
+  const peas=A("Mendel kiểm tra dự đoán bằng tỉ lệ quan sát",()=>window.BIO12_ART.route(["pea","Đậu Hà Lan"],["chart","Đếm đời con"],["balance","So tỉ lệ"]));
+  const sumA=A("Gộp các giao tử có cùng allele",()=>split(["Mang A",tag("AB  40%","Ab  10%")],["Mang a",tag("ab  40%","aB  10%")],"Mỗi bên đều chiếm 50%"));
+  const equal=A("Bốn loại giao tử trong lai phân tích",()=>loop(4,i=>{
+    const x=65+i*130;
+    return R(x-46,27,92,82,m)+mark(x,76,"25%",g,21)+mark(x,139,["AB","ab","Ab","aB"][i],k);
+  })+caption("Tổng bốn nhóm bằng 100%"));
+  const measured=A("Đối chiếu khoảng cách vật lí và di truyền",()=>map("A","B","C","1 Mb","1 Mb","AB ứng với 1 cM và BC ứng với 3 cM",.5));
+  const newComb=A("Hai allele cũ đi cùng nhau trong giao tử mới",()=>split(["Hai NST",pair("BV","bv")],["Tổ hợp mới",geneBar("Bv",p)],"B từ một NST, v từ NST kia"));
+  
+  const twoMK=branch("Khi M đi cùng K hoặc k","500 có M",["490 MK","98% có K"],["10 Mk","2% có k"],"Chỉ xét nhóm mang M");
+  Q(21,A("Hai dòng đậu ngọt thuần chủng",()=>parent("AB","AB","ab","ab","Cho F₁ tự thụ rồi quan sát F₂")),A("Liên kết có hoán vị cho hai tổ hợp mới",()=>fork("AB/ab",[["AB, ab","Nhiều hơn"],["Ab, aB","Ít hơn"]],"Cả bốn loại giao tử có thể tham gia thụ tinh")));
+  Q(22,near,A("Chỉ thị giúp dự đoán allele đi kèm",()=>fork("MK/mk",[["MK","Gốc"],["Mk","Tái tổ hợp"]],"M và K có thể bị tách bởi trao đổi chéo")));
+  Q(23,place,phases);
+  Q(24,branch("Hai nhánh tế bào","100 tế bào",["34","Đổi một lần"],["66","Không đổi"],"Xét giữa hai locus"),cells);
+  Q(25,A("Đối chiếu Bv với hai tổ hợp ở P",()=>parent("BV","BV","bv","bv","F₁ tạo giao tử Bv")),newComb);
+  Q(26,A("Ba khoảng cách trên bản đồ",()=>compare([()=>tag("P – Q","4 cM"),"Đoạn 1"],[()=>tag("Q – R","9 cM"),"Đoạn 2"],[()=>tag("P – R","13 cM"),"Đoạn 3"])),A("Q nằm giữa P và R",()=>map("P","Q","R","4 cM","9 cM","PR = 4 + 9 = 13 cM",4/13)));
+  Q(27,measured,A("Hai độ dài di truyền khác nhau",()=>map("A","B","C","1 cM","3 cM","Mỗi đoạn có cùng độ dài vật lí là 1 Mb",.25)));
+  Q(28,A("Quan sát tính trạng qua các thế hệ",()=>compare(["pea","Thế hệ P"],["pea","Thế hệ F₁"],["pea","Thế hệ F₂"])),peas);
+  Q(29,ratioPlot("Tỉ lệ giao tử (%)",["AB","ab","Ab","aB"],[40,40,10,10],"Lần lượt xét từng locus"),sumA);
+  Q(30,equal,limits);
+  const group=(n,front,...ans)=>add("b11-tf-"+String(n).padStart(2,"0"),front,...ans);
+  const types=["AB","ab","Ab","aB"],flyLabels=["Xám dài","Đen cụt","Xám cụt","Đen dài"];
+  const male=A("Hai loại giao tử của ruồi đực F₁",F.male);
+  const flyPct=ratioPlot("Phần trăm kì vọng ở ruồi cái F₁",flyLabels,[41.5,41.5,8.5,8.5],"Mỗi nhóm mới chiếm 8,5%",[2,3]);
+  const observed=A("Tổng hai nhóm tái tổ hợp trong mẫu",F.morgan);
+  const c400=trio("Tính số sản phẩm của hai nhánh",[["Có đổi","28 × 4","112"],["Không đổi","72 × 4","288"],["Tổng","400","Tinh trùng"]],"Mỗi tế bào cho bốn tinh trùng");
+  const c14=trio("Tìm tần số của cả hai nhóm mới",[["Có đổi","28 × 2","56 tái tổ hợp"],["Tổng","100 × 4","400"],["Tần số","56 / 400","14%"]],"28% tế bào trao đổi chéo đúng một lần");
+  const trans=ratioPlot("Giao tử của Ab/aB (%)",["Ab","aB","AB","ab"],[44,44,6,6],"Tái tổ hợp gồm AB và ab",[2,3]);
+  const mn=A("Bản đồ liên kết của M, N và P",()=>map("M","N","P","3 cM","7 cM","Trên DNA, MN và NP đều dài 2 Mb",.3));
+  const rel=A("Khoảng cách liên kết MP",()=>map("M","N","P","3 cM","7 cM","3 cM + 7 cM = 10 cM",.3));
+  const phys=A("Khoảng cách vật lí MP",()=>map("M","N","P","2 Mb","2 Mb","2 Mb + 2 Mb = 4 Mb",.5));
+  const twoHundred=ratioPlot("Cộng hai nhóm ít gặp",types,[400,400,100,100],"200 trên 1 000 là 20%",[2,3]);
+  group(3,ratioPlot("Số con của hai kiểu hình",flyLabels.slice(0,2),[247,253],"Phép lai phân tích ruồi đực F₁"),
+    A("Cơ thể lặn chỉ truyền bv",()=>split(["Mẹ",pair("bv","bv")],["Giao tử",geneBar("bv")],"Hai hàng giống nhau")),
+    ratioPlot("Cả hai nhóm đều mang tổ hợp gốc",["BV","bv"],[247,253],"Chênh lệch 6 con trong mẫu 500 con"),male,flyPct);
+  group(4,ratioPlot("Số con sau lai phân tích",flyLabels,[965,944,206,185],"Ruồi cái F₁ có kiểu gene BV/bv"),
+    A("Đen, cánh cụt là kiểu hình bố mẹ",()=>split(["Ruồi cái F₁",pair("BV","bv")],["Con bv/bv",fly(0,-2,.7,true,true)],"Giao tử bv giữ nguyên tổ hợp trên một NST")),observed,
+    trio("Chia số con tái tổ hợp cho tổng số con",[["Mới","206 + 185","391"],["Tất cả","2 300","Cá thể"],["Tần số","391 / 2 300","17%"]],"Cộng cả hai nhóm trước khi chia"),
+    A("Phân biệt dự đoán và số đếm",()=>split(["Kì vọng",tag("Xám cụt","8,5%")],["Quan sát",tag("206 / 2 300","≈ 8,96%")],"Tỉ lệ mẫu có thể lệch so với kì vọng")));
+  group(5,branch("Hai nhánh của 100 tế bào sinh tinh","100 tế bào",["28","Đổi một lần"],["72","Không đổi"],"Giảm phân bình thường"),c400,
+    A("Một lần trao đổi chéo",()=>sperms(["AB","ab","Ab","aB"],"Hai tổ hợp gốc và hai tổ hợp mới")),c14,
+    trio("Gộp số tinh trùng AB ở hai nhánh",[["Không đổi","72 × 2","144 AB"],["Có đổi","28 × 1","28 AB"],["Tổng","144 + 28","172 AB"]],"Đếm cùng một loại giao tử"));
+  group(6,A("Cây dị hợp lai phân tích",()=>parent("Ab","aB","ab","ab","Tần số hoán vị gene f = 12%")),phases,trans,
+    branch("Muốn được ab/ab, cả hai bên phải cho ab","ab/ab",["Cây F₁","6% ab"],["Cây lặn","100% ab"],"6% × 100% = 6%"),
+    A("Tỉ lệ AB thay đổi khi chuyển pha",()=>split(["Ab/aB",tag("AB tái tổ hợp","6%")],["AB/ab",tag("AB gốc","44%")],"Cùng f = 12%")));
+  group(7,mn,rel,phys,mn,A("Đọc theo chiều ngược",()=>map("P","N","M","7 cM","3 cM","N vẫn nằm giữa P và M",.7)));
+  group(8,ratioPlot("Theo dõi chỉ thị và gene mục tiêu",["MK","mk","Mk","mK"],[490,490,10,10],"Giao tử trong phép lai phân tích"),
+    twoMK,ratioPlot("Cả hai tổ hợp mới cần được cộng lại",["MK","mk","Mk","mK"],[490,490,10,10],"10 + 10 = 20 trên 1 000, tức 2%",[2,3]),twoMK,back("b11-mcq-22"));
+  group(9,A("Hai mẫu, mỗi mẫu 1 000 con",()=>split(["Mẫu I",tag("AB 250 · ab 250","Ab 250 · aB 250")],["Mẫu II",tag("AB 400 · ab 400","Ab 100 · aB 100")],"So sánh từng allele và từng tổ hợp")),sumA,limits,twoHundred,
+    A("Gộp từng locus ở mẫu II",()=>split(["Locus A",tag("A = 400 + 100","a = 400 + 100")],["Locus B",tag("B = 400 + 100","b = 400 + 100")],"Mỗi cặp allele phân li 1 ∶ 1")));
+  group(10,A("Cây dị hợp tự thụ phấn",()=>parent("AB","ab","AB","ab","Liên kết hoàn toàn, 400 cây con")),
+    A("Hai giao tử gốc",()=>sep("Giao tử","Có hai loại ngang nhau")),A("Hai ô dị hợp đối xứng qua đường chéo",()=>self()),
+    A("Một trong bốn ô là ab/ab",()=>self()),branch("Lai phân tích với ab/ab","AB/ab",["½ AB","AB/ab"],["½ ab","ab/ab"],"Hai nhóm theo tỉ lệ 1 ∶ 1"));
+  const eyeCounts=ratioPlot("Màu thân và màu mắt",["Xám đỏ","Đen tím","Xám tím","Đen đỏ"],[721,751,49,45],"Bốn nhóm của phép lai phân tích");
+  S(7,eyeCounts,trio("Tổng hai nhóm ít gặp trên toàn bộ mẫu",[["Tái tổ hợp","49 + 45","94"],["Tổng","1 566","Cá thể"],["Tần số","94 / 1 566","≈ 6%"]],"Làm tròn đến phần trăm nguyên"));
+  S(8,place,phases);
+  S(9,A("Tìm số con có kiểu gene Ab/ab",()=>parent("AB","ab","ab","ab","1 500 con, f = 8%")),branch("Mỗi loại tái tổ hợp chiếm 4%","120 con mới",["Ab","60 con"],["aB","60 con"],"Chỉ nhóm đầu tiên có kiểu gene cần tìm"));
+  S(10,branch("Xét 500 tế bào sinh tinh","500 tế bào",["80","Đổi một lần"],["Còn lại","Không đổi"],"Đếm sản phẩm mang tổ hợp mới"),
+    trio("Tính tỉ lệ tinh trùng tái tổ hợp",[["Tái tổ hợp","80 × 2","160"],["Tất cả","500 × 4","2 000"],["Tần số","160 / 2 000","8%"]],"Đơn vị cần nhập là phần trăm"));
+
+  window.BIO12_ART.more = {phase:phases,cells,tomato:A("Bốn ô của phép lai ở cà chua",F.tomato)};
+  teach("b11-s2",A("Bốn nhóm con sau lai phân tích ruồi cái",fliesXY),germ,flyPct,newComb);
+  teach("b11-s3",A("Khoảng cách bản đồ qua các mốc",F.map),measured,A("Định vị gene giữa hai chỉ thị",()=>map("M₁","G","M₂","2 cM","3 cM","G nằm giữa M₁ và M₂",.4)));
+  teach("b11-s4",peas,A("Trên một cặp NST, B và V có thể được truyền cùng nhau",F.male),independent);
 
   // Hình giải cho câu tự kiểm tra theo video.
   Object.assign(window.BIO12_ART.quick, {

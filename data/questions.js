@@ -4,7 +4,7 @@ window.BIO12_QUIZ = [
     "lesson": "b11",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Đối tượng Morgan sử dụng nghiên cứu để phát hiện các quy luật di truyền liên kết gene và hoán vị gene là",
+    "prompt": "Morgan đã nghiên cứu liên kết gene và hoán vị gene trên đối tượng nào?",
     "options": [
       "ruồi giấm.",
       "đậu Hà Lan.",
@@ -13,32 +13,48 @@ window.BIO12_QUIZ = [
     ],
     "answer": 0,
     "explanation": "T. H. Morgan chọn ruồi giấm (Drosophila melanogaster) làm đối tượng nghiên cứu vì vòng đời ngắn, đẻ nhiều con, dễ nuôi và có bộ NST ít (2n = 8) dễ quan sát.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215548"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215548",
+    "target": "b11-s1-parent",
+    "hint": "Nhớ lại hai đặc điểm màu thân và kích thước cánh được ghi trên sơ đồ lai.",
+    "reasons": [
+      "Morgan theo dõi các tính trạng dễ phân biệt của ruồi giấm.",
+      "Đậu Hà Lan gắn với các thí nghiệm của Mendel.",
+      "Bí ngô không phải đối tượng của phép lai màu thân và cánh.",
+      "Hoa loa kèn không phải đối tượng Morgan dùng trong hai phép lai này."
+    ]
   },
   {
     "id": "b11-mcq-02",
     "lesson": "b11",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Trường hợp nào sẽ dẫn tới sự di truyền liên kết?",
+    "prompt": "Trong mô hình của Morgan, yếu tố nào giải thích hai gene có xu hướng di truyền liên kết?",
     "options": [
-      "Các cặp gene quy định các cặp tính trạng nằm trên các cặp nhiễm sắc thể khác nhau.",
-      "Các cặp gene quy định các cặp tính trạng xét tới cùng nằm trên 1 cặp nhiễm sắc thể.",
-      "Các tính trạng khi phân li làm thành một nhóm tính trạng liên kết.",
-      "Tất cả các gene nằm trên cùng một nhiễm sắc thể phải luôn di truyền cùng nhau."
+      "Hai gene nằm trên hai cặp NST khác nhau.",
+      "Hai gene cùng nằm trên một NST.",
+      "Hai tính trạng luôn được biểu hiện đồng thời.",
+      "Mọi gene trên một NST luôn di truyền cùng nhau trong mọi phép lai."
     ],
     "answer": 1,
-    "explanation": "Khi các cặp gene quy định các cặp tính trạng cùng nằm trên 1 cặp nhiễm sắc thể tương đồng, chúng phân li và tổ hợp cùng nhau trong giảm phân và thụ tinh, dẫn tới di truyền liên kết (phương án D sai vì vẫn có thể xảy ra trao đổi chéo/hoán vị gene).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 1)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "explanation": "Khi NST phân li, các allele trên đó thường được truyền cùng nhau. Trao đổi chéo có thể tách hai vị trí.",
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 1)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-locus",
+    "hint": "Phân biệt vị trí vật chất của gene với sự biểu hiện kiểu hình.",
+    "reasons": [
+      "Hai cặp NST khác nhau thường phân li độc lập.",
+      "NST mang đồng thời hai gene, nên chúng có xu hướng cùng phân li.",
+      "Biểu hiện cùng lúc không chứng minh hai locus cùng NST.",
+      "Từ “luôn” bỏ qua khả năng tái tổ hợp."
+    ]
   },
   {
     "id": "b11-mcq-03",
     "lesson": "b11",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Phép lai nào đã giúp Morgan phát hiện ra quy luật liên kết gene?",
+    "prompt": "Xét riêng phép lai của ruồi đực F₁ với ruồi cái đồng hợp lặn cả hai gene. Phép lai nào giúp Morgan nhận biết các giao tử của F₁?",
     "options": [
       "Lai xa.",
       "Lai phân tích.",
@@ -47,15 +63,23 @@ window.BIO12_QUIZ = [
     ],
     "answer": 1,
     "explanation": "Morgan thực hiện phép lai phân tích ruồi giấm đực F<sub>1</sub> thân xám, cánh dài với ruồi cái thân đen, cánh cụt, thu được tỉ lệ 1 thân xám, cánh dài : 1 thân đen, cánh cụt thay vì 1:1:1:1 như quy luật Mendel.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215548"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215548",
+    "target": "b11-s1-test",
+    "hint": "Xem kiểu gene của cá thể lai với F₁ và số loại giao tử nó cho.",
+    "reasons": [
+      "Hai dòng cùng loài ruồi giấm.",
+      "Cá thể đồng hợp lặn giúp đọc giao tử của F₁.",
+      "Có đổi vai trò đực và cái khi so hai thí nghiệm, nhưng câu hỏi xét cách xác định giao tử của một F₁.",
+      "Morgan chọn cặp bố mẹ có kiểu gene xác định."
+    ]
   },
   {
     "id": "b11-mcq-04",
     "lesson": "b11",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Với 2 cặp gene không allele cùng nằm trên 1 cặp nhiễm sắc thể tương đồng, cách viết kiểu gene nào dưới đây là KHÔNG đúng?",
+    "prompt": "Hai gene có các cặp allele A/a và B/b cùng nằm trên một cặp NST tương đồng. Cách biểu diễn nào SAI?",
     "options": [
       "<span class=\"geno\"><span>Ab</span><span>ab</span></span>",
       "<span class=\"geno\"><span>Ab</span><span>Ab</span></span>",
@@ -64,15 +88,23 @@ window.BIO12_QUIZ = [
     ],
     "answer": 2,
     "explanation": "Hai allele của cùng một gene (A và a, hoặc B và b) nằm ở cùng locus trên 2 chiếc của cặp NST tương đồng nên phải đặt ở hai phía đối diện của gạch ngang. Cách viết Aa/bb đặt cả A và a trên cùng một NST là sai.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 3)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 3)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-locus",
+    "hint": "Mỗi hàng là một NST. Đọc dọc từng cột để kiểm tra hai allele có thuộc cùng locus không.",
+    "reasons": [
+      "Ab/ab cho A/a ở cột đầu và b/b ở cột sau.",
+      "Ab/Ab đồng hợp ở cả hai locus, mỗi hàng vẫn hợp lệ.",
+      "Aa nằm cùng một hàng, hai cột đều ghép allele khác gene.",
+      "Ab/aB là cách sắp xếp dị hợp chéo."
+    ]
   },
   {
     "id": "b11-mcq-05",
     "lesson": "b11",
     "type": "mcq",
     "level": "Nhận biết",
-    "prompt": "Một loài thực vật, xét 2 cặp gene A, a và B, b trên cùng 1 cặp NST. Theo lí thuyết, cách viết kiểu gene nào sau đây đúng?",
+    "prompt": "Hai gene có các cặp allele A/a và B/b cùng nằm trên một cặp NST. Cách ghi nào thể hiện rõ cả hai tổ hợp allele trên từng NST của cá thể dị hợp hai gene?",
     "options": [
       "AABb",
       "<span class=\"geno\"><span>AB</span><span>ab</span></span>",
@@ -80,9 +112,17 @@ window.BIO12_QUIZ = [
       "AaBb"
     ],
     "answer": 1,
-    "explanation": "Vì 2 cặp gene A, a và B, b cùng nằm trên 1 cặp NST tương đồng nên trên mỗi chiếc NST đều chứa 1 allele của gene A và 1 allele của gene B. Cách viết đúng là <span class=\"geno\"><span>AB</span><span>ab</span></span>.",
-    "sourceLabel": "Đề thi THPT QG 2021 · Mã đề 206 (VietJack Bài 11)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "explanation": "Đọc ngang từng NST, rồi đối chiếu hai locus theo chiều dọc. Kí hiệu có hai hàng thể hiện được pha liên kết.",
+    "sourceLabel": "Tham khảo · Đề thi tốt nghiệp THPT 2021 · Mã đề 206 (VietJack Bài 11)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-locus",
+    "hint": "Kiểm tra đồng thời mức dị hợp và cách bố trí allele trên từng chiếc NST.",
+    "reasons": [
+      "AABb đồng hợp AA.",
+      "AB/ab xác định được A cùng B, a cùng b.",
+      "AaBB đồng hợp BB.",
+      "AaBb cho biết các allele nhưng chưa phân biệt AB/ab và Ab/aB."
+    ]
   },
   {
     "id": "b11-mcq-06",
@@ -91,15 +131,23 @@ window.BIO12_QUIZ = [
     "level": "Thông hiểu",
     "prompt": "Nhận định nào sau đây về liên kết gene là KHÔNG đúng?",
     "options": [
-      "Liên kết gene đảm bảo sự di truyền ổn định của nhóm tính trạng.",
-      "Liên kết gene là hiện tượng di truyền phổ biến, vì số lượng NST ít mà số gene rất lớn.",
-      "Các gene càng nằm ở vị trí gần nhau trên một NST thì liên kết càng bền vững.",
-      "Di truyền liên kết gene không làm xuất hiện biến dị tổ hợp."
+      "Liên kết giúp duy trì một số tổ hợp tính trạng.",
+      "Một NST thường chứa nhiều gene nên liên kết gene phổ biến.",
+      "Hai gene càng gần nhau thường càng ít bị tách qua trao đổi chéo.",
+      "Liên kết hoàn toàn luôn khiến mọi con có kiểu hình giống hệt bố mẹ."
     ],
     "answer": 3,
-    "explanation": "Di truyền liên kết gene chỉ làm HẠN CHẾ sự xuất hiện biến dị tổ hợp chứ không triệt tiêu hoàn toàn. Ví dụ: <span class=\"geno\"><span>AB</span><span>ab</span></span> × <span class=\"geno\"><span>AB</span><span>ab</span></span> vẫn cho đời con <span class=\"geno\"><span>ab</span><span>ab</span></span> (mang kiểu hình lặn mới so với P).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 5)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "explanation": "Xét AB/ab × AB/ab liên kết hoàn toàn, A và B trội hoàn toàn. Hai bên đều có thể truyền ab. Con ab/ab có kiểu hình lặn dù không xuất hiện giao tử tái tổ hợp.",
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 5)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-self",
+    "hint": "Xét hai bố mẹ cùng mang allele lặn. Chú ý điểm khác nhau giữa giao tử mới và kiểu hình con khác bố mẹ.",
+    "reasons": [
+      "Đúng vì các allele liên kết thường được truyền cùng nhau.",
+      "Đúng vì số gene lớn hơn nhiều số NST.",
+      "Đúng trong điều kiện so sánh thông thường ở cùng vùng.",
+      "Sai vì hai giao tử gốc vẫn có thể kết hợp để tạo kiểu hình khác bố mẹ."
+    ]
   },
   {
     "id": "b11-mcq-07",
@@ -110,13 +158,21 @@ window.BIO12_QUIZ = [
     "options": [
       "Số nhóm gene liên kết ở mỗi loài tương ứng với số NST trong bộ NST lưỡng bội của loài đó.",
       "Liên kết hoàn toàn tạo điều kiện cho các gene quý có dịp tổ hợp lại với nhau.",
-      "Các gene trên cùng một NST phân li cùng nhau và làm thành nhóm gene liên kết.",
+      "Các gene trên cùng một NST tạo thành một nhóm liên kết và thường phân li cùng nhau.",
       "Liên kết gene hoàn toàn làm tăng biến dị tổ hợp."
     ],
     "answer": 2,
     "explanation": "Các gene cùng nằm trên một NST di truyền cùng nhau và tạo thành một nhóm gene liên kết. Số nhóm gene liên kết thường bằng số NST trong bộ đơn bội (n), không phải bộ lưỡng bội (2n).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 6)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 6)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-groups",
+    "hint": "Xác định hai chiếc NST tương đồng có mang cùng hệ locus hay không.",
+    "reasons": [
+      "Đề thông thường đếm theo n, không theo 2n.",
+      "Liên kết hoàn toàn giữ tổ hợp sẵn có, không ghép lại những allele đang nằm trên hai chiếc khác nhau.",
+      "Các gene được mang trên cùng NST nên có xu hướng đi cùng nhau.",
+      "Liên kết hoàn toàn hạn chế biến dị tổ hợp."
+    ]
   },
   {
     "id": "b11-mcq-08",
@@ -132,8 +188,16 @@ window.BIO12_QUIZ = [
     ],
     "answer": 2,
     "explanation": "Số nhóm gene liên kết ở loài sinh sản hữu tính thường bằng số NST trong bộ đơn bội n = 8 / 2 = 4 nhóm.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 7)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 7)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-groups",
+    "hint": "Ghép các NST tương đồng thành cặp trước khi đếm.",
+    "reasons": [
+      "Đây là kết quả chia đôi hai lần.",
+      "8 là số NST lưỡng bội.",
+      "8 NST tạo 4 cặp, tương ứng 4 nhóm theo quy ước thông thường.",
+      "6 chỉ đếm số NST thường ở tế bào lưỡng bội."
+    ]
   },
   {
     "id": "b11-mcq-09",
@@ -149,8 +213,16 @@ window.BIO12_QUIZ = [
     ],
     "answer": 2,
     "explanation": "Hoán vị gene xảy ra do sự tiếp hợp và trao đổi chéo các đoạn tương ứng giữa 2 chromatid không chị em (khác nguồn gốc) trong cặp NST kép tương đồng ở kì đầu giảm phân I.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 9)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 9)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-mechanism",
+    "hint": "Tìm thời điểm hai NST tương đồng tiếp hợp rồi xét hai chromatid tham gia.",
+    "reasons": [
+      "Kì giữa nguyên phân không có sự tiếp hợp điển hình này.",
+      "Phân li độc lập có thể tạo biến dị nhưng không trao đổi đoạn.",
+      "Đúng cặp NST, đúng chromatid khác nguồn gốc và đúng kì đầu I.",
+      "Thụ tinh ghép các giao tử đã hình thành."
+    ]
   },
   {
     "id": "b11-mcq-10",
@@ -160,31 +232,47 @@ window.BIO12_QUIZ = [
     "prompt": "Phát biểu nào sau đây là đúng về bản đồ di truyền?",
     "options": [
       "Khoảng cách giữa các gene được tính bằng khoảng cách từ gene đó đến tâm động.",
-      "Bản đồ di truyền là sơ đồ phân bố các gene trên nhiễm sắc thể của một loài.",
+      "Bản đồ cho biết trật tự các gene và khoảng cách tương đối giữa chúng trên NST.",
       "Bản đồ di truyền cho ta biết tương quan trội, lặn của các gene.",
       "Bản đồ di truyền chỉ cho biết trình tự sắp xếp các nucleotide trong phân tử DNA."
     ],
     "answer": 1,
     "explanation": "Bản đồ di truyền (bản đồ liên kết) là sơ đồ biểu diễn trật tự sắp xếp và khoảng cách tương đối giữa các gene trên nhiễm sắc thể, tính bằng đơn vị cM (với khoảng ngắn, 1% tái tổ hợp tương ứng xấp xỉ 1 cM).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551",
+    "target": "b11-s3-map",
+    "hint": "Phân biệt vị trí locus, trình tự DNA và cách biểu hiện tính trạng.",
+    "reasons": [
+      "Khoảng cách giữa hai gene được xét giữa chính hai mốc đó.",
+      "Bản đồ cho biết thứ tự và khoảng cách giữa các locus.",
+      "Trội lặn mô tả quan hệ giữa các allele.",
+      "Trình tự nucleotide là dữ liệu khác với trật tự các locus."
+    ]
   },
   {
     "id": "b11-mcq-11",
     "lesson": "b11",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Tần số hoán vị gene được tính bằng tỉ lệ phần trăm các",
+    "prompt": "Khi xét hai gene ở một cơ thể dị hợp, tần số hoán vị gene được tính bằng tỉ lệ phần trăm nào?",
     "options": [
-      "cá thể trong quần thể có kiểu gene đồng hợp về allele đó tại một thời điểm xác định.",
-      "cá thể trong quần thể có kiểu hình do allele đó quy định tại một thời điểm xác định.",
-      "cá thể mang allele đó trong quần thể tại một thời điểm xác định.",
-      "giao tử tái tổ hợp (giao tử mang gene hoán vị) và không vượt quá 50%."
+      "Số cá thể đồng hợp trong quần thể.",
+      "Số cá thể biểu hiện tính trạng trội.",
+      "Số tế bào có trao đổi chéo trong mọi trường hợp.",
+      "Tổng số giao tử tái tổ hợp trong toàn bộ giao tử."
     ],
     "answer": 3,
     "explanation": "Tần số hoán vị gene là tổng tỉ lệ các giao tử tái tổ hợp. Xét nhiều tế bào trong mô hình giảm phân thông thường, tần số này nằm trong khoảng 0–50%. Khi hai locus xa nhau, nhiều lần trao đổi chéo có thể khôi phục tổ hợp ban đầu.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551",
+    "target": "b11-s2-rate",
+    "hint": "Xác định đối tượng ở mẫu số trước khi chọn tử số.",
+    "reasons": [
+      "Đây là tần số kiểu gene.",
+      "Đây là tần số kiểu hình.",
+      "Một lần trao đổi giữa hai locus chỉ làm hai trong bốn chromatid tái tổ hợp.",
+      "Cộng cả hai nhóm tái tổ hợp rồi chia cho toàn bộ giao tử."
+    ]
   },
   {
     "id": "b11-mcq-12",
@@ -200,8 +288,16 @@ window.BIO12_QUIZ = [
     ],
     "answer": 3,
     "explanation": "Ở kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span>, AB và ab là giao tử liên kết; Ab và aB là giao tử hoán vị. Nếu không xảy ra hoán vị gene thì chỉ tạo 2 loại giao tử liên kết là AB và ab, không có aB.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551",
+    "target": "b11-s2-phase",
+    "hint": "Đọc hai hàng AB/ab trước, sau đó xác định aB thuộc nhóm nào.",
+    "reasons": [
+      "f = 14% thì aB chiếm 7%.",
+      "f = 50% thì aB chiếm 25%.",
+      "f = 17% thì aB chiếm 8,5%.",
+      "f = 0% chỉ còn AB và ab."
+    ]
   },
   {
     "id": "b11-mcq-13",
@@ -217,15 +313,23 @@ window.BIO12_QUIZ = [
     ],
     "answer": 3,
     "explanation": "Cần phân biệt 1 tế bào với 1 cơ thể: một tế bào sinh tinh giảm phân có hoán vị tạo ra 4 tinh trùng gồm 4 loại (AB, ab, Ab, aB) với tỉ lệ bằng nhau 1 : 1 : 1 : 1.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 50)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 50)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-cells",
+    "hint": "Đề xét một tế bào hay cả cơ thể? Đánh dấu những chromatid đã đổi đoạn.",
+    "reasons": [
+      "Một lần trao đổi đã được xác định, không dùng f của cả cơ thể.",
+      "Có bốn sản phẩm, mỗi loại có đúng một.",
+      "Hai loại bằng nhau ứng với trường hợp không trao đổi giữa hai locus.",
+      "Hai gốc và hai tái tổ hợp, mỗi loại một tinh trùng."
+    ]
   },
   {
     "id": "b11-mcq-14",
     "lesson": "b11",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Kiểu gene AaBB<span class=\"geno\"><span>DE</span><span>de</span></span> khi giảm phân cho được bao nhiêu loại giao tử nếu các gene liên kết hoàn toàn?",
+    "prompt": "Kiểu gene AaBB<span class=\"geno\"><span>DE</span><span>de</span></span> khi giảm phân cho được bao nhiêu loại giao tử nếu chỉ D và E liên kết hoàn toàn, ba cặp NST phân li độc lập?",
     "options": [
       "2",
       "4",
@@ -234,15 +338,24 @@ window.BIO12_QUIZ = [
     ],
     "answer": 1,
     "explanation": "Cặp Aa cho 2 loại giao tử (A, a); cặp BB cho 1 loại (B); cặp <span class=\"geno\"><span>DE</span><span>de</span></span> liên kết hoàn toàn cho 2 loại (DE, de). Tổng số loại giao tử = 2 × 1 × 2 = 4 loại.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 15)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 15)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-prob",
+    "hint": "Tách các cặp NST và đếm số khả năng từ mỗi cặp.",
+    "extension": true,
+    "reasons": [
+      "Đã bỏ sót một nhóm dị hợp.",
+      "Aa có hai cách, BB có một, DE/de có hai. Tích bằng bốn.",
+      "Đã tính thừa một hệ số 2 ở BB hoặc DE/de.",
+      "Đếm mọi locus như dị hợp và phân li độc lập sẽ thừa loại."
+    ]
   },
   {
     "id": "b11-mcq-15",
     "lesson": "b11",
     "type": "mcq",
     "level": "Thông hiểu",
-    "prompt": "Ở một loài thực vật, gene A quy định thân cao, a quy định thân thấp; gene B quy định quả tròn, b quy định quả dài; hai cặp gene cùng nằm trên 1 cặp NST và liên kết hoàn toàn. Lai phân tích cá thể có kiểu gene <span class=\"geno\"><span>Ab</span><span>aB</span></span> thu được tỉ lệ kiểu hình ở đời con là",
+    "prompt": "Ở một loài thực vật, allele A quy định thân cao trội hoàn toàn so với a quy định thân thấp. B quy định quả tròn trội hoàn toàn so với b quy định quả dài. Hai gene cùng nằm trên 1 cặp NST và liên kết hoàn toàn. Lai phân tích cá thể có kiểu gene <span class=\"geno\"><span>Ab</span><span>aB</span></span> thu được tỉ lệ kiểu hình ở đời con là",
     "options": [
       "1 thân cao, quả tròn : 1 thân thấp, quả dài.",
       "1 thân cao, quả dài : 1 thân thấp, quả tròn.",
@@ -251,8 +364,16 @@ window.BIO12_QUIZ = [
     ],
     "answer": 1,
     "explanation": "Phép lai <span class=\"geno\"><span>Ab</span><span>aB</span></span> × <span class=\"geno\"><span>ab</span><span>ab</span></span> (liên kết hoàn toàn) cho 2 loại giao tử Ab và aB tỉ lệ 1 : 1, tạo đời con 1 <span class=\"geno\"><span>Ab</span><span>ab</span></span> (thân cao, quả dài) : 1 <span class=\"geno\"><span>aB</span><span>ab</span></span> (thân thấp, quả tròn).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 25)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 25)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-locus",
+    "hint": "Giữ nguyên pha đã cho, ghép từng giao tử với giao tử của cây lặn.",
+    "reasons": [
+      "Đây là kết quả của pha AB/ab.",
+      "Ab tạo cao dài, aB tạo thấp tròn khi ghép với ab.",
+      "Cây lặn chỉ cho ab, không thể có nhóm cao tròn từ hai giao tử gốc đã cho.",
+      "Bốn nhóm cần có thêm giao tử ngoài Ab và aB."
+    ]
   },
   {
     "id": "b11-mcq-16",
@@ -268,8 +389,16 @@ window.BIO12_QUIZ = [
     ],
     "answer": 2,
     "explanation": "P thuần chủng râu ngắn, mắt đỏ hạt dẻ × râu dài, mắt đỏ cho F<sub>1</sub> có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span>. Ở ruồi giấm, hoán vị gene chỉ xảy ra ở giới cái, KHÔNG xảy ra ở giới đực. Do đó ruồi đực <span class=\"geno\"><span>AB</span><span>ab</span></span> chỉ tạo 50% AB và 50% ab → đời con râu dài, mắt đỏ (<span class=\"geno\"><span>ab</span><span>ab</span></span>) chiếm 50%.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215551",
+    "target": "b11-s3-estimate",
+    "hint": "Đọc giới tính của F₁ trước khi quyết định có dùng khoảng cách bản đồ không.",
+    "reasons": [
+      "41,75% giả định f = 16,5% ở ruồi đực.",
+      "8,25% vừa dùng f sai giới vừa xếp ab vào nhóm tái tổ hợp.",
+      "Ruồi đực F₁ truyền ab với xác suất ½.",
+      "25% tương ứng bốn loại giao tử ngang nhau."
+    ]
   },
   {
     "id": "b11-mcq-17",
@@ -285,8 +414,17 @@ window.BIO12_QUIZ = [
     ],
     "answer": 0,
     "explanation": "Cặp Aa cho 0,5 A : 0,5 a. Cặp <span class=\"geno\"><span>Bd</span><span>bD</span></span> có f = 25% nên giao tử hoán vị BD = bd = 25% / 2 = 12,5% = 0,125. Tổ hợp lại, mỗi loại giao tử hoán vị (ABD, Abd, aBD, abd) chiếm 0,5 × 0,125 = 0,0625 = 6,25%.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 54)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 54)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-prob",
+    "hint": "Xác định các tổ hợp mới của nhóm B, D trước khi ghép với A hoặc a.",
+    "extension": true,
+    "reasons": [
+      "BD và bd mỗi loại 12,5%. Ghép với A hoặc a còn 6,25% mỗi loại.",
+      "bD và Bd là tổ hợp gốc của nhóm liên kết.",
+      "12,5% chưa tính xác suất nhận A hoặc a.",
+      "Danh sách chứa Bd và chưa chia tiếp cho cặp Aa."
+    ]
   },
   {
     "id": "b11-mcq-18",
@@ -302,15 +440,24 @@ window.BIO12_QUIZ = [
     ],
     "answer": 1,
     "explanation": "Khoảng cách cộng dồn 100 cM không phải là tỉ lệ tái tổ hợp 100%. Dùng giá trị 50% đã cho trong giả thiết. Khi f = 50%, cơ thể <span class=\"geno\"><span>Lm</span><span>lM</span></span> cho 4 loại giao tử bằng nhau (25% LM : 25% lm : 25% Lm : 25% lM). Lai với <span class=\"geno\"><span>lm</span><span>lm</span></span> (100% lm) cho kiểu gene <span class=\"geno\"><span>Lm</span><span>lm</span></span> chiếm 25%.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 59)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 59)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s3-long",
+    "hint": "Phân biệt dữ kiện tính bằng cM và giá trị f mà đề đã cho trực tiếp.",
+    "extension": true,
+    "reasons": [
+      "10% không phù hợp với f = 50%.",
+      "Lm là một trong bốn loại đồng xác suất, bên kia chỉ cho lm.",
+      "50% là tổng của hai loại gốc hoặc hai loại tái tổ hợp.",
+      "75% gộp ba loại giao tử trong khi đề chỉ hỏi Lm."
+    ]
   },
   {
     "id": "b11-mcq-19",
     "lesson": "b11",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Lai hai cá thể đều dị hợp về 2 cặp gene (Aa và Bb) nằm trên cùng một cặp NST thường. Trong tổng số cá thể thu được ở đời con, số cá thể đồng hợp lặn về cả 2 cặp gene chiếm tỉ lệ 4%. Kết luận nào sau đây về phép lai trên là KHÔNG đúng?",
+    "prompt": "Lai hai cá thể đều dị hợp về 2 cặp gene (Aa và Bb) nằm trên cùng một cặp NST thường. Trong tổng số cá thể thu được ở đời con, số cá thể đồng hợp lặn về cả 2 cặp gene chiếm tỉ lệ 4%. Coi thụ tinh ngẫu nhiên và các con sống như nhau. Trường hợp nào KHÔNG thể cho kết quả này?",
     "options": [
       "Hoán vị gene đã xảy ra ở cả bố và mẹ với tần số 40%.",
       "Hoán vị gene chỉ xảy ra ở bố hoặc mẹ với tần số 16%.",
@@ -319,15 +466,24 @@ window.BIO12_QUIZ = [
     ],
     "answer": 2,
     "explanation": "Tỉ lệ <span class=\"geno\"><span>ab</span><span>ab</span></span> = 0,04 có thể tách thành: (1) 0,2 × 0,2 → hai bên dị hợp chéo (<span class=\"geno\"><span>Ab</span><span>aB</span></span>), f = 40%; (2) 0,4 × 0,1 → <span class=\"geno\"><span>AB</span><span>ab</span></span> × <span class=\"geno\"><span>Ab</span><span>aB</span></span>, f = 20% cả hai bên; (3) 0,5 × 0,08 → hoán vị 1 bên với f = 16%. Không có trường hợp cả hai bên đều hoán vị với f = 16% (sẽ cho 0,08 × 0,08 = 0,64%, 0,08 × 0,42 = 3,36% hoặc 0,42 × 0,42 = 17,64%).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 47)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 47)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-prob",
+    "hint": "Tách 0,04 thành tích hai xác suất cho giao tử ab. Xét cả hai pha ở từng giới.",
+    "extension": true,
+    "reasons": [
+      "Hai bên Ab/aB, f = 40% cho 0,2 × 0,2 = 0,04.",
+      "AB/ab không hoán vị và Ab/aB có f = 16% cho 0,5 × 0,08.",
+      "Nếu cả hai đều có f = 16%, không tích nào của 0,08 và 0,42 bằng 0,04.",
+      "Hai pha khác nhau với f = 20% cho 0,4 × 0,1."
+    ]
   },
   {
     "id": "b11-mcq-20",
     "lesson": "b11",
     "type": "mcq",
     "level": "Vận dụng",
-    "prompt": "Một loài động vật, mỗi gene quy định 1 tính trạng, allele trội là trội hoàn toàn. Xét phép lai P: ♀ <span class=\"geno\"><span>AB</span><span>ab</span></span>Dd × ♂ <span class=\"geno\"><span>aB</span><span>ab</span></span>Dd, thu được F<sub>1</sub> có kiểu hình A-B-dd chiếm tỉ lệ 11,25%. Dùng quy ước gần đúng 1% hoán vị ứng với 1 cM. Khoảng cách giữa gene A và gene B là",
+    "prompt": "Một loài động vật, mỗi gene quy định 1 tính trạng, allele trội là trội hoàn toàn. Xét phép lai P: ♀ <span class=\"geno\"><span>AB</span><span>ab</span></span>Dd × ♂ <span class=\"geno\"><span>aB</span><span>ab</span></span>Dd, thu được F<sub>1</sub> có kiểu hình A-B-dd chiếm tỉ lệ 11,25%. Gene D nằm trên cặp NST khác, thụ tinh ngẫu nhiên, các kiểu gene sống như nhau. Dùng quy ước gần đúng 1% hoán vị ứng với 1 cM. Khoảng cách giữa gene A và gene B là",
     "options": [
       "40 cM",
       "20 cM",
@@ -336,8 +492,257 @@ window.BIO12_QUIZ = [
     ],
     "answer": 1,
     "explanation": "Cặp Dd × Dd cho dd = 0,25. Suy ra A-B- = 11,25% / 0,25 = 0,45. Con đực <span class=\"geno\"><span>aB</span><span>ab</span></span> cho 0,5 aB : 0,5 ab. Do đó A-B- = [AB + Ab]<sub>cái</sub> × 0,5(aB) + [AB]<sub>cái</sub> × 0,5(ab). Vì [AB + Ab]<sub>cái</sub> = 0,5 nên 0,5×0,5 + [AB]<sub>cái</sub>×0,5 = 0,45 → [AB]<sub>cái</sub> = 0,4 = (1 - f)/2 → f = 0,2 = 20%, tức khoảng cách giữa A và B là 20 cM.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 82)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 82)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-prob",
+    "hint": "Tách xác suất dd rồi xét riêng hai trường hợp bố cho aB hoặc ab. Chú ý bố đồng hợp aa.",
+    "extension": true,
+    "reasons": [
+      "f = 40% cho AB = 30%, suy ra A–B–dd = 10%.",
+      "f = 20% cho AB = 40%, suy ra A–B–dd = 11,25%.",
+      "f = 30% cho AB = 35%, suy ra A–B–dd = 10,625%.",
+      "f = 18% cho AB = 41%, suy ra A–B–dd = 11,375%."
+    ]
+  },
+  {
+    "id": "b11-mcq-21",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Lai hai dòng đậu ngọt thuần chủng AABB và aabb rồi cho F₁ tự thụ. F₂ lệch rõ khỏi 9 ∶ 3 ∶ 3 ∶ 1, thừa cả hai kiểu hình bố mẹ và vẫn có hai kiểu hình mới. Giả sử trội hoàn toàn, mỗi gene quy định một tính trạng và sức sống ngang nhau. Mô hình nào phù hợp nhất?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 54, 58",
+    "target": "b11-s4-ratios",
+    "hint": "So số nhóm quan sát được và độ lớn của chúng với dự đoán của từng mô hình.",
+    "options": [
+      "Hai gene luôn di truyền cùng nhau, không bị tách.",
+      "Hai gene nằm trên hai cặp NST phân li độc lập.",
+      "Hai gene liên kết, có tái tổ hợp ở một phần giao tử.",
+      "Chỉ một allele được truyền cho toàn bộ F₂."
+    ],
+    "answer": 2,
+    "explanation": "Tổ hợp giống bố mẹ thường được giữ lại, còn sự tái tổ hợp góp phần tạo hai nhóm ít gặp.",
+    "reasons": [
+      "Liên kết hoàn toàn ở pha cùng chiều của hai dòng thuần đối lập không giải thích cả bốn nhóm.",
+      "Độc lập dự kiến tỉ lệ 9 ∶ 3 ∶ 3 ∶ 1, trái với sự dư thừa cả hai tổ hợp bố mẹ trong tình huống này.",
+      "Liên kết làm hai tổ hợp gốc phổ biến, hoán vị làm xuất hiện thêm hai tổ hợp.",
+      "Mô hình này bỏ qua sự phân li của các cặp allele."
+    ]
+  },
+  {
+    "id": "b11-mcq-22",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Chỉ thị M nằm gần gene K quy định một tính trạng mong muốn trên cùng NST. Khi dùng M để chọn cây con, nhận xét nào hợp lí?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 55",
+    "target": "b11-s1-marker",
+    "hint": "Xét điều gì có thể làm M và K tách nhau trong giảm phân.",
+    "options": [
+      "M giúp dự đoán allele đi kèm khi đã biết pha liên kết.",
+      "M luôn quyết định trực tiếp tính trạng của K.",
+      "M càng xa K thì dự đoán càng chắc chắn.",
+      "Cây mang M chắc chắn truyền K cho mọi con."
+    ],
+    "answer": 0,
+    "explanation": "Chỉ thị gần gene mục tiêu thường đi cùng allele đã biết. Tái tổ hợp giữa hai vị trí vẫn có thể xảy ra.",
+    "reasons": [
+      "Có thể tận dụng sự đồng di truyền khi biết allele nào đi cùng M.",
+      "Chỉ thị là dấu hiệu theo dõi, không nhất thiết chi phối tính trạng.",
+      "Khoảng cách lớn thường làm tăng khả năng tách hai vị trí.",
+      "Cây dị hợp còn phân li khi tạo giao tử."
+    ]
+  },
+  {
+    "id": "b11-mcq-23",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Với hai locus A/a và B/b trên cùng cặp NST, hai sơ đồ nào biểu diễn đủ hai cách sắp xếp của cá thể dị hợp cả hai gene?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 59",
+    "target": "b11-s1-locus",
+    "hint": "Thử đảo cả hai hàng của một sơ đồ. Kiểu gene có thực sự thay đổi không?",
+    "options": [
+      "AB/ab và ab/AB.",
+      "AB/Ab và aB/ab.",
+      "Aa/Bb và Bb/Aa.",
+      "AB/ab và Ab/aB."
+    ],
+    "answer": 3,
+    "explanation": "Giữ A ở hàng trên, thử đặt B cùng hàng hoặc khác hàng với A. Chỉ có hai pha khác nhau.",
+    "reasons": [
+      "Đổi thứ tự hai NST vẫn cùng một pha.",
+      "Mỗi kiểu đồng hợp ở locus A.",
+      "Hai allele một locus bị đặt cùng hàng.",
+      "Một sơ đồ đặt A cùng B và sơ đồ kia đặt A cùng b."
+    ]
+  },
+  {
+    "id": "b11-mcq-24",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Theo mô hình Hình 11.3, 34% tế bào có đúng một trao đổi chéo giữa hai locus đang xét, còn lại không trao đổi. Nếu các sản phẩm giảm phân có cơ hội truyền như nhau, f bằng bao nhiêu?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 57",
+    "target": "b11-s2-cells",
+    "hint": "Hãy vẽ bốn chromatid của một tế bào thuộc nhánh có trao đổi trước khi ghép hai nhánh.",
+    "options": [
+      "8,5%.",
+      "17%.",
+      "34%.",
+      "66%."
+    ],
+    "answer": 1,
+    "explanation": "Trong nhánh có trao đổi, hai trong bốn chromatid là tái tổ hợp. Do đó f = 34% × 2/4 = 17%.",
+    "reasons": [
+      "8,5% là một loại tái tổ hợp.",
+      "17% là tổng của cả hai loại.",
+      "34% đếm tế bào có trao đổi.",
+      "66% đếm tế bào không trao đổi."
+    ]
+  },
+  {
+    "id": "b11-mcq-25",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Hai dòng thuần BV/BV và bv/bv cho F₁. Khi ruồi cái F₁ tạo giao tử Bv, điều gì đã xảy ra?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 57",
+    "target": "b11-s2-effect",
+    "hint": "Đối chiếu từng chữ trong giao tử với hai dòng thuần ban đầu.",
+    "options": [
+      "Một allele hoàn toàn mới xuất hiện.",
+      "Hai locus bắt buộc chuyển sang NST khác loại.",
+      "Các allele sẵn có tạo thành một tổ hợp mới.",
+      "Số lượng NST của giao tử tăng."
+    ],
+    "answer": 2,
+    "explanation": "B có ở dòng xám dài, v ở dòng đen cụt. Tái tổ hợp đặt B và v trên cùng một chromatid.",
+    "reasons": [
+      "Cả B và v đã có ở P.",
+      "Trao đổi diễn ra giữa hai NST tương đồng.",
+      "Tổ hợp mới góp phần làm tăng biến dị di truyền.",
+      "Trao đổi đoạn tương ứng không làm tăng số NST."
+    ]
+  },
+  {
+    "id": "b11-mcq-26",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Trên một bản đồ liên kết, ba khoảng cách PQ, QR và PR lần lượt là 4 cM, 9 cM và 13 cM. Locus nào ở giữa?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s3-map",
+    "hint": "Tìm đoạn dài nhất. Hai đoạn còn lại có chung đầu mút nào?",
+    "options": [
+      "Q.",
+      "P.",
+      "R.",
+      "Không có cách xếp nào."
+    ],
+    "answer": 0,
+    "explanation": "PQ + QR = PR. Đi từ P đến R qua Q vừa đủ 13 cM.",
+    "reasons": [
+      "Q chung cho hai đoạn ngắn.",
+      "Nếu P ở giữa thì QR phải dài nhất.",
+      "Nếu R ở giữa thì PQ phải dài nhất.",
+      "Đảo chiều vẫn được cùng một thứ tự tương đối."
+    ]
+  },
+  {
+    "id": "b11-mcq-27",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Trên cùng NST, hai đoạn liên tiếp cùng dài 1 Mb nhưng khoảng cách liên kết lần lượt là 1 cM và 3 cM. Kết luận nào hợp lí?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s3-units",
+    "hint": "Nhớ lại mỗi đơn vị đo đại lượng nào, rồi so sánh hai đoạn.",
+    "options": [
+      "Đoạn thứ hai luôn chứa số gene gấp ba.",
+      "Hai đoạn bắt buộc có số cM bằng nhau.",
+      "Khoảng cách vật lí của đoạn thứ hai gấp ba.",
+      "Tần suất tái tổ hợp giữa hai đầu có thể khác nhau."
+    ],
+    "answer": 3,
+    "explanation": "Hai đoạn dài bằng nhau theo số cặp nucleotide nhưng tần suất trao đổi chéo theo vùng có thể khác.",
+    "reasons": [
+      "cM không đếm số gene.",
+      "Không có hệ số chung để đổi Mb sang cM.",
+      "Cả hai đoạn đều 1 Mb.",
+      "Bản đồ liên kết phản ánh mức tái tổ hợp, nên số cM có thể khác."
+    ]
+  },
+  {
+    "id": "b11-mcq-28",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Đặc điểm nào thể hiện cách Mendel xây dựng và kiểm tra giả thuyết di truyền?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s4-mendel",
+    "hint": "Phân biệt dữ liệu có thể thu được bằng đếm đời con với dữ liệu cần quan sát NST.",
+    "options": [
+      "Đếm trực tiếp số lần trao đổi chéo trên NST.",
+      "Dùng xác suất và thống kê để so sánh dự đoán với đời con.",
+      "Đo chiều dài DNA theo bp.",
+      "Lập bản đồ liên kết của ruồi giấm."
+    ],
+    "answer": 1,
+    "explanation": "Mendel theo dõi các tính trạng qua nhiều thế hệ, từ số liệu kiểm tra giả thuyết về các nhân tố di truyền.",
+    "reasons": [
+      "Đây là cơ chế tế bào học được nghiên cứu về sau.",
+      "Mendel dùng cách tiếp cận định lượng trên đậu Hà Lan.",
+      "Mendel chưa khảo sát trình tự hay chiều dài DNA.",
+      "Đối tượng và phương pháp này thuộc các nghiên cứu liên kết gene."
+    ]
+  },
+  {
+    "id": "b11-mcq-29",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Trong phép lai phân tích AB/ab, các giao tử AB, ab, Ab, aB lần lượt chiếm 40%, 40%, 10%, 10%. Kết quả nào cho thấy từng cặp allele vẫn phân li bình thường?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s4-morgan",
+    "hint": "Gộp mọi giao tử có A, rồi làm riêng cho a, B và b.",
+    "options": [
+      "A chiếm 50% và B cũng chiếm 50%.",
+      "AB và ab đều chiếm 25%.",
+      "Mỗi loại giao tử chiếm 50%.",
+      "Chỉ giao tử AB chứa A."
+    ],
+    "answer": 0,
+    "explanation": "A xuất hiện trong AB và Ab. B xuất hiện trong AB và aB. Mỗi allele chiếm ½ dù bốn tổ hợp không bằng nhau.",
+    "reasons": [
+      "40% + 10% = 50% ở cả hai locus.",
+      "Hai nhóm này thực tế mỗi nhóm 40%.",
+      "Bốn loại như vậy sẽ vượt 100%.",
+      "Ab cũng mang A."
+    ]
+  },
+  {
+    "id": "b11-mcq-30",
+    "lesson": "b11",
+    "type": "mcq",
+    "level": "Thông hiểu",
+    "prompt": "Lai phân tích một cơ thể dị hợp hai gene cho bốn nhóm con bằng nhau trong mô hình lí thuyết. Chỉ từ kết quả này, có thể kết luận gì?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 56–58",
+    "target": "b11-s4-proof",
+    "hint": "Liệt kê các mô hình có thể tạo ra bốn giao tử bằng nhau.",
+    "options": [
+      "Hai gene chắc chắn cùng một NST và sát nhau.",
+      "Hai gene chắc chắn nằm trên các NST khác nhau.",
+      "Chưa phân biệt được phân li độc lập với hai gene rất xa nhau có f = 50%.",
+      "Chắc chắn không có tái tổ hợp."
+    ],
+    "answer": 2,
+    "explanation": "Khi mỗi loại giao tử chiếm 25%, một phép lai hai điểm không đủ để xác định vị trí vật lí của hai gene.",
+    "reasons": [
+      "Hai vị trí sát nhau thường cho ít tái tổ hợp.",
+      "Đây chỉ là một khả năng.",
+      "Cả hai mô hình đều cho tỉ lệ 1 ∶ 1 ∶ 1 ∶ 1.",
+      "Nếu liên kết hoàn toàn thì chỉ có hai giao tử gốc."
+    ]
   },
   {
     "id": "b11-tf-01",
@@ -348,66 +753,399 @@ window.BIO12_QUIZ = [
     "statements": [
       {
         "label": "a",
+        "target": "b11-s1-self",
         "text": "Ở F<sub>1</sub> chỉ có 1 loại kiểu gene.",
         "answer": true,
         "explain": "Cây B chỉ cho giao tử ab. Muốn mỗi phép lai với C đều cho ba kiểu gene theo tỉ lệ 1 : 2 : 1, từng cây F<sub>1</sub> phải tạo hai loại giao tử giống cây C. Vì đều nhận ab từ B nên các cây F<sub>1</sub> đều có kiểu gene AB/ab."
       },
       {
         "label": "b",
+        "target": "b11-s1-self",
         "text": "Cây F<sub>1</sub> có kiểu gene dị hợp tử.",
         "answer": true,
         "explain": "Phép lai F<sub>1</sub> × cây C dị hợp cho tỉ lệ kiểu gene 1 : 2 : 1 chỉ xảy ra khi cả 2 cây đều cho 2 loại giao tử giống nhau, tức F<sub>1</sub> dị hợp 2 cặp gene <span class=\"geno\"><span>AB</span><span>ab</span></span>."
       },
       {
         "label": "c",
+        "target": "b11-s1-test",
         "text": "Cho cây F<sub>1</sub> lai với cây có kiểu hình thân thấp, hoa trắng thu được tỉ lệ kiểu gene bằng tỉ lệ kiểu hình.",
         "answer": true,
         "explain": "<span class=\"geno\"><span>AB</span><span>ab</span></span> × <span class=\"geno\"><span>ab</span><span>ab</span></span> cho 1 <span class=\"geno\"><span>AB</span><span>ab</span></span> (cao, đỏ) : 1 <span class=\"geno\"><span>ab</span><span>ab</span></span> (thấp, trắng), tỉ lệ kiểu gene 1 : 1 bằng tỉ lệ kiểu hình 1 : 1."
       },
       {
         "label": "d",
+        "target": "b11-s2-prob",
         "text": "Cho các cây ở F<sub>2</sub> giao phối ngẫu nhiên với quần thể gồm 3/4 <span class=\"geno\"><span>AB</span><span>ab</span></span> : 1/4 <span class=\"geno\"><span>ab</span><span>ab</span></span> thu được tỉ lệ kiểu gene đồng hợp tử trội là 3/8.",
         "answer": false,
         "explain": "F<sub>2</sub> (1 <span class=\"geno\"><span>AB</span><span>AB</span></span> : 2 <span class=\"geno\"><span>AB</span><span>ab</span></span> : 1 <span class=\"geno\"><span>ab</span><span>ab</span></span>) tạo tần số giao tử 1/2 AB : 1/2 ab. Quần thể kia tạo giao tử 3/8 AB : 5/8 ab. Tỉ lệ đồng hợp tử trội <span class=\"geno\"><span>AB</span><span>AB</span></span> = (1/2) × (3/8) = 3/16 (không phải 3/8)."
       }
     ],
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Phần II)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Phần II)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-self",
+    "hint": "Bắt đầu từ giao tử duy nhất của cây B, sau đó tìm điều kiện để từng phép lai cho tỉ lệ kiểu gene 1 ∶ 2 ∶ 1.",
+    "extension": true
   },
   {
     "id": "b11-tf-02",
     "lesson": "b11",
     "type": "tf",
     "level": "Vận dụng",
-    "prompt": "Ở ruồi giấm, tính trạng màu thân và kích thước cánh do hai gene khác nhau cùng nằm trên một cặp NST thường quy định. Thân xám trội hoàn toàn so với thân đen, cánh dài trội hoàn toàn so với cánh cụt. Tiến hành lai P thuần chủng thân xám, cánh dài × thân đen, cánh cụt thu được F<sub>1</sub> 100% thân xám, cánh dài. Sau đó cho ruồi cái F<sub>1</sub> lai phân tích thu được F<sub>2</sub>: x thân xám, cánh dài : x thân đen, cánh cụt : y thân xám, cánh cụt : y thân đen, cánh dài (với x > y > 0). Mỗi nhận định sau đây là đúng hay sai?",
+    "prompt": "Ở ruồi giấm, tính trạng màu thân và kích thước cánh do hai gene khác nhau cùng nằm trên một cặp NST thường quy định. Thân xám trội hoàn toàn so với thân đen, cánh dài trội hoàn toàn so với cánh cụt. Tiến hành lai P thuần chủng thân xám, cánh dài × thân đen, cánh cụt thu được F<sub>1</sub> 100% thân xám, cánh dài. Sau đó cho ruồi cái F<sub>1</sub> lai phân tích thu được F<sub>a</sub> theo lí thuyết với tỉ lệ phần trăm từng nhóm là x thân xám, cánh dài : x thân đen, cánh cụt : y thân xám, cánh cụt : y thân đen, cánh dài (với x > y > 0). Mỗi nhận định sau đây là đúng hay sai?",
     "statements": [
       {
         "label": "a",
+        "target": "b11-s2-phase",
         "text": "Tỉ lệ y luôn luôn có giá trị tương ứng theo phần trăm là 50% − x.",
         "answer": true,
-        "explain": "Tổng tỉ lệ các kiểu hình ở F<sub>2</sub> bằng 100%: 2x + 2y = 100% → x + y = 50% → y = 50% − x."
+        "explain": "Tổng tỉ lệ các kiểu hình ở F<sub>a</sub> bằng 100%: 2x + 2y = 100% → x + y = 50% → y = 50% − x."
       },
       {
         "label": "b",
-        "text": "Cho các cá thể F<sub>2</sub> tiếp tục giao phối với ruồi có kiểu gene tương tự chính nó (từng loại lai riêng), có tối đa 4 phép lai đều có thể thu được kiểu hình thân đen, cánh cụt ở đời sau.",
+        "target": "b11-s2-female",
+        "text": "Cho các cá thể F<sub>a</sub> tiếp tục giao phối với ruồi có kiểu gene tương tự chính nó (từng loại lai riêng), có tối đa 4 phép lai đều có thể thu được kiểu hình thân đen, cánh cụt ở đời sau.",
         "answer": true,
-        "explain": "F<sub>2</sub> có 4 kiểu gene <span class=\"geno\"><span>BV</span><span>bv</span></span>, <span class=\"geno\"><span>Bv</span><span>bv</span></span>, <span class=\"geno\"><span>bV</span><span>bv</span></span>, <span class=\"geno\"><span>bv</span><span>bv</span></span>. Mỗi kiểu gene này đều có thể tạo giao tử bv nên khi lai với cá thể có kiểu gene tương tự đều có thể tạo được đời con <span class=\"geno\"><span>bv</span><span>bv</span></span> (thân đen, cánh cụt)."
+        "explain": "F<sub>a</sub> có 4 kiểu gene <span class=\"geno\"><span>BV</span><span>bv</span></span>, <span class=\"geno\"><span>Bv</span><span>bv</span></span>, <span class=\"geno\"><span>bV</span><span>bv</span></span>, <span class=\"geno\"><span>bv</span><span>bv</span></span>. Mỗi kiểu gene này đều có thể tạo giao tử bv nên khi lai với cá thể có kiểu gene tương tự đều có thể tạo được đời con <span class=\"geno\"><span>bv</span><span>bv</span></span> (thân đen, cánh cụt)."
       },
       {
         "label": "c",
-        "text": "Nếu cho ruồi đực F<sub>1</sub> lai phân tích thì cũng thu được 4 kiểu hình tương tự như ở F<sub>2</sub>.",
+        "target": "b11-s1-result",
+        "text": "Nếu cho ruồi đực F<sub>1</sub> lai phân tích thì cũng thu được 4 kiểu hình tương tự như ở F<sub>a</sub>.",
         "answer": false,
         "explain": "Ở ruồi giấm, hoán vị gene chỉ xảy ra ở giới cái, không xảy ra ở giới đực. Ruồi đực F<sub>1</sub> liên kết hoàn toàn nên khi lai phân tích chỉ thu được 2 kiểu hình với tỉ lệ 1 : 1."
       },
       {
         "label": "d",
+        "target": "b11-s2-cells",
         "text": "Giả sử ở ruồi cái F<sub>1</sub>, trong 1 tế bào sinh trứng xảy ra hoán vị gene thì có thể thu được 4 loại trứng với tỉ lệ 1 : 1 : 1 : 1.",
         "answer": false,
-        "explain": "Một tế bào sinh trứng dù có hay không có hoán vị gene khi giảm phân cũng chỉ tạo ra duy nhất 1 tế bào trứng (1 loại giao tử) và 3 thể cực."
+        "explain": "Mỗi lần giảm phân của một tế bào sinh trứng chỉ tạo một trứng chức năng. Các thể cực không phải là trứng tham gia thụ tinh."
       }
     ],
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 5 - Câu 2)",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215552"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 5 - Câu 2)",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215552",
+    "target": "b11-s2-female",
+    "hint": "Viết tổng của bốn nhóm con. Phân biệt giới tính F₁ và số sản phẩm chức năng của một tế bào sinh trứng."
+  },
+  {
+    "id": "b11-tf-03",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Ở ruồi giấm, thân xám và cánh dài trội hoàn toàn. Lai phân tích ruồi đực BV/bv với ruồi cái bv/bv, thu được 247 con xám dài và 253 con đen cụt. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 54–55",
+    "target": "b11-s1-test",
+    "hint": "Tách giao tử bố và mẹ. Phân biệt tỉ lệ kì vọng với số con thực tế.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s1-test",
+        "text": "Ruồi mẹ chỉ truyền bv.",
+        "answer": true,
+        "explain": "Hai NST đều mang bv nên mẹ chỉ cho một loại giao tử."
+      },
+      {
+        "label": "b",
+        "target": "b11-s2-phase",
+        "text": "Chênh lệch 6 con chứng tỏ có hoán vị gene.",
+        "answer": false,
+        "explain": "Hai nhóm đều là tổ hợp gốc. Sai khác nhỏ về số lượng có thể do lấy mẫu."
+      },
+      {
+        "label": "c",
+        "target": "b11-s1-result",
+        "text": "Kết quả phù hợp với tỉ lệ lí thuyết 1 ∶ 1.",
+        "answer": true,
+        "explain": "Tổng 500 con. Mỗi nhóm kì vọng 250, rất gần 247 và 253."
+      },
+      {
+        "label": "d",
+        "target": "b11-s2-female",
+        "text": "Từ phép lai này suy ra mọi ruồi cái BV/bv cũng chỉ cho hai loại giao tử.",
+        "answer": false,
+        "explain": "Phép lai chỉ kiểm tra ruồi đực dị hợp. Ruồi cái dị hợp có thể có hoán vị gene."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-04",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Lai phân tích ruồi cái BV/bv, đời con có 965 xám dài, 944 đen cụt, 206 xám cụt và 185 đen dài. Các nhóm có sức sống ngang nhau. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 56–57",
+    "target": "b11-s2-rate",
+    "hint": "Ghép từng kiểu hình với giao tử tương ứng rồi tính tổng số con của cả bốn nhóm.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s2-female",
+        "text": "Nhóm đen cụt là nhóm tái tổ hợp.",
+        "answer": false,
+        "explain": "bv đã có nguyên vẹn ở một NST của F₁ nên đây là nhóm bố mẹ."
+      },
+      {
+        "label": "b",
+        "target": "b11-s2-rate",
+        "text": "Có 391 con tái tổ hợp.",
+        "answer": true,
+        "explain": "Bv cho 206 xám cụt, bV cho 185 đen dài. Tổng bằng 391."
+      },
+      {
+        "label": "c",
+        "target": "b11-s2-rate",
+        "text": "Tần số hoán vị ước tính là 17%.",
+        "answer": true,
+        "explain": "391 chia cho 2 300 bằng 0,17."
+      },
+      {
+        "label": "d",
+        "target": "b11-s2-phase",
+        "text": "Khi f = 17%, các mẫu đều phải có đúng 8,5% con xám cụt.",
+        "answer": false,
+        "explain": "8,5% là tỉ lệ kì vọng. Trong mẫu này 206/2 300 xấp xỉ 8,96%."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-05",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Ở một loài có hoán vị gene ở giới đực, xét 100 tế bào sinh tinh dị hợp AB/ab. Có 28 tế bào trao đổi chéo đúng một lần giữa hai locus, số còn lại không trao đổi. Mỗi tế bào cho bốn tinh trùng bình thường. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 57",
+    "target": "b11-s2-cells",
+    "hint": "Chia các tế bào thành hai nhánh và lập bảng số tinh trùng gốc, tái tổ hợp ở mỗi nhánh.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s2-cells",
+        "text": "Có 400 tinh trùng được tạo ra.",
+        "answer": true,
+        "explain": "Mỗi tế bào cho bốn sản phẩm nên tổng bằng 100 × 4."
+      },
+      {
+        "label": "b",
+        "target": "b11-s2-mechanism",
+        "text": "Cả bốn sản phẩm của mỗi tế bào trao đổi chéo đều là tái tổ hợp.",
+        "answer": false,
+        "explain": "Chỉ hai chromatid tham gia một lần trao đổi, hai chiếc còn lại giữ tổ hợp gốc."
+      },
+      {
+        "label": "c",
+        "target": "b11-s2-cells",
+        "text": "Tần số hoán vị bằng 28%.",
+        "answer": false,
+        "explain": "28% là tỉ lệ tế bào có trao đổi. Có 56/400 tinh trùng tái tổ hợp nên f = 14%."
+      },
+      {
+        "label": "d",
+        "target": "b11-s2-cells",
+        "text": "Có 172 tinh trùng mang AB.",
+        "answer": true,
+        "explain": "72 tế bào không trao đổi cho 144 AB. 28 tế bào có trao đổi cho 28 AB. Tổng bằng 172."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-06",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Một cây Ab/aB có f = 12% được lai phân tích. Cây lặn chỉ cho ab. Xét tỉ lệ lí thuyết, các kiểu gene sống ngang nhau. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 56–57",
+    "target": "b11-s2-phase",
+    "hint": "Đọc hai hàng kiểu gene trước khi dùng f. Tách tỉ lệ của cả nhóm khỏi tỉ lệ của từng loại.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s2-phase",
+        "text": "AB và ab là hai giao tử gốc.",
+        "answer": false,
+        "explain": "Hai hàng của cây dị hợp là Ab và aB nên đây mới là hai loại gốc."
+      },
+      {
+        "label": "b",
+        "target": "b11-s2-phase",
+        "text": "Mỗi loại Ab và aB chiếm 44%.",
+        "answer": true,
+        "explain": "Phần còn lại sau tái tổ hợp là 88%, chia đều được 44%."
+      },
+      {
+        "label": "c",
+        "target": "b11-s1-test",
+        "text": "Đời con có 12% ab/ab.",
+        "answer": false,
+        "explain": "Chỉ riêng ab từ cây dị hợp chiếm 12%/2 = 6%."
+      },
+      {
+        "label": "d",
+        "target": "b11-s2-phase",
+        "text": "Nếu đổi sang AB/ab và vẫn giữ f, tỉ lệ AB tăng từ 6% lên 44%.",
+        "answer": true,
+        "explain": "AB chuyển từ nhóm tái tổ hợp sang nhóm gốc khi đổi pha."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-07",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Bản đồ của một đoạn NST có thứ tự M–N–P. Khoảng cách MN là 3 cM, NP là 7 cM. Trên bản đồ vật lí, MN và NP đều dài 2 Mb. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s3-map",
+    "hint": "Đọc riêng hai thước đo. Xác định việc đổi chiều bản đồ có làm thay đổi vị trí tương đối hay không.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s3-map",
+        "text": "Đoạn MP dài 10 cM trên bản đồ liên kết.",
+        "answer": true,
+        "explain": "N nằm giữa nên cộng hai đoạn kề nhau được 3 + 7 = 10 cM."
+      },
+      {
+        "label": "b",
+        "target": "b11-s3-units",
+        "text": "MP dài 4 Mb trên bản đồ vật lí.",
+        "answer": true,
+        "explain": "Hai đoạn vật lí cùng dài 2 Mb và không chồng lấn, tổng là 4 Mb."
+      },
+      {
+        "label": "c",
+        "target": "b11-s3-units",
+        "text": "Trên mọi vùng của NST, 2 Mb đều tương ứng 3 cM.",
+        "answer": false,
+        "explain": "Ngay trong dữ kiện, NP dài 2 Mb nhưng ứng với 7 cM."
+      },
+      {
+        "label": "d",
+        "target": "b11-s3-apply",
+        "text": "Đọc theo chiều P–N–M khiến M trở thành gene ở giữa.",
+        "answer": false,
+        "explain": "Đổi hướng quan sát không thay đổi vị trí tương đối, N vẫn ở giữa."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-08",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Một cây có pha MK/mk. M là chỉ thị gần gene K, allele K gắn với tính trạng mong muốn. Phép lai phân tích cho 490 MK, 490 mk, 10 Mk và 10 mK, kí hiệu theo giao tử của cây. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 55–58",
+    "target": "b11-s1-marker",
+    "hint": "Xác định nhóm mang M rồi xét có bao nhiêu trong số đó cũng mang K. Để tính f, dùng toàn bộ mẫu.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s1-marker",
+        "text": "Chỉ thị M luôn đi cùng K.",
+        "answer": false,
+        "explain": "Có 10 giao tử Mk mang M nhưng không mang K."
+      },
+      {
+        "label": "b",
+        "target": "b11-s2-rate",
+        "text": "Tỉ lệ tái tổ hợp của mẫu là 1%.",
+        "answer": false,
+        "explain": "Có hai nhóm tái tổ hợp, tổng là 20 trên 1 000, tức 2%."
+      },
+      {
+        "label": "c",
+        "target": "b11-s1-marker",
+        "text": "Trong số giao tử mang M, có 98% mang K.",
+        "answer": true,
+        "explain": "Tổng mang M là 490 + 10 = 500. Tỉ lệ cần tìm là 490/500 = 98%."
+      },
+      {
+        "label": "d",
+        "target": "b11-s1-marker",
+        "text": "Chỉ thị có thể giúp sàng lọc dù vẫn có sai số.",
+        "answer": true,
+        "explain": "Đa số giao tử mang M có K, nhưng tái tổ hợp có thể phá vỡ sự đi cùng đó."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-09",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Hai phép lai phân tích đều xét cá thể dị hợp hai gene. Theo thứ tự AB, ab, Ab, aB, mẫu I có 250, 250, 250, 250 con và mẫu II có 400, 400, 100, 100 con. Mỗi nhóm phản ánh giao tử của bên dị hợp. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s4-compare",
+    "hint": "Xét tỉ lệ từng allele trước rồi mới so sánh tỉ lệ các tổ hợp allele.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s4-compare",
+        "text": "Ở cả hai mẫu, A và a đều chiếm tỉ lệ 1 ∶ 1.",
+        "answer": true,
+        "explain": "Mẫu I có 250 + 250 giao tử mang A, mẫu II có 400 + 100. Mỗi mẫu có 500 A và 500 a."
+      },
+      {
+        "label": "b",
+        "target": "b11-s4-proof",
+        "text": "Mẫu I chứng minh hai gene chắc chắn thuộc hai NST khác nhau.",
+        "answer": false,
+        "explain": "Kết quả cũng có thể gặp khi hai gene cùng NST có tần số tái tổ hợp 50%."
+      },
+      {
+        "label": "c",
+        "target": "b11-s4-apply",
+        "text": "Mẫu II phù hợp với pha AB/ab và f = 20%.",
+        "answer": true,
+        "explain": "Hai nhóm lớn là AB và ab. Hai nhóm nhỏ chiếm (100 + 100)/1 000 = 20%."
+      },
+      {
+        "label": "d",
+        "target": "b11-s4-morgan",
+        "text": "Mẫu II bác bỏ sự phân li của từng cặp allele.",
+        "answer": false,
+        "explain": "A và a, B và b đều phân li 1 ∶ 1. Chỉ sự tổ hợp giữa hai locus khác trường hợp độc lập."
+      }
+    ]
+  },
+  {
+    "id": "b11-tf-10",
+    "lesson": "b11",
+    "type": "tf",
+    "level": "Vận dụng",
+    "prompt": "Cho một cây cao, quả tròn AB/ab tự thụ phấn. Hai gene liên kết hoàn toàn, A quy định cao và B quy định tròn đều trội hoàn toàn. Dự kiến thu 400 cây con, các kiểu gene sống ngang nhau. Xét từng nhận định sau.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 54–59",
+    "target": "b11-s4-ratios",
+    "hint": "Vẽ ô lai với giao tử ở cả hai bên. Đếm các ô theo kiểu gene trước khi gộp kiểu hình.",
+    "statements": [
+      {
+        "label": "a",
+        "target": "b11-s1-self",
+        "text": "Mỗi bên cho bốn loại giao tử ngang nhau.",
+        "answer": false,
+        "explain": "Liên kết hoàn toàn giữ nguyên AB và ab, mỗi loại chiếm ½."
+      },
+      {
+        "label": "b",
+        "target": "b11-s1-self",
+        "text": "Cây con dị hợp hai gene chiếm 50% theo lí thuyết.",
+        "answer": true,
+        "explain": "Có hai cách ghép AB với ab, mỗi cách có xác suất ¼."
+      },
+      {
+        "label": "c",
+        "target": "b11-s1-self",
+        "text": "Dự kiến có 100 cây thấp mang quả không tròn.",
+        "answer": true,
+        "explain": "Cây ab/ab có xác suất ½ × ½ = ¼. Lấy 400 × ¼ được 100."
+      },
+      {
+        "label": "d",
+        "target": "b11-s4-compare",
+        "text": "Nếu thay tự thụ bằng lai phân tích, tỉ lệ kiểu hình vẫn là 3 ∶ 1.",
+        "answer": false,
+        "explain": "Cây kiểm tra chỉ truyền ab nên đời con phân li 1 ∶ 1 theo hai loại giao tử của F₁."
+      }
+    ]
   },
   {
     "id": "b11-sa-01",
@@ -421,8 +1159,10 @@ window.BIO12_QUIZ = [
       "9"
     ],
     "explanation": "Số nhóm gene liên kết ở một loài thường bằng số lượng NST trong bộ đơn bội n = 18 / 2 = 9 nhóm.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Phần III - Câu 1)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Phần III - Câu 1)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-groups",
+    "hint": "Nhóm các NST tương đồng thành từng cặp."
   },
   {
     "id": "b11-sa-02",
@@ -436,8 +1176,10 @@ window.BIO12_QUIZ = [
       "1"
     ],
     "explanation": "Một phép lai phân tích là đủ. Bên đồng hợp lặn chỉ cho giao tử ab. Tỉ lệ kiểu hình đời con phản ánh tỉ lệ giao tử của bên dị hợp. Hai nhóm phổ biến hơn cho biết pha liên kết, còn tổng tỉ lệ hai nhóm tái tổ hợp bằng tần số hoán vị.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 6 - Câu 1)",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215553"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 6 - Câu 1)",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215553",
+    "target": "b11-s1-test",
+    "hint": "Xem kiểu gene nào của đối tác giúp mỗi giao tử bên dị hợp được nhận diện riêng."
   },
   {
     "id": "b11-sa-03",
@@ -451,8 +1193,11 @@ window.BIO12_QUIZ = [
       "40"
     ],
     "explanation": "Gà có 2n = 78 gồm 38 cặp NST thường (tạo 38 nhóm liên kết) và 1 cặp NST giới tính. Ở gà mái ZW, Z và W có vùng không tương đồng khác nhau nên tạo thêm 2 nhóm liên kết riêng. Tổng cộng: 38 + 2 = 40 nhóm gene liên kết.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 8)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 8)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s1-groups",
+    "hint": "Tách NST thường ra khỏi cặp ZW và đọc quy ước riêng trong đề.",
+    "extension": true
   },
   {
     "id": "b11-sa-04",
@@ -467,43 +1212,119 @@ window.BIO12_QUIZ = [
       "50%"
     ],
     "explanation": "Tần số tái tổ hợp giữa hai điểm tối đa là 50%. Nhiều trao đổi chéo có thể khôi phục tổ hợp ban đầu nên không thể lấy 102 cM làm 102% tái tổ hợp.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 81)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 81)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s3-long",
+    "hint": "Đề hỏi giới hạn của tần số quan sát hay chiều dài trên bản đồ?",
+    "extension": true
   },
   {
     "id": "b11-sa-05",
     "lesson": "b11",
     "type": "short",
     "level": "Vận dụng",
-    "prompt": "Xét cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, quá trình giảm phân xảy ra hoán vị gene giữa A và B với tần số 20% và giữa D và E với tần số 40%. Loại giao tử AB De chiếm tỉ lệ bao nhiêu? (Viết kết quả dưới dạng số thập phân làm tròn đến 2 chữ số, ví dụ 0,12)",
+    "prompt": "Hai nhóm gene nằm trên hai cặp NST phân li độc lập. Xét cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, quá trình giảm phân xảy ra hoán vị gene giữa A và B với tần số 20% và giữa D và E với tần số 40%. Loại giao tử AB De chiếm tỉ lệ bao nhiêu? (Viết kết quả dưới dạng số thập phân làm tròn đến 2 chữ số, ví dụ 0,12)",
     "unitHint": "Nhập số thập phân, làm tròn đến hai chữ số sau dấu phẩy",
     "displayAnswer": "0,08",
     "acceptedAnswers": [
       "0,08",
-      "0.08",
-      "8%"
+      "0.08"
     ],
     "explanation": "Ở cặp <span class=\"geno\"><span>AB</span><span>ab</span></span> với f = 20%: giao tử liên kết AB = (100% − 20%) / 2 = 40% = 0,4. Ở cặp <span class=\"geno\"><span>DE</span><span>de</span></span> với f = 40%: giao tử hoán vị De = 40% / 2 = 20% = 0,2. Vậy tỉ lệ giao tử AB De = 0,4 × 0,2 = 0,08 (hay 8%).",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 6 - Câu 4)",
-    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215553"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Đề 6 - Câu 4)",
+    "sourceUrl": "https://khoahoc.vietjack.com/thi-online/201-cau-trac-nghiem-sinh-hoc-12-ket-noi-tri-thuc-bai-11-dung-sai-tra-loi-ngan-co-dap-an/215553",
+    "target": "b11-s2-prob",
+    "hint": "Xét AB và De thuộc nhóm gốc hay nhóm tái tổ hợp rồi ghép hai xác suất.",
+    "extension": true,
+    "format": "decimal"
   },
   {
     "id": "b11-sa-06",
     "lesson": "b11",
     "type": "short",
     "level": "Vận dụng",
-    "prompt": "Một cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, biết tần số hoán vị giữa A và B là 40%, giữa D và E là 30%. Khi các tế bào sinh tinh của cá thể này giảm phân bình thường, loại giao tử Ab DE chiếm tỉ lệ bao nhiêu phần trăm? (Chỉ ghi số)",
+    "prompt": "Hai nhóm gene nằm trên hai cặp NST phân li độc lập. Một cá thể có kiểu gene <span class=\"geno\"><span>AB</span><span>ab</span></span> <span class=\"geno\"><span>DE</span><span>de</span></span>, biết tần số hoán vị giữa A và B là 40%, giữa D và E là 30%. Khi các tế bào sinh tinh của cá thể này giảm phân bình thường, loại giao tử Ab DE chiếm tỉ lệ bao nhiêu phần trăm? (Chỉ ghi số)",
     "unitHint": "Chỉ điền số phần trăm (ví dụ: 15)",
     "displayAnswer": "7",
     "acceptedAnswers": [
       "7",
-      "7%",
-      "0,07",
-      "0.07"
+      "7%"
     ],
     "explanation": "f<sub>AB</sub> = 40% → giao tử hoán vị Ab = 40% / 2 = 0,2. f<sub>DE</sub> = 30% → giao tử liên kết DE = (100% − 30%) / 2 = 0,35. Vậy tỉ lệ giao tử Ab DE = 0,2 × 0,35 = 0,07 = 7%.",
-    "sourceLabel": "VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 80)",
-    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp"
+    "sourceLabel": "Tham khảo · VietJack · Trắc nghiệm Sinh 12 KNTT Bài 11 (Câu 80)",
+    "sourceUrl": "https://vietjack.com/sinh-hoc-12-kn/trac-nghiem-bai-11-lien-ket-gene-va-hoan-vi-gene.jsp",
+    "target": "b11-s2-prob",
+    "hint": "Tách Ab khỏi DE và xác định vai trò mỗi tổ hợp trên cặp NST của nó.",
+    "extension": true,
+    "format": "percent"
+  },
+  {
+    "id": "b11-sa-07",
+    "lesson": "b11",
+    "type": "short",
+    "level": "Vận dụng",
+    "prompt": "Lai phân tích ruồi cái dị hợp thân xám, mắt đỏ. Thu được 721 con xám đỏ, 751 đen tím, 49 xám tím và 45 đen đỏ. Ước tính f theo phần trăm, làm tròn đến số nguyên.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 59",
+    "target": "b11-s2-apply",
+    "hint": "Phân biệt nhóm giống bố mẹ và nhóm mới. Kiểm tra mẫu số có tính đủ bốn nhóm không.",
+    "unitHint": "Nhập số % đã làm tròn",
+    "displayAnswer": "6",
+    "acceptedAnswers": [
+      "6",
+      "6%"
+    ],
+    "explanation": "Hai nhóm nhỏ là xám tím và đen đỏ. Tổng số con tái tổ hợp là 94 trên 1 566. Lấy 94/1 566 × 100% ≈ 6,003%, làm tròn được 6%. Đây là liên kết gene có hoán vị.",
+    "format": "percent"
+  },
+  {
+    "id": "b11-sa-08",
+    "lesson": "b11",
+    "type": "short",
+    "level": "Vận dụng",
+    "prompt": "Hai gene A/a và B/b trên cùng một cặp NST thường. Có bao nhiêu cách sắp xếp allele khác nhau ở cá thể dị hợp cả hai gene nếu đổi thứ tự hai NST không tạo kiểu gene mới?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 59",
+    "target": "b11-s1-locus",
+    "hint": "Cố định A trên NST thứ nhất rồi thử từng vị trí của B.",
+    "unitHint": "Nhập số cách",
+    "displayAnswer": "2",
+    "acceptedAnswers": [
+      "2"
+    ],
+    "explanation": "A cùng hàng với B cho AB/ab. A cùng hàng với b cho Ab/aB. Đảo trên dưới lặp lại hai kiểu cũ, nên có 2 cách."
+  },
+  {
+    "id": "b11-sa-09",
+    "lesson": "b11",
+    "type": "short",
+    "level": "Vận dụng",
+    "prompt": "Hai gene liên kết cách nhau 8 cM. Lấy gần đúng f = 8% ở giới dị hợp AB/ab. Khi lai phân tích, trong 1 500 con dự kiến có bao nhiêu con Ab/ab?",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 58",
+    "target": "b11-s3-estimate",
+    "hint": "Đếm số loại giao tử góp vào đúng kiểu gene được hỏi.",
+    "unitHint": "Nhập số cá thể",
+    "displayAnswer": "60",
+    "acceptedAnswers": [
+      "60"
+    ],
+    "explanation": "Giao tử Ab thuộc một trong hai nhóm tái tổ hợp nên chiếm 4%. Cơ thể kiểm tra chỉ cho ab. Dự kiến 1 500 × 0,04 = 60 con."
+  },
+  {
+    "id": "b11-sa-10",
+    "lesson": "b11",
+    "type": "short",
+    "level": "Vận dụng",
+    "prompt": "Ở một loài có trao đổi chéo khi tạo tinh trùng, 80 trong 500 tế bào sinh tinh AB/ab có đúng một trao đổi chéo giữa A và B. Các tế bào còn lại không trao đổi. Tất cả giảm phân bình thường. Tính f theo phần trăm.",
+    "sourceLabel": "Biên soạn theo SGK Sinh học 12 KNTT · Bài 11, tr. 57",
+    "target": "b11-s2-cells",
+    "hint": "Tính số tinh trùng tái tổ hợp và tổng số tinh trùng. Đừng đồng nhất tế bào sinh tinh với tinh trùng.",
+    "unitHint": "Nhập số %",
+    "displayAnswer": "8",
+    "acceptedAnswers": [
+      "8",
+      "8%"
+    ],
+    "explanation": "Có 80 × 2 = 160 tinh trùng tái tổ hợp trong 500 × 4 = 2 000 tinh trùng. Vậy f = 160/2 000 × 100% = 8%.",
+    "format": "percent"
   },
   {
     "id": "b12-mcq-01",
