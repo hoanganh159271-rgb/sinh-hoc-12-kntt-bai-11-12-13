@@ -94,7 +94,7 @@ window.BIO12_LESSONS = [
         apply:{name:"Tính f từ số liệu lai phân tích",task:"Bài 2 trang 59. Lai phân tích ruồi cái dị hợp thân xám, mắt đỏ. Đếm được 721 xám đỏ, 751 đen tím, 49 xám tím, 45 đen đỏ. Hai gene di truyền như thế nào?",
           steps:["Đối chiếu bốn nhóm. Xám đỏ và đen tím chiếm đa số. Hai nhóm ít gặp có tổ hợp màu thân và màu mắt mới.","Cộng số con tái tổ hợp được 49 + 45 = 94. Tổng số con là 721 + 751 + 49 + 45 = 1 566.","Tính f = 94/1 566 × 100% ≈ [[6,0%]]. Hai gene liên kết, có hoán vị gene ở ruồi cái dị hợp. Dữ liệu này xét màu mắt, khác ví dụ kích thước cánh."],
           trap:"Mỗi nhóm tái tổ hợp chiếm 8,5% nên f bằng 8,5%.",verdict:false,why:"Phải cộng cả hai loại giao tử tái tổ hợp. Tổng là 17%.",q:"b11-sa-07"},
-        widgetId:"b11-gamete-lab",lab:"Thử mô phỏng với f = 17%",preset:["cis",17]
+        widgetId:"b11-gamete-lab",lab:"Mô phỏng màu thân và dạng cánh với f = 17%",preset:["cis",17]
       },
       {
         id:"b11-s3",title:"III. Bản đồ di truyền",page:"58–59",
@@ -141,7 +141,7 @@ window.BIO12_LESSONS = [
         ]},
         note:"Bảng xét cơ thể dị hợp hai gene, mỗi gene quy định một tính trạng, trội hoàn toàn và các nhóm con có sức sống ngang nhau. Các tỉ lệ là giá trị kì vọng.",
         image:{src:"assets/images/b11-linked-vs-unlinked.svg",alt:"So sánh hai cặp gene phân li độc lập và liên kết hoàn toàn",
-          look:"Đếm loại giao tử ở mỗi phía. Bên trái có bốn loại, bên phải có hai. Các ô bên dưới mô tả hai cá thể dị hợp lai với nhau. Bảng phía trên lại xét lai phân tích với cá thể đồng hợp lặn.",
+          look:"Đếm loại giao tử ở mỗi phía. Bên trái có bốn loại, bên phải có hai. Các ô trong hình mô tả hai cá thể dị hợp lai với nhau. Bảng “Lai phân tích F₁” xét phép lai với cá thể đồng hợp lặn.",
           legend:[{en:"Unlinked genes",vi:"Hai gene trên hai cặp NST khác nhau."},{en:"Linked genes",vi:"Hai gene cùng NST, ví dụ ở đây giả định liên kết hoàn toàn."}]
         },
         more:[

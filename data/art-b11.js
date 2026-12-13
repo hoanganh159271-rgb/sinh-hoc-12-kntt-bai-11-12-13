@@ -76,7 +76,7 @@
     A("Hai bên cùng pha mới cho ba nhóm kiểu gene",()=>self(true)),
     A("Phép lai phân tích của F₁",()=>fork("AB/ab",[["½ AB","Cao, đỏ"],["½ ab","Thấp, trắng"]],"Ghép với ab cho tỉ lệ 1 ∶ 1")),
     A("Đồng hợp trội cần cả hai giao tử AB",()=>track([["F₂","½ AB","1/4 + 1/2 × 1/2"],["Nhóm kia","⅜ AB","3/4 × 1/2"],["Con","3/16","AB/AB"]],"P(AB/AB) = ½ × ⅜ = 3/16")));
-  const fliesXY=()=>loop(4,i=>{const x=65+i*130;return fly(x,66,.67,i===1||i===3,i===1||i===2)+mark(x,135,["Xám dài","Đen cụt","Xám cụt","Đen dài"][i],k,16)+mark(x,166,i<2?"x":"y",i<2?g:r,20);});
+  const fliesXY=(labels=["x","x","y","y"])=>loop(4,i=>{const x=65+i*130;return fly(x,66,.67,i===1||i===3,i===1||i===2)+mark(x,135,["Xám dài","Đen cụt","Xám cụt","Đen dài"][i],k,16)+mark(x,166,labels[i],i<2?g:r,20);});
   add("b11-tf-02",A("Bốn nhóm con trong phép lai phân tích ruồi cái F₁",fliesXY),
     A("Tổng diện tích hai nửa bằng 100%",()=>loop(2,i=>R(12+i*250,43,161,58,m,4)+R(173+i*250,43,80,58,h,4)+mark(93+i*250,78,"x")+mark(213+i*250,78,"y",r)+mark(130+i*250,131,"x + y = 50%",k)) +caption("Từ 2x + 2y = 100% suy ra y = 50% − x")),
     A("Cả bốn kiểu gene đều có thể cho bv",()=>both(["BV/bv","bv/bv","Bv/bv","bV/bv"],Array(4).fill("↓ bv"),"Hai giao tử bv tạo ruồi thân đen, cánh cụt")),
@@ -117,7 +117,7 @@
           T(x,y+60,i?"16,5%":"8,5%",k,15);
         });
     })+caption("Bv và bV chiếm 8,5% + 8,5% = 17%"));
-  const ratioPlot=(title,labels,nums,foot,spots=[])=>A(title,()=>scale(labels.map((name,i)=>[name,nums[i]/Math.max(...nums),nums[i],spots.includes(i)?r:g]),foot));
+  const ratioPlot=(title,labels,nums,foot,spots=[])=>A(title,()=>scale(labels.map((name,i)=>[name,nums[i]/Math.max(...nums),String(nums[i]).replace(".",","),spots.includes(i)?r:g]),foot));
   const trio=(title,tags,foot)=>A(title,()=>track(tags,foot));
   const branch=(title,first,top,bottom,foot)=>A(title,()=>fork(first,[top,bottom],foot));
   const fourAlleles=(title,txt,vals,foot)=>A(title,()=>both(txt,vals,foot));
@@ -186,7 +186,7 @@
     trio("Tính tỉ lệ tinh trùng tái tổ hợp",[["Tái tổ hợp","80 × 2","160"],["Tất cả","500 × 4","2 000"],["Tần số","160 / 2 000","8%"]],"Đơn vị cần nhập là phần trăm"));
 
   window.BIO12_ART.more = {phase:phases,cells,tomato:A("Bốn ô của phép lai ở cà chua",F.tomato)};
-  teach("b11-s2",A("Bốn nhóm con sau lai phân tích ruồi cái",fliesXY),germ,flyPct,newComb);
+  teach("b11-s2",A("Giao tử của ruồi cái F₁ ứng với từng kiểu hình con",()=>fliesXY(["BV","bv","Bv","bV"])),germ,flyPct,newComb);
   teach("b11-s3",A("Khoảng cách bản đồ qua các mốc",F.map),measured,A("Định vị gene giữa hai chỉ thị",()=>map("M₁","G","M₂","2 cM","3 cM","G nằm giữa M₁ và M₂",.4)));
   teach("b11-s4",peas,A("Trên một cặp NST, B và V có thể được truyền cùng nhau",F.male),independent);
 
