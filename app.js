@@ -9,11 +9,22 @@
   const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
   const QUIZ_MAP = Object.fromEntries(QUIZ.map((q) => [q.id, q]));
   const QUESTION_SETS = {
+    core: "Ôn nền tảng",
+    basics: "Nhận biết và thông hiểu",
     all: "Tất cả câu hỏi",
     base: "Bộ câu hỏi ban đầu",
     "b13-i-ii": "Bổ sung · Mục I–II",
     "b13-iii-iv": "Bổ sung · Mục III–IV"
   };
+
+  const practiceTypes = ["mcq", "tf", "short"];
+  const isBasic = q => !q.extension && ["Nhận biết","Thông hiểu"].includes(q.level);
+  function availableSet(lesson, id) {
+    return Object.hasOwn(QUESTION_SETS, id) && (lesson==="b13" || !id.startsWith("b13-"));
+  }
+  function inPracticeSet(q, id) {
+    return id === "all" || (id === "basics" ? isBasic(q) : (q.set || "base") === id);
+  }
 
   const STORAGE_KEY = "bio12_kntt_b11_13_v1";
   const DEFAULT_STATE = {
@@ -191,7 +202,8 @@
           state.retry?.ids?.length && state.retry.ids.every(id=>QUIZ_MAP[id]?.lesson===lessonId)) {
         return {view:"practice",lessonId,part:"retry",qIndex,questionSet:parts[4]};
       }
-      const questionSet = lessonId === "b13" && Object.hasOwn(QUESTION_SETS, parts[4]) ? parts[4] : "all";
+      // Giữ chỉ số của các liên kết từng câu cũ. Chỉ đổi mặc định ở trang đầu từng bài.
+      const questionSet = availableSet(lessonId, parts[4]) ? parts[4] : parts[2] ? "all" : "core";
       return { view: "practice", lessonId, part, qIndex, questionSet };
     }
     if (view === "kiem-tra") {
@@ -837,7 +849,9 @@
                 ${checked ? `<details class="tf-explain illustrated-solution">
                   <summary>${val===undefined?"Chưa chọn":val===st.answer?"Chính xác":"Chưa chính xác"} · Xem hình và lời giải ý ${st.label}</summary>
                   <div class="solved-content">${art.answer(q,i)}
-                    <p><strong>Ý ${st.label} ${st.answer ? "đúng" : "sai"}.</strong> ${st.explain}</p>${study.theoryLink(q,st.target)}
+                    <p><strong>Ý ${st.label} ${st.answer ? "đúng" : "sai"}.</strong> ${st.explain}</p>
+                    ${st.original?`<small class="origin-note">Đối chiếu câu ${escapeHtml(st.original)}</small>`:""}
+                    ${study.theoryLink(q,st.target)}
                   </div>
                 </details>` : ""}
               </div>
@@ -872,7 +886,10 @@
           : "";
       const source = `<div class="feedback-source">Nguồn · ${q.sourceUrl
         ? `<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>`
-        : escapeHtml(q.sourceLabel)}</div>`;
+        : escapeHtml(q.sourceLabel)}
+        ${q.originNote?`<span class="origin-note">${escapeHtml(q.originNote)}</span>`:""}
+        ${q.checkUrl?`<a href="${escapeHtml(q.checkUrl)}" target="_blank" rel="noopener noreferrer">Đối chiếu kiến thức trên MedlinePlus Genetics ↗</a>`:""}
+        </div>`;
       feedbackHtml = `
         <div class="feedback ${ok ? "ok" : "miss"}" tabindex="-1">
           <div class="feedback-head" role="status">${headText}</div>
@@ -891,13 +908,13 @@
       `;
     }
 
-    const figure = mode === "exam" && q.lesson!=="b11" ? "" : art.prompt(q);
+    const figure = mode === "exam" && q.lesson!=="b11" && q.set!=="core" ? "" : art.prompt(q);
     return `
       <div class="q-meta">
         <span>${numLabel} · ${LESSON_MAP[q.lesson].code}</span>
         <span>${q.extension?"Nâng cao · ":""}${q.level}</span>
       </div>
-      ${q.set ? `<p class="source-question">${QUESTION_SETS[q.set]} · Câu gốc ${q.sourceNumber}</p>` : ""}
+      ${q.sourceNumber != null ? `<p class="source-question">${QUESTION_SETS[q.set]} · Câu gốc ${q.sourceNumber}</p>` : ""}
       <div class="q-prompt">${prompt}</div>
       ${checked?"":study.hint(q)}
       ${figure ? `<div class="illustrated-question format-${q.type}">${figure}${bodyHtml}</div>` : bodyHtml}
@@ -906,7 +923,7 @@
   }
 
   /* ---------- View 2: Ôn tập từng bài ---------- */
-  function renderPractice(lessonId, part, qIndex, questionSet = "all") {
+  function renderPractice(lessonId, part, qIndex, questionSet = "core") {
     const lesson = LESSON_MAP[lessonId] || LESSONS[0];
     const partNames = {
       mcq: "Phần I: Nhiều lựa chọn",
@@ -914,23 +931,35 @@
       short: "Phần III: Trả lời ngắn"
     };
     const retry=part==="retry" ? state.retry : null;
-    const pool = retry ? retry.ids.map(id=>QUIZ_MAP[id]) : QUIZ.filter((q) => q.lesson === lesson.id && q.type === part
-      && (questionSet === "all" || (q.set || "base") === questionSet));
+    const lessonBank = QUIZ.filter(q => q.lesson === lesson.id);
+    const selection = lessonBank.filter(q => inPracticeSet(q,questionSet));
+    const parts = practiceTypes.map(type=>selection.filter(q=>q.type===type));
+    const deck = parts.flat();
+    const pool = retry ? retry.ids.map(id=>QUIZ_MAP[id]) : parts[practiceTypes.indexOf(part)];
+    const nextPart = retry ? null : parts.slice(practiceTypes.indexOf(part)+1).find(a=>a.length)?.[0].type;
+    const previous = retry ? null : parts.slice(0,practiceTypes.indexOf(part)).reverse().find(a=>a.length);
     const practiceHash = (targetLesson, targetPart, targetIndex, targetSet = questionSet) =>
       retry?`#on-tap/${lessonId}/retry/${targetIndex}/${retry.section}`:
-      `#on-tap/${targetLesson}/${targetPart}/${targetIndex}/${targetLesson === "b13" ? targetSet : "all"}`;
+      `#on-tap/${targetLesson}/${targetPart}/${targetIndex}/${availableSet(targetLesson,targetSet) ? targetSet : "core"}`;
     const idx = Math.min(Math.max(0, qIndex), Math.max(0, pool.length - 1));
     const q = pool[idx];
     const records=retry?retry.records:state.answers;
     const savedRec = q ? records[q.id] : null;
     const doneInPool = pool.filter((item) => records[item.id] && records[item.id].checked).length;
     const correctInPool = pool.filter((item) => records[item.id] && records[item.id].isFullyCorrect).length;
+    const done = deck.filter(item=>records[item.id]?.checked).length;
+    const basicCount = deck.filter(isBasic).length;
+    const pending = deck.find(item=>!records[item.id]?.checked);
+    const resumeHash = pending && practiceHash(lesson.id,pending.type,parts[practiceTypes.indexOf(pending.type)].indexOf(pending));
+    const atEnd = idx === pool.length - 1;
+    const nextTitle = !atEnd ? "Câu tiếp" : nextPart==="tf" ? "Sang Đúng/Sai" :
+      nextPart==="short" ? "Trả lời ngắn →" : pending && pending!==q ? "Câu chưa làm" : "Câu tiếp";
 
     mainEl.innerHTML = `
       <div class="workspace-head practice-heading">
         <div>
           <h1>${retry?"Luyện lại · "+study.sections[retry.section].title:"Ôn tập "+lesson.code+" · "+lesson.title}</h1>
-          <p class="workspace-sub">Chạm hình để phóng to. Sau khi chấm, mở <strong>Xem hình và lời giải</strong> để đối chiếu.</p>
+          <p class="workspace-sub">${questionSet==="core"?"Mở lời giải sau khi chấm để xem hình, giải thích và đường dẫn đến đề gốc.":"Chạm hình để phóng to. Mở lời giải sau khi chấm để đối chiếu."}</p>
         </div>
         ${retry?`<a class="btn-ghost" href="#cau-sai">Về sổ câu sai</a>`:`<a class="btn-ghost" href="#ly-thuyet/${lesson.id}">Xem lại lý thuyết ${lesson.code}</a>`}
       </div>
@@ -944,24 +973,31 @@
         </div>
         <div class="segmented" role="group" aria-label="Chọn dạng câu hỏi">
           ${Object.entries(partNames).map(([k, label]) => `
-            <button type="button" class="seg-btn" data-p-part="${k}" aria-pressed="${k === part}"><span class="part-full">${label}</span><span class="part-short">${({mcq:"Trắc nghiệm",tf:"Đúng/Sai",short:"Trả lời ngắn"})[k]}</span></button>
+            <button type="button" class="seg-btn" data-p-part="${k}" aria-pressed="${k === part}" ${!retry && !parts[practiceTypes.indexOf(k)].length?"disabled":""}><span class="part-full">${label}</span><span class="part-short">${({mcq:"Trắc nghiệm",tf:"Đúng/Sai",short:"Trả lời ngắn"})[k]}</span></button>
           `).join("")}
         </div>
       </div>
 
-      ${lesson.id === "b13" ? `
+      ${retry?"":`<section class="practice-track" aria-label="Bộ câu hỏi và tiến độ">
         <label class="question-set-picker">
           <span>Bộ câu hỏi</span>
           <select id="question-set">
-            ${Object.entries(QUESTION_SETS).map(([id, label]) => {
-              const count = QUIZ.filter((item) => item.lesson === lesson.id
-                && (id === "all" || (item.set || "base") === id)).length;
-              return `<option value="${id}" ${id === questionSet ? "selected" : ""}>${label} (${count} câu)</option>`;
+            ${Object.entries(QUESTION_SETS).filter(([id])=>availableSet(lessonId,id)).map(([id,label])=>{
+              const count=lessonBank.filter(item=>inPracticeSet(item,id)).length;
+              return `<option value="${id}" ${id===questionSet?"selected":""}>${label} (${count})</option>`;
             }).join("")}
           </select>
         </label>
-      ` : ""}
-
+        <div class="track-summary">
+          <div><strong>${basicCount} câu nhận biết và thông hiểu</strong>${deck.length>basicCount ? ` · ${deck.length-basicCount} ${questionSet==="core"?"vận dụng nhẹ":"vận dụng hoặc nâng cao"}`:""}</div>
+          <div class="track-meter">
+            <progress value="${done}" max="${deck.length}" aria-label="Tiến độ bộ câu hỏi"></progress>
+            <span>${done}/${deck.length} câu</span>
+          </div>
+        </div>
+        ${pending ? `<a class="track-link" href="${resumeHash}" data-resume>${!done && pending===q?"Bắt đầu":"Làm tiếp"} ↓</a>`:
+          `<a class="track-link" href="#cau-sai">Sổ câu sai ↗</a>`}
+      </section>`}
       </div>
       <div class="quiz-layout">
         <section class="question-card" id="practice-card">
@@ -972,9 +1008,10 @@
               ? `<button type="button" class="btn-primary" id="btn-check">Kiểm tra đáp án</button>`
               : `<button type="button" class="btn-ghost" id="btn-retry">Làm lại câu này</button>`
             }
-            <button type="button" class="btn-ghost" id="btn-prev" ${idx === 0 ? "disabled" : ""}>Câu trước</button>
+            <button type="button" class="btn-ghost" id="btn-prev" ${idx === 0 && !previous ? "disabled" : ""}>Câu trước</button>
             ${retry && idx===pool.length-1?`<a class="btn-primary" href="#cau-sai">Về sổ câu sai</a>`:""}
-            <button type="button" class="btn-primary" id="btn-next" ${retry && idx===pool.length-1?"hidden":""} ${idx >= pool.length - 1 ? "disabled" : ""}>Câu tiếp</button>
+            ${!retry && atEnd && !nextPart && !pending ? `<a class="btn-primary" href="#cau-sai">Sổ câu sai</a>` :
+              `<button type="button" class="btn-primary" id="btn-next" ${retry && atEnd?"hidden":""} ${!q || (atEnd && !nextPart && (!pending || pending===q)) ? "disabled" : ""}>${nextTitle}</button>`}
           </div>
         </section>
 
@@ -1011,7 +1048,9 @@
       });
     });
     document.getElementById("question-set")?.addEventListener("change", (e) => {
-      location.hash = practiceHash(lesson.id, part, 0, e.target.value);
+      const set=e.target.value;
+      const hasPart=lessonBank.some(item=>inPracticeSet(item,set) && item.type===part);
+      location.hash = practiceHash(lesson.id, hasPart ? part : "mcq", 0, set);
     });
 
     mainEl.querySelectorAll("[data-jump]").forEach((b) => {
@@ -1020,11 +1059,20 @@
       });
     });
 
+    mainEl.querySelector("[data-resume]")?.addEventListener("click", e=>{
+      if(pending===q) {
+        e.preventDefault();
+        document.getElementById("practice-card").scrollIntoView({block:"start"});
+      }
+    });
     document.getElementById("btn-prev").addEventListener("click", () => {
       if (idx > 0) location.hash = practiceHash(lesson.id, part, idx - 1);
+      else if(previous) location.hash = practiceHash(lesson.id,previous[0].type,previous.length-1);
     });
-    document.getElementById("btn-next").addEventListener("click", () => {
+    document.getElementById("btn-next")?.addEventListener("click", () => {
       if (idx < pool.length - 1) location.hash = practiceHash(lesson.id, part, idx + 1);
+      else if(nextPart) location.hash=practiceHash(lesson.id,nextPart,0);
+      else if(pending) location.hash=resumeHash;
     });
 
     if (!q) return;
@@ -1490,10 +1538,10 @@
             <button type="button" class="btn-primary" data-train="${sid}">Luyện lại các câu trong mục này</button></header>
             <details ${i===0?"open":""}><summary>Xem và gắn nguyên nhân · ${rows.length} câu</summary>
             ${rows.map(q=>{
-              const number=QUIZ.filter(x=>x.lesson===q.lesson&&x.type===q.type).indexOf(q)+1;
+              const number=QUIZ.filter(x=>x.lesson===q.lesson&&x.type===q.type&&(q.set!=="core"||x.set==="core")).indexOf(q)+1;
               const type={mcq:"Nhiều lựa chọn",tf:"Đúng/Sai",short:"Trả lời ngắn"}[q.type];
               return `<article class="wrong-card">
-                <div class="q-meta"><span>${type} · Câu ${number}</span><span>${q.level}</span></div>
+                <div class="q-meta"><span>${q.set==="core"?"Nền tảng · ":""}${type} · Câu ${number}</span><span>${q.level}</span></div>
                 <div class="q-prompt">${illustratedPrompt(q)}</div>
                 ${art.prompt(q)?`<details class="wrong-art"><summary>Xem hình của câu hỏi</summary>${art.prompt(q)}</details>`:""}
                 ${study.tags(q,state)}
@@ -1609,7 +1657,7 @@
     const oldPath = new URL(e.oldURL).hash.split("/");
     const newPath = location.hash.split("/");
     render();
-    if (newPath[0]==="#on-tap" && newPath[1]===oldPath[1] && oldPath[0]===newPath[0]) {
+    if (newPath[0]==="#on-tap" && newPath[1]===oldPath[1] && oldPath[0]===newPath[0] && newPath[2] && newPath[4]===(oldPath[4] || (oldPath[2]?"all":"core"))) {
       document.getElementById("practice-card")?.scrollIntoView({block:"start", behavior:"instant"});
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });

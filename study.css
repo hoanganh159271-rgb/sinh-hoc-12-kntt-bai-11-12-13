@@ -160,3 +160,38 @@
  #practice-card .q-actions > * {width:100%; min-height:44px; padding:9px 5px; text-align:center; font-size:.9rem}
  #practice-card :is(#btn-check,#btn-retry) {grid-column:1/-1}
 }
+
+/* Ôn tập. Tính tiến độ trên cùng mã câu của mọi bộ, tách riêng số câu của mỗi phần. */
+.quiz-toolbar:has(+ .practice-track) {margin-bottom:13px}
+.practice-track {
+  display:flex; align-items:center; flex-wrap:wrap; gap:14px 24px;
+  margin:0 0 19px; padding:14px 18px; background:#e6f3ec;
+  border:1px solid #c2ddcf; border-radius:14px; color:#1b483a;
+}
+.practice-track .question-set-picker {margin:0; min-width:0; gap:10px; flex:0 1 auto}
+.practice-track select {color:var(--ink); min-width:0; font-size:.94rem; font-weight:600; cursor:pointer}
+.track-summary {font-size:.91rem; flex:1 1 285px; min-width:0}
+.track-meter {display:flex; align-items:center; gap:14px; margin-top:3px; font-variant-numeric:tabular-nums; font-size:.85rem}
+.track-meter progress {appearance:none; flex:1; width:0; border:none; height:7px; background:#c6ded1; border-radius:6px; overflow:hidden; accent-color:var(--accent)}
+.track-meter progress::-webkit-progress-bar {background:#c6ded1}
+.track-meter progress::-webkit-progress-value {background:var(--accent); border-radius:6px}
+.track-meter progress::-moz-progress-bar {background:var(--accent); border-radius:6px}
+.track-link {font-size:.92rem; display:inline-flex; align-items:center; justify-content:center; min-height:44px; font-weight:600; border-radius:9px; padding:7px 15px; color:white; background:var(--accent); text-decoration:none}
+.track-link:hover {background:var(--accent-hover); color:white}
+.origin-note {display:block; font-size:.89rem; font-weight:400; color:var(--muted); margin:5px 0; line-height:1.6}
+.feedback-source a {text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere}
+@media (max-width:980px) {
+  .practice-track {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px 12px}
+  .practice-track .question-set-picker {grid-column:1/-1; display:flex; flex-wrap:nowrap}
+  .practice-track select {flex:1}
+}
+@media (max-width:660px) {
+  .practice-track {padding:10px; gap:9px; margin-bottom:13px}
+  .practice-track .question-set-picker {grid-column:1; display:block}
+  .practice-track .question-set-picker span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .practice-track select {width:100%; padding:7px; font-size:.88rem}
+  .track-link {grid-column:2; grid-row:1; font-size:.86rem; padding:6px 10px}
+  .track-summary {grid-column:1/-1; font-size:.83rem}
+  .track-meter {margin-top:2px; font-size:.8rem}
+  .practice-heading .workspace-sub {display:none}
+}
